@@ -226,3 +226,8 @@ details.help li{margin:6px 0}
 .fam{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;min-height:44px}
 .fam b{display:block;font-size:15px;line-height:1.2}
 .fam small{color:var(--mute);font-size:12px}
+
+#modal .box.legal h2{font-size:20px;margin-top:6px}
+#modal .box.legal h3{font-size:16px;margin:16px 0 4px}
+#modal .box.legal p,#modal .box.legal li{font-size:14px}
+.sig{color:inherit!important;text-decoration:none}

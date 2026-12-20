@@ -1,9 +1,9 @@
 // Offline-Unterstützung: App-Dateien vorhalten, besuchte Kartenkacheln zwischenspeichern
-const V = 'wk-v9';
-const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'vendor/leaflet.js', 'vendor/leaflet.css', 'icons/icon-192.png', 'icons/icon-180.png'];
+const V = 'wk-v10';
+const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'vendor/leaflet.js', 'vendor/leaflet.css', 'icons/icon-192.png', 'icons/icon-180.png', 'impressum.html'];
 const TILES = 'wk-tiles';
 const OFFLINE = 'wk-offline'; // heruntergeladene Offline-Karten – nie automatisch löschen
-const TILE_HOSTS = /tile\.openstreetmap\.org|tile\.opentopomap\.org|tile-cyclosm|waymarkedtrails\.org|arcgisonline\.com|upload\.wikimedia\.org/;
+const TILE_HOSTS = /tile\.openstreetmap\.org|tile\.opentopomap\.org|tile-cyclosm|waymarkedtrails\.org|upload\.wikimedia\.org/;
 const MAX_TILES = 4000;
 
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));

@@ -14,3 +14,5 @@ Auf dem iPhone in Chrome oder Safari öffnen → Teilen → „Zum Home-Bildschi
 - Besondere Orte in der Nähe mit Bildern (Wikipedia)
 
 Daten: © OpenStreetMap-Mitwirkende, waymarkedtrails.org, BRouter, FOSSGIS-OSRM, Nominatim, Wikipedia.
+
+[Impressum, Datenschutz, Quellen & Lizenzen](https://jansenheede-arch.github.io/wanderkarte/impressum.html)

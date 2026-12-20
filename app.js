@@ -63,13 +63,12 @@ const ALL_BBOX = [47.2, 3.3, 55.1, 15.1]; // s,w,n,e – ganz Deutschland und di
 /* ---------- Karte ---------- */
 const last = ls.get('view', { c: [52.98, 7.2], z: 11 });
 const map = L.map('map', { zoomControl: false, attributionControl: true, tap: false }).setView(last.c, last.z);
-map.attributionControl.setPrefix('<span class="sig">Jansen.Heede</span>');
+map.attributionControl.setPrefix('<a href="impressum.html" class="sig">Jansen.Heede</a>');
 const OSM = '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
 const BASES = {
   Standard: L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: OSM }),
   Topo: L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', { maxZoom: 17, subdomains: 'abc', attribution: OSM + ', SRTM | © OpenTopoMap (CC-BY-SA)' }),
-  Rad: L.tileLayer('https://{s}.tile-cyclosm.openstreetmap.fr/cyclosm/{z}/{x}/{y}.png', { maxZoom: 19, subdomains: 'abc', attribution: OSM + ', CyclOSM' }),
-  Satellit: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Bilder © Esri, Maxar, Earthstar Geographics' })
+  Rad: L.tileLayer('https://{s}.tile-cyclosm.openstreetmap.fr/cyclosm/{z}/{x}/{y}.png', { maxZoom: 19, subdomains: 'abc', attribution: OSM + ', CyclOSM' })
 };
 const OV = {
   hike: L.tileLayer('https://tile.waymarkedtrails.org/hiking/{z}/{x}/{y}.png', { maxZoom: 18, opacity: .85, attribution: 'Wanderwege © waymarkedtrails.org' }),
@@ -298,7 +297,7 @@ map.on('contextmenu', e => showCtx(e.latlng));
 }
 
 /* ---------- Markierte Touren (Overpass) ---------- */
-const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
+const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter'];
 async function overpass(ql) {
   let err;
   for (const u of OVERPASS) {
@@ -417,7 +416,7 @@ async function searchTours(name, famous) {
     tours = (await queryTours(`${SEL_ANY}${net}["name"~"${nameRe}",i](${bb});${famous ? '' : `${SEL}["ref"~"^${n}$",i](${bb});`}`)).filter(useful);
     if (famous && !tours.length) tours = (await queryTours(`${SEL_ANY}["name"~"${n}",i](${bb});`)).filter(useful);
     tourFilterText = ''; tourMode = 'search'; allLayer.clearLayers(); $('tourSort').value = 'name'; renderTours(`für „${name}“`);
-  } catch { $('tourList').innerHTML = '<p class="empty">Der Routendienst antwortet gerade nicht. Bitte gleich nochmal versuchen.</p>'; }
+  } catch { $('tourList').innerHTML = '<p class="empty">Der Routendienst antwortet gerade nicht – vermutlich überlastet. Bitte in ein paar Minuten erneut versuchen.</p>'; }
 }
 let tourFilterText = '', tourMode = 'view', tourSeq = 0, lastViewKey = '';
 async function loadToursInView(force) {
@@ -438,7 +437,7 @@ async function loadToursInView(force) {
     tours = els.filter(useful); tourMode = 'view';
     tourFilterText = $('tourFilter').value.trim().toLowerCase();
     drawAllTours(); renderTours('in diesem Kartenausschnitt');
-  } catch { if (seq === tourSeq) $('tourList').innerHTML = '<p class="empty">Der Routendienst antwortet gerade nicht. Bitte gleich nochmal versuchen.</p>'; }
+  } catch { if (seq === tourSeq) $('tourList').innerHTML = '<p class="empty">Der Routendienst antwortet gerade nicht – vermutlich überlastet. Bitte in ein paar Minuten erneut versuchen.</p>'; }
 }
 /* Alle Routen farbig zeichnen; Tippen auf eine Linie öffnet sie */
 const allRenderer = L.canvas({ padding: .3 });
@@ -650,7 +649,7 @@ async function routePlan() {
   } catch {
     if (seq !== routeSeq) return;
     plan.line = plan.wps.slice(); plan.ele = []; plan.len = lineLen(plan.line); plan.asc = 0; plan.time = plan.len / SPEED[plan.mode];
-    toast('Routing nicht erreichbar – Luftlinie wird gezeigt');
+    toast('Routenberechnung gerade nicht erreichbar (überlastet?) – Luftlinie wird gezeigt');
   }
   planLine.setLatLngs(plan.line); planCasing.setLatLngs(plan.line);
   renderPlanStats();
@@ -920,7 +919,7 @@ async function findLoops() {
     (async () => { for (const l of batch) { try { await enrichLoop(l); } catch { l.info = l.info || null; } l.enriched = true; if (rund.loops === batch) renderLoops(); } })();
     if (rund.loops.length) map.fitBounds(rundLayer.getBounds(), { paddingTopLeft: [20, 120], paddingBottomRight: [20, sheetH + 20] });
   } catch {
-    $('rundList').innerHTML = '<p class="empty">Der Routendienst antwortet gerade nicht. Bitte gleich nochmal versuchen.</p>';
+    $('rundList').innerHTML = '<p class="empty">Der Routendienst antwortet gerade nicht – vermutlich überlastet. Bitte in ein paar Minuten erneut versuchen.</p>';
   } finally { rund.busy = false; $('rundGo').disabled = false; }
 }
 function overlapBetween(a, b) { // wie viel von b auf a liegt
@@ -1356,8 +1355,7 @@ function tilesForLines(lines) {
   return [...set].map(s => s.split(',').map(Number));
 }
 function offLayers() {
-  const base = baseName === 'Satellit' ? 'Standard' : baseName; // Satellitenbilder dürfen nicht offline gespeichert werden
-  const ls_ = [[base, BASES[base]]];
+  const ls_ = [[baseName, BASES[baseName]]];
   if (ovState.hike) ls_.push(['Wanderwege', OV.hike]);
   if (ovState.bike) ls_.push(['Radwege', OV.bike]);
   return ls_;
@@ -1397,7 +1395,7 @@ function offlineDownload(name, kind, tiles, bounds) {
   modal(`<h2>Offline speichern</h2>
     <p><b>${esc(name)}</b></p>
     <div class="stats"><div><b>${tiles.length.toLocaleString('de-DE')}</b><span>Kartenkacheln</span></div><div><b>ca. ${Math.max(1, mb)} MB</b><span>Download</span></div><div><b>${OFF_MAXZ}</b><span>max. Zoom</span></div></div>
-    <p>Karte: ${esc(layers.map(l => l[0]).join(' + '))}. ${baseName === 'Satellit' ? 'Satellitenbilder dürfen nicht offline gespeichert werden – es wird die Standardkarte gespeichert.' : ''}</p>
+    <p>Karte: ${esc(layers.map(l => l[0]).join(' + '))}.</p>
     <p class="small">Am besten im WLAN herunterladen. Die Karte bleibt auf dem iPhone, bis du sie unter „Meine“ löschst.</p>
     <div id="offProg" hidden><div class="surf"><i id="offBar" style="width:0;background:var(--heide)"></i></div><p class="small" id="offTxt"></p></div>
     <div class="row"><button class="btn go wide" data-a="go" id="offGo">Herunterladen</button><button class="btn ghost" data-a="x" id="offX">Abbrechen</button></div>`, async a => {
@@ -1475,6 +1473,42 @@ loadData();
 drawPlan(); renderPlanStats();
 setTimeout(() => { if (tab === 'touren') loadToursInView(false); }, 400);
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
+/* ---------- Impressum, Datenschutz, Quellen ---------- */
+async function showLegal(part) {
+  modal('<p class="empty">Lade …</p>', () => {});
+  try {
+    const html = await (await fetch('impressum.html')).text();
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    const sec = doc.getElementById(part);
+    $('modalBox').innerHTML = (sec ? sec.innerHTML : '') + '<button class="btn wide" data-a="x">Schließen</button>';
+    $('modalBox').classList.add('legal');
+    $('modalBox').onclick = e => { if (e.target.closest('[data-a="x"]')) { $('modalBox').classList.remove('legal'); closeModal(); } };
+  } catch { $('modalBox').innerHTML = '<p>Seite konnte nicht geladen werden. Online: <a href="impressum.html">impressum.html</a></p><button class="btn wide" data-a="x">Schließen</button>'; $('modalBox').onclick = e => { if (e.target.closest('[data-a="x"]')) closeModal(); }; }
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a.sig, [data-legal]'); if (!a) return;
+  e.preventDefault(); showLegal(a.dataset.legal || 'impressum');
+});
+
+/* ---------- Hinweis bei überlasteten Kartendiensten ---------- */
+{
+  let errs = 0, ok = 0, lastWarn = 0, t0 = Date.now();
+  const watch = (l, name) => {
+    l.on('tileerror', () => { errs++; check(name); });
+    l.on('tileload', () => { ok++; });
+  };
+  function check(name) {
+    if (!navigator.onLine) return;
+    if (Date.now() - t0 > 20000) { errs = 1; ok = 0; t0 = Date.now(); }
+    if (errs >= 8 && errs > ok && Date.now() - lastWarn > 300000) {
+      lastWarn = Date.now();
+      toast(`Der Kartendienst für „${name}“ antwortet gerade nicht – vermutlich überlastet. Bitte über den Ebenen-Knopf eine andere Kartenart wählen oder später erneut versuchen.`, 7000);
+    }
+  }
+  Object.entries(BASES).forEach(([n, l]) => watch(l, n));
+  watch(OV.hike, 'Wanderwege'); watch(OV.bike, 'Radwege');
+}
+
 /* ---------- Kurzanleitung ---------- */
 const HELP = [
   ['Standort freigeben', `<ol>
@@ -1491,13 +1525,14 @@ const HELP = [
   ['Navigation &amp; Abbiege-Ansagen', `<p>Bei jeder Route auf <b>„Starten“</b> tippen. Das Handy sagt an, wann du abbiegen musst, und warnt, wenn du die Route verlässt. <b>Wichtig:</b> App geöffnet lassen und Lautstärke hoch – bei gesperrtem Bildschirm stoppen GPS und Ansagen.</p>`],
   ['Markierungen setzen', `<p><b>Lange auf die Karte drücken</b> → „Markierung setzen“. Name, Notiz, Farbe und ein Foto hinzufügen. Alle Markierungen findest du unter <b>Meine</b>.</p>`],
   ['Entdecken', `<p>Unter <b>Entdecken</b> zeigt die App besondere Orte in der Nähe – Burgen, Mühlen, Moore, Museen – mit Bild und Beschreibung. „Route hierhin“ plant den Weg dorthin.</p>`],
-  ['Offline-Karten (Daten sparen)', `<p>Daheim im <b>WLAN</b>: unter <b>Meine → „Kartenausschnitt offline speichern“</b> lädt die App den sichtbaren Ausschnitt herunter. Bei jeder Route, Tour und Runde gibt es außerdem <b>„Offline speichern“</b> – dann wird nur der Streifen entlang der Strecke geladen. Unterwegs zeigt die App die Karte ohne mobile Daten, GPS und Navigation laufen weiter. Neue Routen suchen, Rundwege berechnen und „Entdecken“ brauchen aber Internet. Satellitenbilder lassen sich nicht offline speichern.</p>`],
+  ['Offline-Karten (Daten sparen)', `<p>Daheim im <b>WLAN</b>: unter <b>Meine → „Kartenausschnitt offline speichern“</b> lädt die App den sichtbaren Ausschnitt herunter. Bei jeder Route, Tour und Runde gibt es außerdem <b>„Offline speichern“</b> – dann wird nur der Streifen entlang der Strecke geladen. Unterwegs zeigt die App die Karte ohne mobile Daten, GPS und Navigation laufen weiter. Neue Routen suchen, Rundwege berechnen und „Entdecken“ brauchen aber Internet.</p>`],
   ['Strecke aufzeichnen', `<p>Der <b>rote Knopf</b> rechts zeichnet deinen Weg auf. „Stopp &amp; Speichern“ legt ihn unter „Meine“ ab, auch als GPX zum Teilen.</p>`],
-  ['Kartenansicht', `<p>Mit dem Knopf <b>Ebenen</b> (oberster Knopf rechts) wechselst du zwischen Standard, Topo, Rad und Satellit und blendest Wander- oder Radwege ein und aus.</p>`]
+  ['Kartenansicht', `<p>Mit dem Knopf <b>Ebenen</b> (oberster Knopf rechts) wechselst du zwischen Standard, Topo und Rad und blendest Wander- oder Radwege ein und aus.</p>`]
 ];
 function showHelp() {
   modal(`<h2>Kurzanleitung</h2>${HELP.map(([h, b], i) => `<details class="help" ${i === 0 ? 'open' : ''}><summary>${h}</summary>${b}</details>`).join('')}
     <p class="small">Deine Routen und Markierungen bleiben nur auf diesem iPhone gespeichert.</p>
+    <div class="row wrap"><button class="btn ghost" data-legal="quellen">Quellen &amp; Lizenzen</button><button class="btn ghost" data-legal="impressum">Impressum</button><button class="btn ghost" data-legal="datenschutz">Datenschutz</button></div>
     <button class="btn wide" data-a="x">Schließen</button>`, a => { if (a === 'x') closeModal(); });
 }
 $('btnHelp').onclick = showHelp;
