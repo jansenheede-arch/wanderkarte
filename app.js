@@ -169,7 +169,8 @@ $('tabs').onclick = e => { const t = e.target.dataset.tab; if (t) showTab(t); };
 /* ---------- Suche (Nominatim) ---------- */
 const q = $('q');
 let qTimer;
-q.addEventListener('input', () => { $('qClear').hidden = !q.value; clearTimeout(qTimer); if (q.value.trim().length >= 3) qTimer = setTimeout(search, 650); });
+// Nominatim erlaubt keine Suche während des Tippens – gesucht wird erst beim Absenden
+q.addEventListener('input', () => { $('qClear').hidden = !q.value; });
 $('qClear').onclick = () => { q.value = ''; $('qClear').hidden = true; $('results').hidden = true; q.focus(); };
 $('searchForm').onsubmit = e => { e.preventDefault(); clearTimeout(qTimer); search(); };
 async function search() {
