@@ -542,7 +542,12 @@ async function routeLeg(pts, mode) {
     const prof = mode === 'bike' ? 'trekking' : 'hiking-mountain';
     const j = await getJSON(`https://brouter.de/brouter?lonlats=${lonlats.join('|')}&profile=${prof}&alternativeidx=0&format=geojson`, {}, 25000);
     const f = j.features[0], c = f.geometry.coordinates;
-    return { line: c.map(x => [x[1], x[0]]), ele: c.map(x => x[2] ?? null), len: +f.properties['track-length'], asc: +f.properties['filtered ascend'] || 0 };
+    let surf = null;
+    try {
+      const msg = f.properties.messages, hd = msg[0], iD = hd.indexOf('Distance'), iW = hd.indexOf('WayTags');
+      if (iD >= 0 && iW >= 0) { surf = { path: 0, track: 0, cycle: 0, road: 0 }; msg.slice(1).forEach(r => { surf[surfaceOf(r[iW] || '')] += +r[iD] || 0; }); }
+    } catch {}
+    return { line: c.map(x => [x[1], x[0]]), ele: c.map(x => x[2] ?? null), len: +f.properties['track-length'], asc: +f.properties['filtered ascend'] || 0, surf };
   } catch {
     const prof = mode === 'bike' ? 'routed-bike/route/v1/bike' : 'routed-foot/route/v1/foot';
     const j = await getJSON(`https://routing.openstreetmap.de/${prof}/${lonlats.join(';')}?overview=full&geometries=geojson`, {}, 25000);
@@ -599,6 +604,144 @@ $('planSave').onclick = async () => {
   $('planName').value = ''; toast(`„${name}“ gespeichert`);
 };
 $('planGo').onclick = () => startNav({ name: $('planName').value.trim() || 'Geplante Route', mode: plan.mode, lines: [plan.line], len: plan.len });
+
+/* ---------- Rundweg-Beschreibung (Stil wie AllTrails) ---------- */
+const SURF = { path: ['Pfade', '#7a5230'], track: ['Feld- & Waldwege', '#c9a227'], cycle: ['Radwege', '#2f80d1'], road: ['Straße', '#8a8f94'] };
+function surfaceOf(tags) {
+  const h = (tags.match(/highway=(\w+)/) || [])[1] || '', sf = (tags.match(/surface=(\w+)/) || [])[1] || '';
+  if (/^(path|footway|bridleway|steps|pedestrian)$/.test(h)) return /asphalt|paved|concrete|paving/.test(sf) && h !== 'path' ? 'road' : 'path';
+  if (h === 'track') return /asphalt|concrete|paved/.test(sf) ? 'road' : 'track';
+  if (h === 'cycleway') return 'cycle';
+  return 'road';
+}
+function difficulty(l) {
+  const k = l.len / 1000, s = l.mode === 'bike' ? k / 3.5 + l.asc / 120 : k + l.asc / 100;
+  return s < 9 ? ['Leicht', 'easy'] : s < 18 ? ['Mittel', 'mod'] : ['Schwer', 'hard'];
+}
+function loopSvg(line, color) {
+  const la = line.map(p => p[0]), lo = line.map(p => p[1]), k = Math.cos(rad(la[0]));
+  const minX = Math.min(...lo) * k, maxX = Math.max(...lo) * k, minY = Math.min(...la), maxY = Math.max(...la);
+  const s = 52 / Math.max(maxX - minX, maxY - minY, 1e-9), ox = (64 - (maxX - minX) * s) / 2, oy = (64 - (maxY - minY) * s) / 2;
+  const step = Math.max(1, Math.floor(line.length / 120));
+  const d = line.filter((_, i) => i % step === 0 || i === line.length - 1).map((p, i) => `${i ? 'L' : 'M'}${(ox + (p[1] * k - minX) * s).toFixed(1)} ${(oy + (maxY - p[0]) * s).toFixed(1)}`).join('');
+  const st = line[0], sx = ox + (st[1] * k - minX) * s, sy = oy + (maxY - st[0]) * s;
+  return `<svg class="mini" viewBox="0 0 64 64"><path d="${d}" fill="none" stroke="${color}" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="4" fill="#1e9e5a" stroke="#fff" stroke-width="1.5"/></svg>`;
+}
+const LAND = { forest: 'Wald', heath: 'Heide', moor: 'Moor', fields: 'Felder & Wiesen', village: 'Ortschaft', water: 'See' };
+function landOf(t) {
+  if (t.landuse === 'forest' || t.natural === 'wood') return 'forest';
+  if (t.natural === 'heath') return 'heath';
+  if (t.natural === 'wetland' || t.natural === 'bog' || t.natural === 'moor') return 'moor';
+  if (/^(farmland|meadow|grass|orchard|farmyard)$/.test(t.landuse || '') || t.natural === 'grassland') return 'fields';
+  if (/^(residential|village_green|commercial|retail)$/.test(t.landuse || '')) return 'village';
+  if (t.natural === 'water') return 'water';
+  return null;
+}
+const POI_KIND = t => t.man_made === 'windmill' || t.historic === 'windmill' ? 'Windmühle' : t.man_made === 'watermill' || t.historic === 'watermill' ? 'Wassermühle'
+  : t.tourism === 'viewpoint' ? 'Aussichtspunkt' : t.tourism === 'museum' ? 'Museum' : t.tourism === 'picnic_site' ? 'Picknickplatz' : t.leisure === 'bird_hide' ? 'Vogelbeobachtung'
+  : t.amenity === 'cafe' ? 'Café' : t.amenity === 'restaurant' ? 'Restaurant' : t.amenity === 'biergarten' ? 'Biergarten' : t.amenity === 'pub' ? 'Kneipe' : t.amenity === 'ice_cream' ? 'Eis'
+  : t.historic === 'castle' ? 'Burg' : t.historic === 'fort' ? 'Festung' : t.historic === 'church' || t.amenity === 'place_of_worship' ? 'Kirche' : t.historic === 'archaeological_site' ? 'Bodendenkmal'
+  : t.historic === 'memorial' ? 'Denkmal' : t.historic === 'wayside_cross' || t.historic === 'wayside_shrine' ? 'Wegkreuz' : t.historic === 'boundary_stone' ? 'Grenzstein' : t.historic ? 'Historisch'
+  : t.man_made === 'tower' ? 'Turm' : t.tourism === 'artwork' ? 'Kunstwerk' : t.tourism === 'attraction' ? 'Sehenswürdigkeit' : 'Ort';
+const EATS = /Café|Restaurant|Biergarten|Kneipe|Eis/;
+async function enrichLoop(l) {
+  const n = l.line.length, step = Math.max(1, Math.floor(n / 40));
+  const pts = l.line.filter((_, i) => i % step === 0).map(p => p[0].toFixed(5) + ',' + p[1].toFixed(5)).join(',');
+  const samples = []; for (let i = 1; i <= 12; i++) samples.push(l.line[Math.floor(i * (n - 1) / 13)]);
+  const ql = `[out:json][timeout:45];
+(node(around:120,${pts})["tourism"~"^(viewpoint|attraction|museum|picnic_site|artwork)$"];
+ node(around:120,${pts})["historic"]["name"];
+ node(around:90,${pts})["amenity"~"^(cafe|restaurant|biergarten|pub|ice_cream)$"];
+ nwr(around:150,${pts})["man_made"~"^(windmill|watermill|tower)$"];
+ nwr(around:150,${pts})["historic"~"^(windmill|castle|fort|church)$"];
+ node(around:120,${pts})["leisure"="bird_hide"];);
+out tags center 40;
+node(around:600,${pts})["place"~"^(town|village|hamlet|suburb)$"];out tags center 20;
+way(around:60,${pts})["waterway"~"^(river|canal|stream)$"]["name"];out tags 6;
+${samples.map((p, i) => `is_in(${p[0].toFixed(5)},${p[1].toFixed(5)})->.a;area.a[~"^(landuse|natural|leisure|boundary)$"~"."];out tags;make s n=${i};out;`).join('\n')}`;
+  const d = await overpass(ql);
+  const pois = [], places = [], rivers = new Set(), land = {}, reserves = new Set();
+  let cur = new Set();
+  for (const e of d.elements) {
+    const t = e.tags || {};
+    if (e.type === 's') { cur.forEach(k => land[k] = (land[k] || 0) + 1); cur = new Set(); continue; }
+    if (e.type === 'area') {
+      const k = landOf(t); if (k) cur.add(k);
+      if ((t.leisure === 'nature_reserve' || t.boundary === 'protected_area' || t.boundary === 'national_park') && t.name) reserves.add(t.name);
+      continue;
+    }
+    if (t.place) { const c = e.center || e; places.push({ name: t.name, ll: [c.lat, c.lon], place: t.place }); continue; }
+    if (t.waterway) { rivers.add(t.name); continue; }
+    const c = e.center || e; if (c.lat == null) continue;
+    pois.push({ kind: POI_KIND(t), name: t.name || '', ll: [c.lat, c.lon] });
+  }
+  // Orte in Reihenfolge entlang der Runde, ohne den Startort
+  const startPl = places.slice().sort((a, b) => hav(a.ll, l.start) - hav(b.ll, l.start))[0];
+  const along = places.filter(p => p.name && p !== startPl && nearestOnLines(p.ll, [l.line]).d < 700)
+    .map(p => ({ ...p, a: nearestOnLines(p.ll, [l.line]).along })).sort((a, b) => a.a - b.a);
+  const uniq = []; along.forEach(p => { if (!uniq.some(q => q.name === p.name)) uniq.push(p); });
+  // Doppelte POIs (z. B. Mühle als Knoten und Fläche) zusammenfassen
+  const pu = []; pois.forEach(p => { if (!pu.some(q => q.kind === p.kind && hav(q.ll, p.ll) < 60)) pu.push(p); });
+  l.info = { pois: pu, via: uniq.slice(0, 2).map(p => p.name), startName: startPl?.name, rivers: [...rivers].slice(0, 2), reserves: [...reserves].slice(0, 2), land, samples: samples.length };
+  return l;
+}
+function loopTitle(l) {
+  const i = l.info;
+  if (i && i.via.length === 2) return `Runde über ${i.via[0]} und ${i.via[1]}`;
+  if (i && i.via.length === 1) return `Runde über ${i.via[0]}`;
+  if (i && i.rivers.length) return `Runde an der ${i.rivers[0]}`;
+  if (i && i.reserves.length) return `Runde durchs ${i.reserves[0]}`;
+  return `Runde Richtung ${dirName(l.dir)}`;
+}
+function loopTags(l) {
+  const t = ['Rundweg'], i = l.info;
+  if (i) {
+    Object.entries(i.land).filter(([k, v]) => v / i.samples >= .2 && k !== 'village' && k !== 'water').sort((a, b) => b[1] - a[1]).forEach(([k]) => t.push(LAND[k]));
+    if (i.rivers.length) t.push('Am Wasser');
+    if (i.reserves.length) t.push('Naturschutzgebiet');
+    if (i.pois.some(p => EATS.test(p.kind))) t.push('Einkehr');
+    if (i.pois.some(p => p.kind === 'Aussichtspunkt')) t.push('Aussicht');
+    if (i.pois.some(p => /mühle/i.test(p.kind))) t.push('Mühle');
+  }
+  const s = l.surf, tot = s ? Object.values(s).reduce((a, b) => a + b, 0) : 0;
+  if (tot) { if (s.road / tot < .2) t.push('Ruhige Wege'); else if (s.road / tot > .5) t.push('Viel Asphalt'); }
+  if (l.asc < 30) t.push('Flach');
+  if (l.dup < .08) t.push('Ohne Wiederholung');
+  return t;
+}
+const joinDe = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' und ' + a[a.length - 1];
+function loopText(l) {
+  const [dname] = difficulty(l), i = l.info, out = [];
+  const adj = { Leicht: 'Leichter', Mittel: 'Mittelschwerer', Schwer: 'Anspruchsvoller' }[dname];
+  out.push(`${adj} ${l.mode === 'bike' ? 'Rad-Rundweg' : 'Rundweg'} über ${km(l.len)}${i?.startName ? ` ab ${i.startName}` : ''}, Dauer etwa ${dur(l.time)}.`);
+  if (i) {
+    const land = Object.entries(i.land).filter(([k, v]) => v / i.samples >= .15 && k !== 'water').sort((a, b) => b[1] - a[1]).map(([k]) => ({ forest: 'Wald', heath: 'Heide', moor: 'Moor', fields: 'Felder und Wiesen', village: 'Ortschaften' })[k]);
+    let s = land.length ? `Die Strecke führt ${land.length === 1 && land[0] === 'Ortschaften' ? 'überwiegend durch Ortschaften' : 'durch ' + joinDe(land.slice(0, 3))}` : 'Die Strecke führt durch die offene Landschaft';
+    if (i.rivers.length) s += `, ein Stück entlang ${i.rivers.length > 1 ? 'von ' + joinDe(i.rivers) : 'der ' + i.rivers[0]}`;
+    if (i.reserves.length) s += ` und durch das Schutzgebiet „${i.reserves[0]}“`;
+    out.push(s + '.');
+    const see = i.pois.filter(p => !EATS.test(p.kind) && p.kind !== 'Wegkreuz' && p.kind !== 'Grenzstein').slice(0, 4).map(p => p.name ? `${p.kind} „${p.name}“` : p.kind);
+    if (see.length) out.push(`Unterwegs: ${joinDe(see)}.`);
+    const eat = i.pois.filter(p => EATS.test(p.kind)).slice(0, 2).map(p => p.name ? `${p.name} (${p.kind})` : p.kind);
+    if (eat.length) out.push(`Einkehr: ${joinDe(eat)}.`);
+  }
+  const s = l.surf, tot = s ? Object.values(s).reduce((a, b) => a + b, 0) : 0;
+  if (tot) {
+    const parts = Object.entries(s).filter(([, v]) => v / tot >= .1).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${Math.round(v / tot * 100)} % ${SURF[k][0]}`);
+    out.push(`Wege: ${joinDe(parts)}.`);
+    if (l.mode === 'hike' && s.road / tot < .3 && l.asc < 60 && l.len < 9000) out.push('Ruhig, flach und gut für Familien geeignet.');
+    if (l.mode === 'bike' && (s.path / tot) > .3) out.push('Teilweise schmale Pfade – eher fürs Trekking- oder Mountainbike.');
+  }
+  if (l.dup > .2) out.push(`Etwa ${Math.round(l.dup * 100)} % der Strecke gehst du hin und zurück auf demselben Weg.`);
+  return out.join(' ');
+}
+function surfBar(l) {
+  const s = l.surf, tot = s ? Object.values(s).reduce((a, b) => a + b, 0) : 0;
+  if (!tot) return '';
+  const e = Object.entries(s).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
+  return `<div class="surf">${e.map(([k, v]) => `<i style="width:${(v / tot * 100).toFixed(1)}%;background:${SURF[k][1]}"></i>`).join('')}</div>
+    <div class="surfl">${e.filter(([, v]) => v / tot >= .05).map(([k, v]) => `<span><i style="background:${SURF[k][1]}"></i>${SURF[k][0]} ${Math.round(v / tot * 100)} %</span>`).join('')}</div>`;
+}
 
 /* ---------- Rundwege ab Standort ---------- */
 const rund = { mode: 'hike', km: 7, from: 'me', loops: [], sel: -1, busy: false };
@@ -688,6 +831,8 @@ async function findLoops() {
     rund.loops = pick.map((l, i) => ({ ...l, color: LOOP_COLORS[i], mode, start }));
     drawLoops(); renderLoops();
     try { $('rundList').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch {}
+    const batch = rund.loops;
+    (async () => { for (const l of batch) { try { await enrichLoop(l); } catch { l.info = l.info || null; } l.enriched = true; if (rund.loops === batch) renderLoops(); } })();
     if (rund.loops.length) map.fitBounds(rundLayer.getBounds(), { paddingTopLeft: [20, 120], paddingBottomRight: [20, sheetH + 20] });
   } catch {
     $('rundList').innerHTML = '<p class="empty">Der Routendienst antwortet gerade nicht. Bitte gleich nochmal versuchen.</p>';
@@ -708,11 +853,23 @@ function drawLoops() {
 }
 function renderLoops() {
   if (!rund.loops.length) { $('rundList').innerHTML = '<p class="empty">Hier ließ sich keine passende Runde finden. Probiere eine andere Länge oder „Ab Kartenmitte“ an einem anderen Ort.</p>'; return; }
-  $('rundList').innerHTML = `<p class="small">${rund.loops.length} Rundwege gefunden – antippen zum Ansehen. „Neu suchen“ liefert andere Varianten.</p>` + rund.loops.map((l, i) => `
-    <div class="it ${rund.sel === i ? 'sel' : ''}"><span class="loopsw" style="border-color:${l.color};color:${l.color}">${i + 1}</span>
-      <button class="open" data-i="${i}"><b>${km(l.len)} Runde Richtung ${dirName(l.dir)}</b><small>${[dur(l.time), l.asc ? Math.round(l.asc) + ' m Anstieg' : '', l.dup > .15 ? Math.round(l.dup * 100) + ' % Hin und zurück' : 'kaum doppelte Wege'].filter(Boolean).join(' · ')}</small></button></div>
-    ${rund.sel === i ? `<div class="loopact"><button class="btn go small" data-a="go" data-i="${i}">Starten</button><button class="btn small" data-a="save" data-i="${i}">Speichern</button><button class="btn ghost small" data-a="edit" data-i="${i}">Anpassen</button><button class="btn ghost small" data-a="gpx" data-i="${i}">GPX</button></div>` : ''}`).join('') +
-    '<div class="row" style="margin-top:12px"><button class="btn ghost wide" id="rundAgain">Neu suchen (andere Varianten)</button></div>';
+  $('rundList').innerHTML = `<p class="small">${rund.loops.length} Rundwege gefunden – antippen für Details.</p>` + rund.loops.map((l, i) => {
+    const [dn, dc] = difficulty(l), sel = rund.sel === i;
+    const tags = loopTags(l);
+    return `<div class="lcard ${sel ? 'sel' : ''}" style="--lc:${l.color}">
+      <button class="lhead" data-i="${i}">${loopSvg(l.line, l.color)}
+        <span class="ltx"><b>${esc(loopTitle(l))}</b>
+          <span class="lrow"><span class="diff ${dc}">${dn}</span>${km(l.len)} · ${dur(l.time)}${l.asc ? ` · ↑ ${Math.round(l.asc)} m` : ''}</span>
+          <span class="ltags">${tags.slice(0, sel ? 12 : 4).map(t => `<em>${esc(t)}</em>`).join('')}</span>
+        </span></button>
+      ${sel ? `<div class="lbody">${surfBar(l)}
+        <p>${esc(loopText(l))}</p>
+        ${l.enriched ? '' : '<p class="small">Lade Infos zur Landschaft und zu Sehenswertem …</p>'}
+        ${l.info && l.info.pois.length ? `<div class="lpois">${l.info.pois.slice(0, 8).map((p, j) => `<button data-poi="${j}" data-i="${i}">${esc(p.kind)}${p.name ? ': ' + esc(p.name) : ''}</button>`).join('')}</div>` : ''}
+        <div class="row wrap"><button class="btn go" data-a="go" data-i="${i}">Starten</button><button class="btn" data-a="save" data-i="${i}">Speichern</button><button class="btn ghost" data-a="edit" data-i="${i}">Anpassen</button><button class="btn ghost" data-a="gpx" data-i="${i}">GPX</button></div>
+      </div>` : ''}
+    </div>`;
+  }).join('') + '<div class="row" style="margin-top:12px"><button class="btn ghost wide" id="rundAgain">Neu suchen (andere Varianten)</button></div>';
   $('rundAgain').onclick = findLoops;
 }
 function selectLoop(i) {
@@ -723,7 +880,8 @@ $('rundGo').onclick = findLoops;
 $('rundList').onclick = async e => {
   const b = e.target.closest('button[data-i]'); if (!b) return;
   const i = +b.dataset.i, l = rund.loops[i], a = b.dataset.a;
-  const name = `Rundweg ${km(l.len)} Richtung ${dirName(l.dir)}`;
+  const name = `${loopTitle(l)} (${km(l.len)})`;
+  if (b.dataset.poi != null) { const p = l.info.pois[+b.dataset.poi]; map.setView(p.ll, 16); L.popup().setLatLng(p.ll).setContent(esc(p.kind + (p.name ? ': ' + p.name : ''))).openOn(map); return; }
   if (!a) return selectLoop(i);
   if (a === 'go') startNav({ name, mode: l.mode, lines: [l.line], len: l.len });
   if (a === 'save') { await saveRoute({ id: uid(), name, mode: l.mode, lines: [l.line], ele: l.ele, wps: l.wps, len: l.len, asc: l.asc, time: l.time, created: Date.now() }); toast('Unter „Meine“ gespeichert'); }

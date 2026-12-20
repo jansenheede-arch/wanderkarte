@@ -192,3 +192,22 @@ body.nav #toast{top:calc(var(--sat) + 150px)}
 .loopsw{width:34px;height:34px;border-radius:50%;flex:none;border:4px solid;background:var(--bg);display:grid;place-items:center;font:700 13px/1 -apple-system,sans-serif}
 .it.sel{background:var(--sand);border-radius:12px}
 .loopact{display:flex;gap:8px;flex-wrap:wrap;padding:0 0 12px 46px}
+/* Rundweg-Karten im AllTrails-Stil */
+.lcard{border:1px solid var(--line);border-radius:16px;margin-bottom:10px;background:var(--card);overflow:hidden}
+.lcard.sel{border-color:var(--lc);box-shadow:0 0 0 2px var(--lc) inset}
+.lhead{all:unset;display:flex;gap:12px;padding:12px;width:100%;box-sizing:border-box;cursor:pointer}
+.mini{width:64px;height:64px;flex:none;background:var(--sand);border-radius:12px}
+.ltx{flex:1;display:flex;flex-direction:column;gap:4px}
+.ltx b{font-size:16px;line-height:1.25}
+.lrow{font-size:14px;color:var(--mute);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.diff{font-size:12px;font-weight:700;padding:2px 8px;border-radius:10px;color:#fff}
+.diff.easy{background:#2e8b57}.diff.mod{background:#1f6fd1}.diff.hard{background:#222}
+.ltags{display:flex;flex-wrap:wrap;gap:5px}
+.ltags em{font-style:normal;font-size:12px;padding:2px 8px;border-radius:10px;background:var(--sand);border:1px solid var(--line)}
+.lbody{padding:0 12px 12px}
+.lbody p{margin:8px 0;font-size:15px}
+.surf{display:flex;height:8px;border-radius:4px;overflow:hidden;margin-top:2px}
+.surfl{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mute);margin-top:6px}
+.surfl i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}
+.lpois{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.lpois button{border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:6px 10px;font-size:13px}
