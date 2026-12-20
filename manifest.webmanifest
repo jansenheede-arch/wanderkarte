@@ -1,7 +1,7 @@
 {
   "name": "Wanderkarte Grenzland",
   "short_name": "Wanderkarte",
-  "description": "Wander- und Radrouten Emsland, NRW, Bourtange, Westerwolde und Groningen",
+  "description": "Wander- und Radrouten für ganz Deutschland und die Niederlande",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

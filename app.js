@@ -53,9 +53,12 @@ const REGIONS = [
   { n: 'Westerwolde', b: [[52.86, 6.95], [53.16, 7.25]] },
   { n: 'Emsland', b: [[52.23, 6.97], [53.2, 7.87]] },
   { n: 'Groningen', b: [[52.85, 6.15], [53.55, 7.23]] },
-  { n: 'NRW', b: [[50.32, 5.86], [52.53, 9.46]] }
+  { n: 'NRW', b: [[50.32, 5.86], [52.53, 9.46]] },
+  { n: 'Niedersachsen', b: [[51.29, 6.65], [53.89, 11.6]] },
+  { n: 'Niederlande', b: [[50.75, 3.35], [53.56, 7.23]] },
+  { n: 'Deutschland', b: [[47.27, 5.87], [55.06, 15.04]] }
 ];
-const ALL_BBOX = [50.3, 5.8, 53.6, 9.5]; // s,w,n,e – gesamtes Gebiet
+const ALL_BBOX = [47.2, 3.3, 55.1, 15.1]; // s,w,n,e – ganz Deutschland und die Niederlande
 
 /* ---------- Karte ---------- */
 const last = ls.get('view', { c: [52.98, 7.2], z: 11 });
@@ -305,9 +308,51 @@ async function overpass(ql) {
 }
 let tourKind = 'hike';
 const KIND_RE = { hike: 'hiking|foot|walking', bike: 'bicycle|mtb', all: 'hiking|foot|walking|bicycle|mtb' };
-const QUICK = ['Hexen', 'Heksen', 'Gele', 'Westerwolde', 'Bourtange', 'Emsradweg', 'Hase', 'Pieterpad', 'Moor', 'Hümmling'];
-$('tourQuick').innerHTML = QUICK.map(w => `<button class="chip">${esc(w)}</button>`).join('');
+/* Bekannte Fernwege – Suche nach Namen in OpenStreetMap (Verlauf wird live geladen) */
+const FAMOUS = [
+  // Deutschland – Wandern
+  ['DE', 'hike', 'Rennsteig', 'Thüringer Wald'], ['DE', 'hike', 'Rheinsteig', 'Bonn – Wiesbaden'], ['DE', 'hike', 'Westweg', 'Schwarzwald'],
+  ['DE', 'hike', 'Malerweg', 'Sächsische Schweiz'], ['DE', 'hike', 'Eifelsteig', 'Aachen – Trier'], ['DE', 'hike', 'Rothaarsteig', 'Sauerland/Siegerland'],
+  ['DE', 'hike', 'Hermannsweg', 'Teutoburger Wald'], ['DE', 'hike', 'Harzer Hexenstieg', 'Harz'], ['DE', 'hike', 'Goldsteig', 'Bayerischer Wald'],
+  ['DE', 'hike', 'Moselsteig', 'Mosel'], ['DE', 'hike', 'Saar-Hunsrück-Steig', 'Saarland/Hunsrück'], ['DE', 'hike', 'Heidschnuckenweg', 'Lüneburger Heide'],
+  ['DE', 'hike', 'Westerwald-Steig', 'Westerwald'], ['DE', 'hike', 'Lahnwanderweg', 'Lahntal'], ['DE', 'hike', 'Hochrhöner', 'Rhön'],
+  ['DE', 'hike', 'Schluchtensteig', 'Südschwarzwald'], ['DE', 'hike', 'Altmühltal-Panoramaweg', 'Altmühltal'], ['DE', 'hike', 'Kammweg', 'Erzgebirge – Vogtland'],
+  ['DE', 'hike', 'Rheinburgenweg', 'Mittelrhein'], ['DE', 'hike', 'Sauerland-Höhenflug', 'Sauerland'], ['DE', 'hike', 'Pickerweg', 'Osnabrück – Münsterland'],
+  ['DE', 'hike', 'Jakobsweg', 'Pilgerwege'], ['DE', 'hike', 'E1', 'Europäischer Fernwanderweg'],
+  // Deutschland – Rad
+  ['DE', 'bike', 'Emsradweg', 'Quelle – Nordsee'], ['DE', 'bike', 'Hase-Ems-Tour', 'Osnabrück – Emsland'], ['DE', 'bike', 'Dortmund-Ems-Kanal-Route', 'Dortmund – Emden'],
+  ['DE', 'bike', 'Internationale Dollard Route', 'Ostfriesland – Groningen'], ['DE', 'bike', 'Elberadweg', 'Elbe'], ['DE', 'bike', 'Weser-Radweg', 'Weser'],
+  ['DE', 'bike', 'Donauradweg', 'Donau'], ['DE', 'bike', 'Rheinradweg', 'Rhein'], ['DE', 'bike', 'Mainradweg', 'Main'], ['DE', 'bike', 'Mosel-Radweg', 'Mosel'],
+  ['DE', 'bike', 'RuhrtalRadweg', 'Ruhr'], ['DE', 'bike', 'Römer-Lippe-Route', 'Lippe'], ['DE', 'bike', 'Ostseeküsten-Radweg', 'Ostsee'],
+  ['DE', 'bike', 'Nordseeküsten-Radweg', 'Nordsee'], ['DE', 'bike', 'Bodensee-Radweg', 'Bodensee'], ['DE', 'bike', 'Altmühltal-Radweg', 'Altmühltal'],
+  ['DE', 'bike', 'Berliner Mauerweg', 'Berlin'], ['DE', 'bike', 'Radweg Berlin-Kopenhagen', 'Berlin – Ostsee'], ['DE', 'bike', 'Neckartal-Radweg', 'Neckar'],
+  ['DE', 'bike', 'Saale-Radweg', 'Saale'], ['DE', 'bike', 'Werratal-Radweg', 'Werra'], ['DE', 'bike', 'Fulda-Radweg', 'Fulda'], ['DE', 'bike', 'Vennbahn', 'Aachen – Eifel'],
+  ['DE', 'bike', 'EuroVelo 15', 'Rheinroute'], ['DE', 'bike', 'EuroVelo 12', 'Nordseeroute'],
+  // Niederlande – Wandern (LAW-Routen)
+  ['NL', 'hike', 'Pieterpad', 'Pieterburen – Maastricht'], ['NL', 'hike', 'Pelgrimspad', 'Amsterdam – Maastricht'], ['NL', 'hike', 'Noaberpad', 'Grenzweg NL/DE'],
+  ['NL', 'hike', 'Marskramerpad', 'Den Haag – Oldenzaal'], ['NL', 'hike', 'Hollandse Kustpad', 'Nordseeküste'], ['NL', 'hike', 'Zuiderzeepad', 'IJsselmeer'],
+  ['NL', 'hike', 'Grote Rivierenpad', 'Flusslandschaft'], ['NL', 'hike', 'Trekvogelpad', 'Bergen aan Zee – Enschede'], ['NL', 'hike', 'Westerborkpad', 'Amsterdam – Westerbork'],
+  ['NL', 'hike', 'Groot Frieslandpad', 'Friesland'], ['NL', 'hike', 'Wad- en Wierdenpad', 'Wattenmeer'], ['NL', 'hike', 'Krijtlandpad', 'Süd-Limburg'],
+  ['NL', 'hike', 'Maarten van Rossumpad', 'Gelderland'], ['NL', 'hike', 'Floris V-pad', 'Amersfoort – Den Haag'], ['NL', 'hike', 'Hanzestedenpad', 'Hansestädte'],
+  // Niederlande – Rad
+  ['NL', 'bike', 'Elfstedenroute', 'Friesland'], ['NL', 'bike', 'Zuiderzeeroute', 'IJsselmeer'], ['NL', 'bike', 'Hanzeroute', 'Hansestädte'],
+  ['NL', 'bike', 'Kustroute', 'Nordseeküste'], ['NL', 'bike', 'Maasroute', 'Maas'], ['NL', 'bike', 'Rijnroute', 'Rhein'], ['NL', 'bike', 'Vechtdalroute', 'Vechte'],
+  ['NL', 'bike', 'Internationale Dollard Route', 'Groningen – Ostfriesland']
+];
+const LOCAL_QUICK = ['Hexen', 'Heksen', 'Gele', 'Westerwolde', 'Bourtange', 'Hümmling', 'Moor'];
+let famLand = 'all', famKind = 'hike';
+function renderFamous() {
+  const list = FAMOUS.filter(f => (famLand === 'all' || f[0] === famLand) && f[1] === famKind)
+    .filter((f, i, a) => a.findIndex(g => g[2] === f[2]) === i);
+  $('famList').innerHTML = list.map(f => `<button class="fam" data-n="${esc(f[2])}"><b>${esc(f[2])}</b><small>${f[0] === 'NL' ? 'NL' : 'DE'} · ${esc(f[3])}</small></button>`).join('');
+}
+$('famLand').onclick = e => { const v = e.target.dataset.l; if (!v) return; famLand = v; [...$('famLand').children].forEach(b => b.classList.toggle('on', b.dataset.l === v)); renderFamous(); };
+$('famKind').onclick = e => { const v = e.target.dataset.k; if (!v) return; famKind = v; [...$('famKind').children].forEach(b => b.classList.toggle('on', b.dataset.k === v)); renderFamous(); };
+$('famList').onclick = e => { const b = e.target.closest('.fam'); if (!b) return; $('tourFilter').value = ''; searchTours(b.dataset.n, true); $('panes').scrollTop = 0; };
+renderFamous();
+$('tourQuick').innerHTML = LOCAL_QUICK.map(w => `<button class="chip">${esc(w)}</button>`).join('');
 $('tourQuick').onclick = e => { if (e.target.classList.contains('chip')) { $('tourFilter').value = e.target.textContent; searchTours(e.target.textContent); } };
+
 $('tourKind').onclick = e => {
   const k = e.target.dataset.k; if (!k) return; tourKind = k;
   [...$('tourKind').children].forEach(b => b.classList.toggle('on', b.dataset.k === k));
@@ -349,6 +394,7 @@ const useful = e => e.tags && (e.tags.name || e.tags.ref) && e.tags['network:typ
 
 /* Abfragen: zuerst mit Länge, bei Problemen ohne */
 const SEL = `relation["type"="route"]["route"~"^(${KIND_RE.all})$"]`;
+const SEL_ANY = `relation["type"~"^(route|superroute)$"]["route"~"^(${KIND_RE.all})$"]`;
 async function queryTours(sel) {
   try {
     const d = await overpass(`[out:json][timeout:50];(${sel});convert route ::id=id(),::=::,len=length();out tags;`);
@@ -358,14 +404,18 @@ async function queryTours(sel) {
   return (await overpass(`[out:json][timeout:50];(${sel});out tags;`)).elements;
 }
 
-async function searchTours(name) {
+async function searchTours(name, famous) {
   name = name.trim(); if (!name) return loadToursInView(true);
   closeTour(true);
-  $('tourList').innerHTML = '<p class="empty">Suche markierte Routen im ganzen Gebiet …</p>';
+  $('tourList').innerHTML = '<p class="empty">Suche in ganz Deutschland und den Niederlanden … das kann ein paar Sekunden dauern.</p>';
   const n = reEsc(name), bb = ALL_BBOX.join(',');
+  // Bei bekannten Fernwegen nur überregionale Netze durchsuchen (schneller)
+  const net = famous ? '["network"~"^(iwn|nwn|rwn|icn|ncn|rcn)$"]' : '';
+  const nameRe = famous ? `^${n}`.replace('^E1', '^E1($|[^0-9])') : n;
   try {
-    tours = (await queryTours(`${SEL}["name"~"${n}",i](${bb});${SEL}["ref"~"${n}",i](${bb});`)).filter(useful);
-    tourFilterText = ''; tourMode = 'search'; allLayer.clearLayers(); renderTours(`für „${name}“`);
+    tours = (await queryTours(`${SEL_ANY}${net}["name"~"${nameRe}",i](${bb});${famous ? '' : `${SEL}["ref"~"^${n}$",i](${bb});`}`)).filter(useful);
+    if (famous && !tours.length) tours = (await queryTours(`${SEL_ANY}["name"~"${n}",i](${bb});`)).filter(useful);
+    tourFilterText = ''; tourMode = 'search'; allLayer.clearLayers(); $('tourSort').value = 'name'; renderTours(`für „${name}“`);
   } catch { $('tourList').innerHTML = '<p class="empty">Der Routendienst antwortet gerade nicht. Bitte gleich nochmal versuchen.</p>'; }
 }
 let tourFilterText = '', tourMode = 'view', tourSeq = 0, lastViewKey = '';
@@ -432,7 +482,7 @@ map.on('moveend', () => {
   clearTimeout(viewTimer); viewTimer = setTimeout(() => loadToursInView(false), 1200);
 });
 
-$('tourLoad').onclick = () => { $('tourFilter').value = ''; tourFilterText = ''; tourMode = 'view'; loadToursInView(true); };
+$('tourLoad').onclick = () => { $('tourFilter').value = ''; tourFilterText = ''; tourMode = 'view'; $('tourSort').value = 'near'; loadToursInView(true); };
 $('tourFilter').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); searchTours(e.target.value); e.target.blur(); } });
 $('tourFilter').addEventListener('input', e => { tourFilterText = e.target.value.trim().toLowerCase(); if (tours.length) { renderTours(); drawAllTours(); } });
 $('tourSort').onchange = () => tours.length && renderTours();
@@ -442,7 +492,7 @@ function renderTours(where) {
   const sort = $('tourSort').value;
   const o = me ? me.ll : [map.getCenter().lat, map.getCenter().lng];
   tours.forEach(e => { e._dist = e._lines ? nearestOnLines(o, e._lines).d : null; });
-  const list = visibleTours().sort((a, b) => sort === 'near' ? (a._dist ?? 1e9) - (b._dist ?? 1e9) || tourLen(a) - tourLen(b) : sort === 'len' ? (tourLen(a) || 1e9) - (tourLen(b) || 1e9) : sort === 'lenD' ? tourLen(b) - tourLen(a) : ('' + (a.tags.name || a.tags.ref)).localeCompare(b.tags.name || b.tags.ref, 'de'));
+  const list = visibleTours().sort((a, b) => sort === 'near' ? (a._dist ?? 1e9) - (b._dist ?? 1e9) || tourLen(a) - tourLen(b) : sort === 'len' ? (tourLen(a) || 1e9) - (tourLen(b) || 1e9) : sort === 'lenD' ? tourLen(b) - tourLen(a) : ('' + (a.tags.name || a.tags.ref)).localeCompare(b.tags.name || b.tags.ref, 'de', { numeric: true }));
   const rows = list.slice(0, 300);
   $('tourList').innerHTML = `<p class="small">${list.length} Routen ${esc(tourWhere)}${list.length > 300 ? ' – die ersten 300' : ''}${tourMode === 'view' && map.getZoom() >= 12 ? ' · auf der Karte antippbar' : ''}</p>` +
     (rows.length ? rows.map(e => {
@@ -455,16 +505,24 @@ function renderTours(where) {
 $('tourList').onclick = e => { const b = e.target.closest('button.open'); if (b) openTour(+b.dataset.id); };
 
 let curTour = null;
-async function openTour(id) {
+async function openTour(id, full) {
   const meta = tours.find(e => e.id === id) || { tags: {} };
   $('tourList').hidden = true; $('tourCtl').hidden = true; $('tourQuickBox').hidden = true; const d = $('tourDetail'); d.hidden = false; $('panes').scrollTop = 0;
   if (sheetH < SNAP()[1] - 5) snapSheet(1);
   d.innerHTML = `<button class="btn ghost small" id="tBack">‹ Zurück zur Liste</button><h2>${esc(meta.tags.name || meta.tags.ref || 'Route')}</h2><p class="empty">Lade Verlauf …</p>`;
   $('tBack').onclick = () => closeTour();
   try {
-    const rel = meta.members ? meta : (await overpass(`[out:json][timeout:60];relation(${id});out geom;`)).elements[0];
+    let rel = meta.members ? meta : (await overpass(`[out:json][timeout:60];relation(${id});out geom;`)).elements[0];
     if (!rel) throw 0;
-    const lines = rel.members.filter(m => m.type === 'way' && m.geometry).map(m => m.geometry.map(g => [g.lat, g.lon]));
+    let lines = rel.members.filter(m => m.type === 'way' && m.geometry).map(m => m.geometry.map(g => [g.lat, g.lon]));
+    const subs = rel.members.filter(m => m.type === 'relation');
+    if (!lines.length && subs.length) { // Fernweg aus Etappen
+      if (full !== true) return showStages(rel);
+      d.querySelector('.empty').textContent = `Lade alle ${subs.length} Etappen …`;
+      const all = (await overpass(`[out:json][timeout:120];relation(${id});rel(r);out geom;`)).elements;
+      lines = all.flatMap(r => (r.members || []).filter(m => m.type === 'way' && m.geometry).map(m => m.geometry.map(g => [g.lat, g.lon])));
+      if (!lines.length) throw 0;
+    }
     const t = rel.tags || {}, bike = isBike(t), col = routeColor(t);
     const len = lines.reduce((s, l) => s + lineLen(l), 0);
     tourLayer.clearLayers(); map.removeLayer(allLayer);
@@ -498,6 +556,29 @@ async function openTour(id) {
     d.innerHTML = `<button class="btn ghost small" id="tBack">‹ Zurück zur Liste</button><p class="empty">Verlauf konnte nicht geladen werden.</p>`;
     $('tBack').onclick = () => closeTour();
   }
+}
+async function showStages(rel) {
+  const t = rel.tags || {}, d = $('tourDetail');
+  d.innerHTML = `<button class="btn ghost small" id="tBack">‹ Zurück zur Liste</button><div class="thead">${swatch(t)}<h2>${esc(t.name || t.ref || 'Fernweg')}</h2></div><p class="empty">Lade Etappen …</p>`;
+  $('tBack').onclick = () => closeTour();
+  try {
+    const st = (await queryTours(`relation(${rel.id});rel(r);`)).filter(e => e.id !== rel.id && e.tags);
+    const order = rel.members.filter(m => m.type === 'relation').map(m => m.ref);
+    st.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+    st.forEach(e => { if (!tours.some(x => x.id === e.id)) tours.push(e); });
+    const total = st.reduce((s, e) => s + tourLen(e), 0);
+    d.innerHTML = `<button class="btn ghost small" id="tBack">‹ Zurück zur Liste</button>
+      <div class="thead">${swatch(t)}<h2>${esc(t.name || t.ref || 'Fernweg')}</h2></div>
+      <div class="meta">${esc([routeColor(t).name && 'Markierung ' + routeColor(t).name, isBike(t) ? 'Radfernweg' : 'Fernwanderweg', NET[t.network], st.length + ' Etappen'].filter(Boolean).join(' · '))}</div>
+      ${total ? `<div class="stats"><div><b>${km(total)}</b><span>gesamt</span></div><div><b>${st.length}</b><span>Etappen</span></div><div><b>${km(total / Math.max(1, st.length))}</b><span>pro Etappe</span></div></div>` : ''}
+      ${t.description ? `<p>${esc(t.description)}</p>` : ''}
+      ${st.length <= 60 ? '<div class="row"><button class="btn wide" id="tFull">Gesamte Strecke auf der Karte</button></div>' : '<p class="small">Sehr lange Route – bitte einzelne Etappen öffnen.</p>'}
+      <h3>Etappen</h3>
+      <div class="list">${st.map((e, i) => `<div class="it">${swatch(e.tags)}<button class="open" data-id="${e.id}"><b>${esc(e.tags.name || e.tags.ref || 'Etappe ' + (i + 1))}</b><small>${esc([e.tags.from, e.tags.to].filter(Boolean).join(' → '))}</small></button><span class="km">${tourLen(e) ? km(tourLen(e)) : ''}</span></div>`).join('')}</div>`;
+    $('tBack').onclick = () => closeTour();
+    if ($('tFull')) $('tFull').onclick = () => openTour(rel.id, true);
+    d.querySelector('.list').onclick = e => { const b = e.target.closest('button.open'); if (b) openTour(+b.dataset.id); };
+  } catch { d.querySelector('.empty').textContent = 'Etappen konnten nicht geladen werden.'; }
 }
 function closeTour(quiet) {
   $('tourDetail').hidden = true; $('tourList').hidden = false; $('tourCtl').hidden = false; $('tourQuickBox').hidden = false; tourLayer.clearLayers();
@@ -1403,6 +1484,7 @@ const HELP = [
     <p>Der Knopf hat drei Stufen: <b>blau</b> = Karte folgt dir, nochmal tippen = <b>Kompass</b> (Blickrichtung), nochmal = nur anzeigen.</p>`],
   ['App auf den Home-Bildschirm', `<p>In Chrome auf das <b>Teilen-Symbol</b> oben rechts tippen → <b>„Zum Home-Bildschirm“</b>. In Safari unten auf Teilen → „Zum Home-Bildschirm“. Danach startet die Wanderkarte wie eine normale App.</p>`],
   ['Touren – markierte Routen', `<p>Karte auf eine Gegend schieben, z. B. Sellingen. Unter <b>Touren</b> erscheinen automatisch alle Routen mit <b>Farbe der Markierung</b> und <b>Länge</b>. Auf der Karte kannst du eine farbige Linie antippen. Oben in der Suche findest du Routen auch nach Namen, z. B. „Hexen“ oder „Gele“.</p>`],
+  ['Bekannte Fernwege', `<p>Unter <b>Touren</b> ganz unten findest du <b>„Bekannte Fernwege“</b> – nach Land (Deutschland/Niederlande) und Wandern/Rad sortiert. Antippen sucht die Route; Fernwege mit Etappen zeigen erst die Etappenliste mit km, „Gesamte Strecke“ zeigt alles auf der Karte.</p>`],
   ['Rundwege nach Länge', `<p>Unter <b>Rundwege</b> Zu Fuß oder Rad wählen, die Länge (1–40 km) einstellen und <b>„Rundwege suchen“</b> tippen. Du bekommst mehrere Runden ab deinem Standort, mit Schwierigkeit, Landschaft, Wegearten und Einkehr.</p>`],
   ['Eigene Route planen', `<p>Unter <b>Planen</b> nacheinander auf die Karte tippen – die Route folgt echten Wegen. Punkte lassen sich verschieben, Antippen löscht sie. Mit <b>Rundtour</b> geht es zurück zum Start. <b>Speichern</b> legt die Route unter „Meine“ ab.</p>`],
   ['Navigation &amp; Abbiege-Ansagen', `<p>Bei jeder Route auf <b>„Starten“</b> tippen. Das Handy sagt an, wann du abbiegen musst, und warnt, wenn du die Route verlässt. <b>Wichtig:</b> App geöffnet lassen und Lautstärke hoch – bei gesperrtem Bildschirm stoppen GPS und Ansagen.</p>`],
@@ -1422,7 +1504,7 @@ $('helpOpen').onclick = showHelp;
 if (!ls.get('seenIntro', false)) {
   ls.set('seenIntro', true);
   modal(`<h2>Willkommen</h2>
-    <p>Alle markierten Wander- und Radwege sind auf der Karte eingezeichnet – vom Emsland über NRW bis Bourtange, Westerwolde und Groningen.</p>
+    <p>Alle markierten Wander- und Radwege in ganz Deutschland und den Niederlanden sind auf der Karte eingezeichnet – dazu die bekannten Fernwege wie Rennsteig, Rheinsteig, Pieterpad oder Elberadweg.</p>
     <p>Tippe zuerst rechts unten auf den <b>Standort-Knopf</b> und dann auf <b>Erlauben</b>, damit die App weiß, wo du bist.</p>
     <div class="row"><button class="btn wide" data-a="help">Kurzanleitung lesen</button><button class="btn ghost" data-a="x">Los geht's</button></div>`, a => { if (a === 'help') showHelp(); else closeModal(); });
 }

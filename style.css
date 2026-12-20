@@ -221,3 +221,8 @@ details.help li{margin:6px 0}
 
 #offBadge{position:fixed;left:12px;bottom:calc(var(--sheetH,40vh) + 16px);z-index:950;background:#222;color:#fff;font-size:13px;font-weight:700;padding:6px 12px;border-radius:14px}
 #offProg .surf{height:10px;background:var(--line)}
+
+.famgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.fam{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;min-height:44px}
+.fam b{display:block;font-size:15px;line-height:1.2}
+.fam small{color:var(--mute);font-size:12px}
