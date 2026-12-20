@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Wanderkarte Grenzland</title>
+<meta name="description" content="Wander- und Radrouten für Emsland, NRW, Bourtange, Westerwolde und Groningen mit GPS, Routenplaner und Markierungen.">
+<meta name="theme-color" content="#17352a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Wanderkarte">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="map"></div>
+
+<header id="top">
+  <form id="searchForm" autocomplete="off">
+    <svg viewBox="0 0 24 24" class="ico"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+    <input id="q" type="search" placeholder="Ort, Adresse oder Route suchen" enterkeyhint="search">
+    <button type="button" id="qClear" class="iconbtn" aria-label="Leeren" hidden>
+      <svg viewBox="0 0 24 24" class="ico"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </form>
+  <div id="results" hidden></div>
+  <nav id="regions" class="chips"></nav>
+</header>
+
+<div id="fabs">
+  <button id="btnLayers" class="fab" aria-label="Kartenebenen">
+    <svg viewBox="0 0 24 24" class="ico"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg>
+  </button>
+  <button id="btnRec" class="fab" aria-label="Aufzeichnen">
+    <svg viewBox="0 0 24 24" class="ico"><circle cx="12" cy="12" r="6" class="fill"/></svg>
+  </button>
+  <button id="btnGps" class="fab" aria-label="Mein Standort">
+    <svg viewBox="0 0 24 24" class="ico"><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2" class="fill"/></svg>
+  </button>
+</div>
+
+<div id="layerMenu" class="pop" hidden>
+  <h3>Karte</h3>
+  <div id="baseList" class="seg"></div>
+  <h3>Wegenetze</h3>
+  <label class="tog"><input type="checkbox" id="ovHike" checked> Wanderwege (markiert)</label>
+  <label class="tog"><input type="checkbox" id="ovBike"> Radwege &amp; Knotenpunkte</label>
+  <label class="tog"><input type="checkbox" id="ovPoi" checked> Sehenswertes anzeigen</label>
+  <p class="small">Kartendaten © OpenStreetMap-Mitwirkende, Wegenetze © waymarkedtrails.org</p>
+</div>
+
+<div id="ctx" class="pop" hidden></div>
+
+<div id="navbar" hidden>
+  <div class="navstats">
+    <div><b id="navLeft">–</b><span>verbleibend</span></div>
+    <div><b id="navEta">–</b><span>Ankunft</span></div>
+    <div><b id="navDone">–</b><span>gelaufen</span></div>
+  </div>
+  <div id="navWarn" hidden>Du bist von der Route abgekommen</div>
+  <button id="navStop" class="btn danger">Beenden</button>
+</div>
+
+<div id="recbar" hidden>
+  <span class="dot"></span><b id="recInfo">Aufzeichnung läuft</b>
+  <button id="recStop" class="btn small">Stopp &amp; Speichern</button>
+</div>
+
+<section id="sheet" class="half">
+  <div id="grab"><span></span></div>
+  <nav id="tabs">
+    <button data-tab="touren" class="on">Touren</button>
+    <button data-tab="planen">Planen</button>
+    <button data-tab="entdecken">Entdecken</button>
+    <button data-tab="meine">Meine</button>
+  </nav>
+  <div id="panes">
+
+    <div class="pane on" id="pane-touren">
+      <div class="row">
+        <div class="seg" id="tourKind">
+          <button data-k="hike" class="on">Wandern</button>
+          <button data-k="bike">Rad</button>
+          <button data-k="all">Alle</button>
+        </div>
+      </div>
+      <div class="row">
+        <input id="tourFilter" type="search" placeholder="Filtern, z. B. Hexen, Gele, Ems …">
+        <button id="tourLoad" class="btn">Im Kartenausschnitt</button>
+      </div>
+      <div class="chips" id="tourQuick"></div>
+      <div id="tourList" class="list"><p class="empty">Tippe auf „Im Kartenausschnitt“, um alle markierten Routen der sichtbaren Gegend zu laden, oder suche nach einem Namen.</p></div>
+      <div id="tourDetail" hidden></div>
+    </div>
+
+    <div class="pane" id="pane-planen">
+      <div class="row">
+        <div class="seg" id="planMode">
+          <button data-m="hike" class="on">Zu Fuß</button>
+          <button data-m="bike">Fahrrad</button>
+        </div>
+      </div>
+      <p class="hint" id="planHint">Tippe auf die Karte, um Wegpunkte zu setzen. Punkte lassen sich verschieben, tippen entfernt sie.</p>
+      <div id="planStats" class="stats"></div>
+      <canvas id="profile" height="110" hidden></canvas>
+      <div class="row wrap">
+        <button id="planUndo" class="btn ghost">Rückgängig</button>
+        <button id="planLoop" class="btn ghost">Rundtour</button>
+        <button id="planRev" class="btn ghost">Umkehren</button>
+        <button id="planClear" class="btn ghost">Leeren</button>
+      </div>
+      <div class="row">
+        <input id="planName" placeholder="Name der Route">
+        <button id="planSave" class="btn">Speichern</button>
+      </div>
+      <div class="row">
+        <button id="planGo" class="btn go wide">Route jetzt starten</button>
+      </div>
+    </div>
+
+    <div class="pane" id="pane-entdecken">
+      <div class="row">
+        <button id="discLoad" class="btn wide">Besondere Orte hier in der Nähe</button>
+      </div>
+      <div id="discList" class="cards"><p class="empty">Burgen, Mühlen, Moore, Museen, Aussichtspunkte – mit Bildern und Beschreibung aus Wikipedia.</p></div>
+    </div>
+
+    <div class="pane" id="pane-meine">
+      <div class="row wrap">
+        <label class="btn ghost file">GPX importieren<input type="file" id="gpxIn" accept=".gpx,application/gpx+xml,application/xml,text/xml"></label>
+      </div>
+      <h3>Routen</h3><div id="myRoutes" class="list"></div>
+      <h3>Aufzeichnungen</h3><div id="myTracks" class="list"></div>
+      <h3>Markierungen</h3><div id="myMarks" class="list"></div>
+      <p class="small">Alles wird nur auf diesem iPhone gespeichert.</p>
+    </div>
+  </div>
+</section>
+
+<div id="modal" hidden><div class="box" id="modalBox"></div></div>
+<div id="toast" hidden></div>
+
+<script src="vendor/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
