@@ -1,13 +1,14 @@
 // Offline-Unterstützung: App-Dateien vorhalten, besuchte Kartenkacheln zwischenspeichern
-const V = 'wk-v6';
+const V = 'wk-v7';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'vendor/leaflet.js', 'vendor/leaflet.css', 'icons/icon-192.png', 'icons/icon-180.png'];
 const TILES = 'wk-tiles';
+const OFFLINE = 'wk-offline'; // heruntergeladene Offline-Karten – nie automatisch löschen
 const TILE_HOSTS = /tile\.openstreetmap\.org|tile\.opentopomap\.org|tile-cyclosm|waymarkedtrails\.org|arcgisonline\.com|upload\.wikimedia\.org/;
 const MAX_TILES = 4000;
 
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(
-  caches.keys().then(ks => Promise.all(ks.filter(k => k !== V && k !== TILES).map(k => caches.delete(k)))).then(() => self.clients.claim())
+  caches.keys().then(ks => Promise.all(ks.filter(k => k !== V && k !== TILES && k !== OFFLINE).map(k => caches.delete(k)))).then(() => self.clients.claim())
 ));
 
 let n = 0;
@@ -21,6 +22,8 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   if (TILE_HOSTS.test(u.hostname)) {
     e.respondWith(caches.open(TILES).then(async c => {
+      const off = await (await caches.open(OFFLINE)).match(e.request.url);
+      if (off) return off;
       const hit = await c.match(e.request);
       if (hit) return hit;
       try {

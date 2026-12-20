@@ -218,3 +218,6 @@ details.help summary{font-weight:700;font-size:16px;padding:10px 0;cursor:pointe
 details.help ol{margin:4px 0 8px;padding-left:20px}
 details.help li{margin:6px 0}
 #modal .box h2{font-size:22px}
+
+#offBadge{position:fixed;left:12px;bottom:calc(var(--sheetH,40vh) + 16px);z-index:950;background:#222;color:#fff;font-size:13px;font-weight:700;padding:6px 12px;border-radius:14px}
+#offProg .surf{height:10px;background:var(--line)}

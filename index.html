@@ -149,6 +149,7 @@
         <input id="planName" placeholder="Name der Route">
         <button id="planSave" class="btn">Speichern</button>
       </div>
+      <div class="row"><button id="planOff" class="btn ghost wide">Offline speichern</button></div>
       <div class="row">
         <button id="planGo" class="btn go wide">Route jetzt starten</button>
       </div>
@@ -169,6 +170,9 @@
       <h3>Routen</h3><div id="myRoutes" class="list"></div>
       <h3>Aufzeichnungen</h3><div id="myTracks" class="list"></div>
       <h3>Markierungen</h3><div id="myMarks" class="list"></div>
+      <h3>Offline-Karten</h3>
+      <div class="row"><button class="btn wide" id="offArea">Kartenausschnitt offline speichern</button></div>
+      <div id="myOffline" class="list"></div>
       <p class="small">Alles wird nur auf diesem iPhone gespeichert.</p>
     </div>
   </div>
@@ -176,6 +180,7 @@
 
 <div id="modal" hidden><div class="box" id="modalBox"></div></div>
 <div id="toast" hidden></div>
+<div id="offBadge" hidden>Offline</div>
 
 <script src="vendor/leaflet.js"></script>
 <script src="app.js"></script>

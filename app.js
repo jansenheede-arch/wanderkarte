@@ -484,6 +484,7 @@ async function openTour(id) {
         <button class="btn go" id="tGo">Route starten</button>
         <button class="btn" id="tSave">Speichern</button>
         <button class="btn ghost" id="tGpx">GPX</button>
+        <button class="btn ghost" id="tOff">Offline speichern</button>
         <button class="btn ghost" id="tNear">Orte entlang</button>
       </div>
       <p class="small">Quelle: OpenStreetMap. Hat eine Route Varianten oder Abstecher, sind sie in der Länge enthalten.</p>`;
@@ -491,6 +492,7 @@ async function openTour(id) {
     $('tGo').onclick = () => startNav({ name: curTour.name, mode: curTour.mode, lines: curTour.lines, len: curTour.len });
     $('tSave').onclick = async () => { await saveRoute({ id: uid(), name: curTour.name, mode: curTour.mode, lines: curTour.lines, len: curTour.len, src: 'OSM ' + id, created: Date.now() }); toast('Unter „Meine“ gespeichert'); };
     $('tGpx').onclick = () => exportGpx(curTour.name, curTour.lines, 'trk');
+    $('tOff').onclick = () => offlineRoute(curTour.name, curTour.lines);
     $('tNear').onclick = () => { const bo = pl.getBounds(); showTab('entdecken'); discover(bo.getCenter(), Math.min(10000, Math.max(2000, hav([bo.getSouth(), bo.getWest()], [bo.getNorth(), bo.getEast()]) / 2))); };
   } catch {
     d.innerHTML = `<button class="btn ghost small" id="tBack">‹ Zurück zur Liste</button><p class="empty">Verlauf konnte nicht geladen werden.</p>`;
@@ -575,7 +577,7 @@ function renderPlanStats() {
   const has = plan.wps.length > 1 && plan.line.length;
   $('planStats').innerHTML = has ? `<div><b>${km(plan.len)}</b><span>Strecke</span></div><div><b>${dur(plan.time)}</b><span>Gehzeit${plan.mode === 'bike' ? ' (Rad)' : ''}</span></div><div><b>${Math.round(plan.asc)} m</b><span>Anstieg</span></div>` : '';
   drawProfile($('profile'), has ? plan.line : [], has ? plan.ele : []);
-  $('planSave').disabled = $('planGo').disabled = !has;
+  $('planSave').disabled = $('planGo').disabled = $('planOff').disabled = !has;
 }
 function drawProfile(cv, line, ele) {
   if (!line.length || !ele.length || ele.every(v => v == null)) { cv.hidden = true; return; }
@@ -603,6 +605,7 @@ $('planSave').onclick = async () => {
   await saveRoute({ id: uid(), name, mode: plan.mode, lines: [plan.line], ele: plan.ele, wps: plan.wps, len: plan.len, asc: plan.asc, time: plan.time, created: Date.now() });
   $('planName').value = ''; toast(`„${name}“ gespeichert`);
 };
+$('planOff').onclick = () => offlineRoute($('planName').value.trim() || 'Geplante Route', [plan.line]);
 $('planGo').onclick = () => startNav({ name: $('planName').value.trim() || 'Geplante Route', mode: plan.mode, lines: [plan.line], len: plan.len });
 
 /* ---------- Rundweg-Beschreibung (Stil wie AllTrails) ---------- */
@@ -866,7 +869,7 @@ function renderLoops() {
         <p>${esc(loopText(l))}</p>
         ${l.enriched ? '' : '<p class="small">Lade Infos zur Landschaft und zu Sehenswertem …</p>'}
         ${l.info && l.info.pois.length ? `<div class="lpois">${l.info.pois.slice(0, 8).map((p, j) => `<button data-poi="${j}" data-i="${i}">${esc(p.kind)}${p.name ? ': ' + esc(p.name) : ''}</button>`).join('')}</div>` : ''}
-        <div class="row wrap"><button class="btn go" data-a="go" data-i="${i}">Starten</button><button class="btn" data-a="save" data-i="${i}">Speichern</button><button class="btn ghost" data-a="edit" data-i="${i}">Anpassen</button><button class="btn ghost" data-a="gpx" data-i="${i}">GPX</button></div>
+        <div class="row wrap"><button class="btn go" data-a="go" data-i="${i}">Starten</button><button class="btn" data-a="save" data-i="${i}">Speichern</button><button class="btn ghost" data-a="edit" data-i="${i}">Anpassen</button><button class="btn ghost" data-a="gpx" data-i="${i}">GPX</button><button class="btn ghost" data-a="off" data-i="${i}">Offline speichern</button></div>
       </div>` : ''}
     </div>`;
   }).join('') + '<div class="row" style="margin-top:12px"><button class="btn ghost wide" id="rundAgain">Neu suchen (andere Varianten)</button></div>';
@@ -886,6 +889,7 @@ $('rundList').onclick = async e => {
   if (a === 'go') startNav({ name, mode: l.mode, lines: [l.line], len: l.len });
   if (a === 'save') { await saveRoute({ id: uid(), name, mode: l.mode, lines: [l.line], ele: l.ele, wps: l.wps, len: l.len, asc: l.asc, time: l.time, created: Date.now() }); toast('Unter „Meine“ gespeichert'); }
   if (a === 'gpx') exportGpx(name, [l.line], 'trk');
+  if (a === 'off') offlineRoute(name, [l.line]);
   if (a === 'edit') { rundLayer.clearLayers(); showTab('planen'); plan.mode = l.mode; [...$('planMode').children].forEach(x => x.classList.toggle('on', x.dataset.m === l.mode)); plan.wps = l.wps.map(p => p.slice()); $('planName').value = name; drawPlan(); routePlan(); toast('Punkte verschieben, um die Runde anzupassen'); }
 };
 
@@ -924,6 +928,7 @@ function itemMenu(k, x) {
       <button class="btn" data-a="show">Auf Karte</button>
       ${k === 'routes' && x.wps ? '<button class="btn ghost" data-a="edit">Bearbeiten</button>' : ''}
       <button class="btn ghost" data-a="gpx">GPX teilen</button>
+      <button class="btn ghost" data-a="off">Offline speichern</button>
       <button class="btn ghost" data-a="ren">Umbenennen</button>
       <button class="btn danger" data-a="del">Löschen</button>
     </div><button class="btn ghost wide" data-a="x">Schließen</button>`, async a => {
@@ -931,6 +936,7 @@ function itemMenu(k, x) {
     if (a === 'show') { closeModal(); showSaved(x, k); snapSheet(0); }
     if (a === 'edit') { closeModal(); showTab('planen'); plan.mode = x.mode; [...$('planMode').children].forEach(b => b.classList.toggle('on', b.dataset.m === x.mode)); plan.wps = x.wps.map(p => p.slice()); $('planName').value = x.name; drawPlan(); routePlan(); }
     if (a === 'gpx') exportGpx(x.name, x.lines, k === 'tracks' ? 'trk' : 'trk', x.times);
+    if (a === 'off') offlineRoute(x.name, x.lines);
     if (a === 'ren') {
       modal(`<h2>Umbenennen</h2><label for="mRen">Name</label><input id="mRen" value="${esc(x.name)}"><div class="row" style="margin-top:12px"><button class="btn wide" data-a="ok">Speichern</button></div>`, async b => {
         if (b === 'ok') { x.name = $('mRen').value.trim() || x.name; await persist(k); renderMine(); closeModal(); }
@@ -1237,6 +1243,143 @@ $('gpxIn').onchange = async e => {
   } catch { toast('Diese GPX-Datei konnte nicht gelesen werden'); }
 };
 
+/* ---------- Offline-Karten ---------- */
+// Heruntergeladene Kacheln liegen im Cache "wk-offline" (wird vom Service Worker zuerst gelesen, nie automatisch gelöscht).
+const OFF_CACHE = 'wk-offline', OFF_MAXZ = 16, OFF_MINZ = 9, OFF_LIMIT = 6000;
+const lon2x = (lon, z) => Math.floor((lon + 180) / 360 * 2 ** z);
+const lat2y = (lat, z) => { const r = rad(lat); return Math.floor((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * 2 ** z); };
+function tilesForBounds(b) {
+  const t = [];
+  for (let z = OFF_MINZ; z <= OFF_MAXZ; z++) {
+    const x0 = lon2x(b.getWest(), z), x1 = lon2x(b.getEast(), z), y0 = lat2y(b.getNorth(), z), y1 = lat2y(b.getSouth(), z);
+    for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) t.push([x, y, z]);
+  }
+  return t;
+}
+function tilesForLines(lines) {
+  const set = new Set();
+  for (let z = OFF_MINZ; z <= OFF_MAXZ; z++) {
+    const step = 40075016 * Math.cos(rad(lines[0][0][0])) / 2 ** z / 3; // ca. 1/3 Kachel
+    lines.forEach(l => {
+      let acc = step;
+      for (let i = 0; i < l.length; i++) {
+        if (i) acc += hav(l[i - 1], l[i]);
+        if (acc < step && i !== l.length - 1) continue;
+        acc = 0;
+        const x = lon2x(l[i][1], z), y = lat2y(l[i][0], z), ring = z >= 13 ? 1 : 0; // ca. 300–600 m links und rechts
+        for (let dx = -ring; dx <= ring; dx++) for (let dy = -ring; dy <= ring; dy++) set.add(`${x + dx},${y + dy},${z}`);
+      }
+    });
+  }
+  return [...set].map(s => s.split(',').map(Number));
+}
+function offLayers() {
+  const base = baseName === 'Satellit' ? 'Standard' : baseName; // Satellitenbilder dürfen nicht offline gespeichert werden
+  const ls_ = [[base, BASES[base]]];
+  if (ovState.hike) ls_.push(['Wanderwege', OV.hike]);
+  if (ovState.bike) ls_.push(['Radwege', OV.bike]);
+  return ls_;
+}
+const tileUrl = (layer, [x, y, z]) => { const p = L.point(x, y); p.z = z; return layer.getTileUrl(p); };
+let OFFS = [];
+const mbTxt = b => b < 1048576 ? 'unter 1 MB' : 'ca. ' + Math.round(b / 1048576) + ' MB';
+store.get('offline').then(v => { OFFS = v || []; renderOffline(); });
+async function renderOffline() {
+  const el = $('myOffline'); if (!el) return;
+  let usage = '';
+  try { const e = await navigator.storage?.estimate?.(); if (e && e.usage) usage = ` · Speicher belegt: ${(e.usage / 1048576).toFixed(0)} MB`; } catch {}
+  el.innerHTML = (OFFS.length ? OFFS.map(o => `<div class="it"><span class="sym" style="background:#17352a">${o.kind === 'route' ? 'Weg' : 'Karte'}</span><span class="tx"><b>${esc(o.name)}</b><small>${o.count} Kacheln · ${mbTxt(o.bytes)} · ${new Date(o.created).toLocaleDateString('de-DE')} · ${esc(o.layers.join(', '))}</small></span><button class="more" data-off="${esc(o.id)}" aria-label="Optionen">⋯</button></div>`).join('')
+    : '<p class="empty">Noch keine Karten gespeichert.</p>') + `<p class="small">Gespeichert wird bis Zoomstufe ${OFF_MAXZ} – Wege und Straßen gut erkennbar.${usage}</p>`;
+}
+$('myOffline').onclick = e => {
+  const b = e.target.closest('[data-off]'); if (!b) return;
+  const o = OFFS.find(x => x.id === b.dataset.off); if (!o) return;
+  modal(`<h2>${esc(o.name)}</h2><p>${o.count} Kacheln, ${mbTxt(o.bytes)}.</p>
+    <div class="row wrap"><button class="btn" data-a="show">Auf Karte zeigen</button><button class="btn danger" data-a="del">Löschen</button></div><button class="btn ghost wide" data-a="x">Schließen</button>`, async a => {
+    if (a === 'show') { closeModal(); map.fitBounds(o.bounds); snapSheet(0); }
+    if (a === 'del') {
+      OFFS = OFFS.filter(x => x !== o);
+      const keep = new Set(OFFS.flatMap(x => x.urls));
+      try { const c = await caches.open(OFF_CACHE); for (const u of o.urls) if (!keep.has(u)) await c.delete(u); } catch {}
+      await store.set('offline', OFFS); renderOffline(); closeModal(); toast('Offline-Karte gelöscht');
+    }
+    if (a === 'x') closeModal();
+  });
+};
+function offlineDownload(name, kind, tiles, bounds) {
+  if (!('caches' in window)) return toast('Dieser Browser kann keine Karten speichern');
+  const layers = offLayers();
+  const urls = layers.flatMap(([, l]) => tiles.map(t => tileUrl(l, t)));
+  if (urls.length > OFF_LIMIT * layers.length) return toast('Der Bereich ist zu groß – bitte weiter hineinzoomen oder eine kürzere Route wählen', 5000);
+  const mb = Math.round(tiles.length * (layers.length > 1 ? 0.035 : 0.025));
+  modal(`<h2>Offline speichern</h2>
+    <p><b>${esc(name)}</b></p>
+    <div class="stats"><div><b>${tiles.length.toLocaleString('de-DE')}</b><span>Kartenkacheln</span></div><div><b>ca. ${Math.max(1, mb)} MB</b><span>Download</span></div><div><b>${OFF_MAXZ}</b><span>max. Zoom</span></div></div>
+    <p>Karte: ${esc(layers.map(l => l[0]).join(' + '))}. ${baseName === 'Satellit' ? 'Satellitenbilder dürfen nicht offline gespeichert werden – es wird die Standardkarte gespeichert.' : ''}</p>
+    <p class="small">Am besten im WLAN herunterladen. Die Karte bleibt auf dem iPhone, bis du sie unter „Meine“ löschst.</p>
+    <div id="offProg" hidden><div class="surf"><i id="offBar" style="width:0;background:var(--heide)"></i></div><p class="small" id="offTxt"></p></div>
+    <div class="row"><button class="btn go wide" data-a="go" id="offGo">Herunterladen</button><button class="btn ghost" data-a="x" id="offX">Abbrechen</button></div>`, async a => {
+    if (a === 'x') { offCancel = true; closeModal(); return; }
+    if (a !== 'go') return;
+    $('offGo').disabled = true; $('offProg').hidden = false; offCancel = false;
+    try { await navigator.storage?.persist?.(); } catch {}
+    const c = await caches.open(OFF_CACHE);
+    let done = 0, bytes = 0, fail = 0, i = 0;
+    const worker = async () => {
+      while (i < urls.length && !offCancel) {
+        const u = urls[i++];
+        try {
+          let r = await c.match(u);
+          if (!r) {
+            try { r = await fetch(u, { mode: 'cors' }); } catch { r = await fetch(u, { mode: 'no-cors' }); }
+            if (r.ok || r.type === 'opaque') { await c.put(u, r.clone()); } else fail++;
+          }
+          if (r && r.ok) { const len = +r.headers.get('content-length'); bytes += len || 20000; } else bytes += 20000;
+        } catch { fail++; }
+        done++;
+        if (done % 10 === 0 || done === urls.length) {
+          const bar = $('offBar'), txt = $('offTxt');
+          if (bar) bar.style.width = (done / urls.length * 100).toFixed(1) + '%';
+          if (txt) txt.textContent = `${done.toLocaleString('de-DE')} von ${urls.length.toLocaleString('de-DE')} geladen`;
+        }
+      }
+    };
+    await Promise.all([worker(), worker(), worker()]);
+    if (offCancel) return;
+    const o = { id: uid(), name, kind, count: urls.length, bytes, urls, layers: layers.map(l => l[0]), bounds: [[bounds.getSouth(), bounds.getWest()], [bounds.getNorth(), bounds.getEast()]], created: Date.now() };
+    OFFS.unshift(o); await store.set('offline', OFFS); renderOffline();
+    closeModal();
+    toast(fail > urls.length * .05 ? `Gespeichert, aber ${fail} Kacheln fehlen (Verbindung?). Einfach nochmal laden.` : 'Offline-Karte gespeichert – funktioniert jetzt ohne Internet', 5000);
+  });
+}
+let offCancel = false;
+async function offlineArea() {
+  const b = map.getBounds();
+  if (map.getZoom() < 10) return toast('Bitte näher heranzoomen – der Ausschnitt ist zu groß');
+  const c = map.getCenter();
+  let name = `Karte um ${c.lat.toFixed(3)}, ${c.lng.toFixed(3)}`;
+  try {
+    const r = await getJSON(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=14&accept-language=de&lat=${c.lat}&lon=${c.lng}`, {}, 6000);
+    const a = r.address || {}, n = a.village || a.town || a.city || a.hamlet || a.suburb || a.municipality;
+    if (n) name = 'Karte ' + n;
+  } catch {}
+  offlineDownload(name, 'area', tilesForBounds(b), b);
+}
+function offlineRoute(name, lines) {
+  lines = lines.filter(l => l.length > 1); if (!lines.length) return;
+  offlineDownload(name, 'route', tilesForLines(lines), L.polyline(lines).getBounds());
+}
+$('offArea').onclick = offlineArea;
+// Bei fehlendem Netz: vorhandene Kacheln bis Zoom 16 hochskalieren statt grauer Flächen
+function applyOffline() {
+  const off = !navigator.onLine;
+  [...Object.values(BASES), OV.hike, OV.bike].forEach(l => { l.options.maxNativeZoom = off ? OFF_MAXZ : undefined; if (map.hasLayer(l)) l.redraw(); });
+  $('offBadge').hidden = !off;
+}
+addEventListener('online', () => { applyOffline(); toast('Wieder online'); });
+addEventListener('offline', () => { applyOffline(); toast('Offline – gespeicherte Karten werden genutzt', 4000); });
+applyOffline();
+
 /* ---------- Dialog ---------- */
 function modal(html, onAction) {
   $('modalBox').innerHTML = html; $('modal').hidden = false;
@@ -1249,7 +1392,7 @@ $('modal').addEventListener('click', e => { if (e.target === $('modal')) closeMo
 loadData();
 drawPlan(); renderPlanStats();
 setTimeout(() => { if (tab === 'touren') loadToursInView(false); }, 400);
-if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
 /* ---------- Kurzanleitung ---------- */
 const HELP = [
   ['Standort freigeben', `<ol>
@@ -1265,6 +1408,7 @@ const HELP = [
   ['Navigation &amp; Abbiege-Ansagen', `<p>Bei jeder Route auf <b>„Starten“</b> tippen. Das Handy sagt an, wann du abbiegen musst, und warnt, wenn du die Route verlässt. <b>Wichtig:</b> App geöffnet lassen und Lautstärke hoch – bei gesperrtem Bildschirm stoppen GPS und Ansagen.</p>`],
   ['Markierungen setzen', `<p><b>Lange auf die Karte drücken</b> → „Markierung setzen“. Name, Notiz, Farbe und ein Foto hinzufügen. Alle Markierungen findest du unter <b>Meine</b>.</p>`],
   ['Entdecken', `<p>Unter <b>Entdecken</b> zeigt die App besondere Orte in der Nähe – Burgen, Mühlen, Moore, Museen – mit Bild und Beschreibung. „Route hierhin“ plant den Weg dorthin.</p>`],
+  ['Offline-Karten (Daten sparen)', `<p>Daheim im <b>WLAN</b>: unter <b>Meine → „Kartenausschnitt offline speichern“</b> lädt die App den sichtbaren Ausschnitt herunter. Bei jeder Route, Tour und Runde gibt es außerdem <b>„Offline speichern“</b> – dann wird nur der Streifen entlang der Strecke geladen. Unterwegs zeigt die App die Karte ohne mobile Daten, GPS und Navigation laufen weiter. Neue Routen suchen, Rundwege berechnen und „Entdecken“ brauchen aber Internet. Satellitenbilder lassen sich nicht offline speichern.</p>`],
   ['Strecke aufzeichnen', `<p>Der <b>rote Knopf</b> rechts zeichnet deinen Weg auf. „Stopp &amp; Speichern“ legt ihn unter „Meine“ ab, auch als GPX zum Teilen.</p>`],
   ['Kartenansicht', `<p>Mit dem Knopf <b>Ebenen</b> (oberster Knopf rechts) wechselst du zwischen Standard, Topo, Rad und Satellit und blendest Wander- oder Radwege ein und aus.</p>`]
 ];
