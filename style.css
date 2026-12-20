@@ -211,3 +211,10 @@ body.nav #toast{top:calc(var(--sat) + 150px)}
 .surfl i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}
 .lpois{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
 .lpois button{border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:6px 10px;font-size:13px}
+
+.sig{font-size:9px;opacity:.75;letter-spacing:.2px}
+details.help{border-bottom:1px solid var(--line);padding:4px 0}
+details.help summary{font-weight:700;font-size:16px;padding:10px 0;cursor:pointer;list-style-position:inside}
+details.help ol{margin:4px 0 8px;padding-left:20px}
+details.help li{margin:6px 0}
+#modal .box h2{font-size:22px}

@@ -60,7 +60,7 @@ const ALL_BBOX = [50.3, 5.8, 53.6, 9.5]; // s,w,n,e – gesamtes Gebiet
 /* ---------- Karte ---------- */
 const last = ls.get('view', { c: [52.98, 7.2], z: 11 });
 const map = L.map('map', { zoomControl: false, attributionControl: true, tap: false }).setView(last.c, last.z);
-map.attributionControl.setPrefix(false);
+map.attributionControl.setPrefix('<span class="sig">Jansen.Heede</span>');
 const OSM = '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
 const BASES = {
   Standard: L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: OSM }),
@@ -1250,11 +1250,36 @@ loadData();
 drawPlan(); renderPlanStats();
 setTimeout(() => { if (tab === 'touren') loadToursInView(false); }, 400);
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+/* ---------- Kurzanleitung ---------- */
+const HELP = [
+  ['Standort freigeben', `<ol>
+    <li>Tippe rechts unten auf den <b>Standort-Knopf</b> (Kreis mit Fadenkreuz).</li>
+    <li>Das iPhone fragt, ob die App deinen Standort verwenden darf: <b>Erlauben</b> tippen.</li>
+    <li>Kommt keine Abfrage oder steht dort „verweigert“: iPhone-<b>Einstellungen</b> öffnen → <b>Datenschutz &amp; Sicherheit</b> → <b>Ortungsdienste</b> einschalten. Dann weiter unten <b>Chrome</b> (oder <b>Safari</b>, wenn du die App vom Home-Bildschirm startest) → <b>„Beim Verwenden der App“</b> und <b>„Genauer Standort“</b> an.</li>
+    <li>App ganz schließen und neu öffnen.</li></ol>
+    <p>Der Knopf hat drei Stufen: <b>blau</b> = Karte folgt dir, nochmal tippen = <b>Kompass</b> (Blickrichtung), nochmal = nur anzeigen.</p>`],
+  ['App auf den Home-Bildschirm', `<p>In Chrome auf das <b>Teilen-Symbol</b> oben rechts tippen → <b>„Zum Home-Bildschirm“</b>. In Safari unten auf Teilen → „Zum Home-Bildschirm“. Danach startet die Wanderkarte wie eine normale App.</p>`],
+  ['Touren – markierte Routen', `<p>Karte auf eine Gegend schieben, z. B. Sellingen. Unter <b>Touren</b> erscheinen automatisch alle Routen mit <b>Farbe der Markierung</b> und <b>Länge</b>. Auf der Karte kannst du eine farbige Linie antippen. Oben in der Suche findest du Routen auch nach Namen, z. B. „Hexen“ oder „Gele“.</p>`],
+  ['Rundwege nach Länge', `<p>Unter <b>Rundwege</b> Zu Fuß oder Rad wählen, die Länge (1–40 km) einstellen und <b>„Rundwege suchen“</b> tippen. Du bekommst mehrere Runden ab deinem Standort, mit Schwierigkeit, Landschaft, Wegearten und Einkehr.</p>`],
+  ['Eigene Route planen', `<p>Unter <b>Planen</b> nacheinander auf die Karte tippen – die Route folgt echten Wegen. Punkte lassen sich verschieben, Antippen löscht sie. Mit <b>Rundtour</b> geht es zurück zum Start. <b>Speichern</b> legt die Route unter „Meine“ ab.</p>`],
+  ['Navigation &amp; Abbiege-Ansagen', `<p>Bei jeder Route auf <b>„Starten“</b> tippen. Das Handy sagt an, wann du abbiegen musst, und warnt, wenn du die Route verlässt. <b>Wichtig:</b> App geöffnet lassen und Lautstärke hoch – bei gesperrtem Bildschirm stoppen GPS und Ansagen.</p>`],
+  ['Markierungen setzen', `<p><b>Lange auf die Karte drücken</b> → „Markierung setzen“. Name, Notiz, Farbe und ein Foto hinzufügen. Alle Markierungen findest du unter <b>Meine</b>.</p>`],
+  ['Entdecken', `<p>Unter <b>Entdecken</b> zeigt die App besondere Orte in der Nähe – Burgen, Mühlen, Moore, Museen – mit Bild und Beschreibung. „Route hierhin“ plant den Weg dorthin.</p>`],
+  ['Strecke aufzeichnen', `<p>Der <b>rote Knopf</b> rechts zeichnet deinen Weg auf. „Stopp &amp; Speichern“ legt ihn unter „Meine“ ab, auch als GPX zum Teilen.</p>`],
+  ['Kartenansicht', `<p>Mit dem Knopf <b>Ebenen</b> (oberster Knopf rechts) wechselst du zwischen Standard, Topo, Rad und Satellit und blendest Wander- oder Radwege ein und aus.</p>`]
+];
+function showHelp() {
+  modal(`<h2>Kurzanleitung</h2>${HELP.map(([h, b], i) => `<details class="help" ${i === 0 ? 'open' : ''}><summary>${h}</summary>${b}</details>`).join('')}
+    <p class="small">Deine Routen und Markierungen bleiben nur auf diesem iPhone gespeichert.</p>
+    <button class="btn wide" data-a="x">Schließen</button>`, a => { if (a === 'x') closeModal(); });
+}
+$('btnHelp').onclick = showHelp;
+$('helpOpen').onclick = showHelp;
 if (!ls.get('seenIntro', false)) {
   ls.set('seenIntro', true);
   modal(`<h2>Willkommen</h2>
     <p>Alle markierten Wander- und Radwege sind auf der Karte eingezeichnet – vom Emsland über NRW bis Bourtange, Westerwolde und Groningen.</p>
-    <p><b>Touren</b>: markierte Routen finden (z. B. Hexen-Route, Gele Route).<br><b>Planen</b>: eigene Route antippen.<br><b>Entdecken</b>: besondere Orte mit Bildern.<br><b>Lange drücken</b> auf die Karte: Markierung setzen.</p>
-    <button class="btn wide" data-a="x">Los geht's</button>`, () => closeModal());
+    <p>Tippe zuerst rechts unten auf den <b>Standort-Knopf</b> und dann auf <b>Erlauben</b>, damit die App weiß, wo du bist.</p>
+    <div class="row"><button class="btn wide" data-a="help">Kurzanleitung lesen</button><button class="btn ghost" data-a="x">Los geht's</button></div>`, a => { if (a === 'help') showHelp(); else closeModal(); });
 }
 }
