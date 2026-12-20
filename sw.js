@@ -1,5 +1,5 @@
 // Offline-Unterstützung: App-Dateien vorhalten, besuchte Kartenkacheln zwischenspeichern
-const V = 'wk-v14';
+const V = 'wk-v15';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'vendor/leaflet.js', 'vendor/leaflet.css', 'icons/icon-192.png', 'icons/icon-180.png', 'impressum.html'];
 const TILES = 'wk-tiles';
 const OFFLINE = 'wk-offline'; // heruntergeladene Offline-Karten – nie automatisch löschen
@@ -36,7 +36,7 @@ self.addEventListener('fetch', e => {
   }
   if (u.origin === location.origin) {
     // App-Dateien: Netz zuerst (für Updates), sonst Cache
-    e.respondWith(fetch(e.request).then(r => { const cl = r.clone(); caches.open(V).then(c => c.put(e.request, cl)); return r; })
+    e.respondWith(fetch(e.request, { cache: 'no-cache' }).then(r => { const cl = r.clone(); caches.open(V).then(c => c.put(e.request, cl)); return r; })
       .catch(() => caches.match(e.request).then(r => r || caches.match('index.html'))));
   }
 });

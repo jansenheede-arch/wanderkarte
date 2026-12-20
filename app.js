@@ -1548,7 +1548,13 @@ $('modal').addEventListener('click', e => { if (e.target === $('modal')) closeMo
 loadData();
 drawPlan(); renderPlanStats();
 setTimeout(() => { if (tab === 'touren') loadToursInView(false); }, 400);
-if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
+const APP_VERSION = '15';
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => { r.update().catch(() => {}); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') r.update().catch(() => {}); }); }).catch(() => {});
+  // Neue Version aktiv → einmal neu laden, damit sofort alles aktuell ist (nicht während Navigation/Aufzeichnung)
+  let reloaded = false, hadCtrl = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (!hadCtrl) { hadCtrl = true; return; } if (reloaded || nav || rec) return; reloaded = true; location.reload(); });
+}
 /* ---------- Impressum, Datenschutz, Quellen ---------- */
 async function showLegal(part) {
   modal('<p class="empty">Lade …</p>', () => {});
@@ -1607,7 +1613,7 @@ const HELP = [
 ];
 function showHelp() {
   modal(`<h2>Kurzanleitung</h2>${HELP.map(([h, b], i) => `<details class="help" ${i === 0 ? 'open' : ''}><summary>${h}</summary>${b}</details>`).join('')}
-    <p class="small">Deine Routen und Markierungen bleiben nur auf diesem iPhone gespeichert.</p>
+    <p class="small">Deine Routen und Markierungen bleiben nur auf diesem iPhone gespeichert. App-Version ${APP_VERSION}.</p>
     <div class="row wrap"><button class="btn ghost" data-legal="quellen">Quellen &amp; Lizenzen</button><button class="btn ghost" data-legal="impressum">Impressum</button><button class="btn ghost" data-legal="datenschutz">Datenschutz</button></div>
     <button class="btn wide" data-a="x">Schließen</button>`, a => { if (a === 'x') closeModal(); });
 }
