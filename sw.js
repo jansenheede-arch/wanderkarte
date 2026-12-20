@@ -1,5 +1,5 @@
 // Offline-Unterstützung: App-Dateien vorhalten, besuchte Kartenkacheln zwischenspeichern
-const V = 'wk-v12';
+const V = 'wk-v14';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'vendor/leaflet.js', 'vendor/leaflet.css', 'icons/icon-192.png', 'icons/icon-180.png', 'impressum.html'];
 const TILES = 'wk-tiles';
 const OFFLINE = 'wk-offline'; // heruntergeladene Offline-Karten – nie automatisch löschen

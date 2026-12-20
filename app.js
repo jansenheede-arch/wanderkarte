@@ -297,12 +297,21 @@ map.on('contextmenu', e => showCtx(e.latlng));
 }
 
 /* ---------- Markierte Touren (Overpass) ---------- */
-const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter'];
+// Mehrere öffentliche Overpass-Server: der zuletzt funktionierende wird zuerst gefragt
+const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.openstreetmap.fr/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter'];
+let opGood = ls.get('opGood', 0);
 async function overpass(ql) {
   let err;
-  for (const u of OVERPASS) {
-    try { return await getJSON(u, { method: 'POST', body: 'data=' + encodeURIComponent(ql), headers: { 'Content-Type': 'application/x-www-form-urlencoded' } }, 60000); }
-    catch (e) { err = e; }
+  const order = OVERPASS.map((_, i) => (i + opGood) % OVERPASS.length);
+  for (const [n, i] of order.entries()) {
+    try {
+      // Server, die gestört sind, antworten oft mit einer HTML-Fehlerseite – getJSON wirft dann, und der nächste kommt dran
+      const d = await getJSON(OVERPASS[i], { method: 'POST', body: 'data=' + encodeURIComponent(ql), headers: { 'Content-Type': 'application/x-www-form-urlencoded' } }, n === 0 ? 30000 : 45000);
+      if (!d || !Array.isArray(d.elements)) throw new Error('keine Daten');
+      if (d.remark && /runtime error|timed out|out of memory/i.test(d.remark) && !d.elements.length) throw new Error(d.remark);
+      if (i !== opGood) { opGood = i; ls.set('opGood', i); }
+      return d;
+    } catch (e) { err = e; }
   }
   throw err;
 }
@@ -383,9 +392,20 @@ function swatch(t) {
   const c = routeColor(t), txt = esc((t.ref || '').slice(0, 4));
   return `<span class="sw" style="background:${c.bg}"><i style="background:${c.fg}"></i>${txt ? `<em style="color:${light(c.fg) ? '#222' : '#fff'}">${txt}</em>` : ''}</span>`;
 }
+/* Verlauf aus Overpass-Mitgliedern; bei abgeschnittenem Verlauf (out geom(bbox)) stehen null-Lücken drin → dort aufteilen */
+function wayLines(members) {
+  const out = [];
+  (members || []).forEach(m => {
+    if (m.type !== 'way' || !m.geometry) return;
+    let cur = [];
+    m.geometry.forEach(g => { if (g && g.lat != null) cur.push([g.lat, g.lon]); else { if (cur.length > 1) out.push(cur); cur = []; } });
+    if (cur.length > 1) out.push(cur);
+  });
+  return out;
+}
 function tourLen(e) {
   if (e._len) return e._len;
-  if (e.members) e._len = e.members.filter(m => m.geometry).reduce((s, m) => s + lineLen(m.geometry.map(g => [g.lat, g.lon])), 0);
+  if (e.members && !e._clipped) e._len = wayLines(e.members).reduce((s, l) => s + lineLen(l), 0);
   else if (e.tags.len && +e.tags.len > 0) e._len = +e.tags.len;
   else if (e.tags.distance) { const d = parseFloat(e.tags.distance.replace(',', '.')); if (d > 0) e._len = /m$/.test(e.tags.distance) && !/km/.test(e.tags.distance) ? d : d * 1000; }
   return e._len || 0;
@@ -431,13 +451,29 @@ async function loadToursInView(force) {
   const bb = `${b.getSouth()},${b.getWest()},${b.getNorth()},${b.getEast()}`;
   try {
     let els;
-    if (z >= 12) els = (await overpass(`[out:json][timeout:60];${SEL}(${bb});out geom;`)).elements; // mit Verlauf: farbig auf der Karte
-    else els = await queryTours(`${SEL}(${bb});`);
+    if (z >= 12) {
+      // Verlauf nur innerhalb des Ausschnitts laden – lange Fernwege wären sonst riesig
+      const pb = b.pad(.15), cb = `${pb.getSouth()},${pb.getWest()},${pb.getNorth()},${pb.getEast()}`;
+      els = (await overpass(`[out:json][timeout:60];${SEL}(${bb});out geom(${cb});`)).elements;
+      els.forEach(e => e._clipped = true);
+    } else els = await queryTours(`${SEL}(${bb});`);
     if (seq !== tourSeq) return;
     tours = els.filter(useful); tourMode = 'view';
     tourFilterText = $('tourFilter').value.trim().toLowerCase();
     drawAllTours(); renderTours('in diesem Kartenausschnitt');
-  } catch { if (seq === tourSeq) $('tourList').innerHTML = '<p class="empty">Der Routendienst antwortet gerade nicht – vermutlich überlastet. Bitte in ein paar Minuten erneut versuchen.</p>'; }
+    if (z >= 12) { // Gesamtlängen nachladen
+      queryTours(`${SEL}(${bb});`).then(ls => {
+        if (seq !== tourSeq) return;
+        const m = new Map(ls.map(e => [e.id, e.tags]));
+        tours.forEach(e => { const t = m.get(e.id); if (t && t.len) { e.tags.len = t.len; e._len = 0; } });
+        renderTours();
+      }).catch(() => {});
+    }
+  } catch (err) {
+    if (seq !== tourSeq) return;
+    $('tourList').innerHTML = `<p class="empty">Der Routendienst antwortet gerade nicht${/429/.test(err?.message) ? ' (zu viele Anfragen)' : ''}. Bitte gleich nochmal versuchen – bei sehr vielen Routen hilft es, etwas hineinzuzoomen.</p><button class="btn ghost wide" id="tourRetry">Nochmal versuchen</button>`;
+    $('tourRetry').onclick = () => loadToursInView(true);
+  }
 }
 /* Alle Routen farbig zeichnen; Tippen auf eine Linie öffnet sie */
 const allRenderer = L.canvas({ padding: .3 });
@@ -450,7 +486,7 @@ function drawAllTours() {
   allLayer.clearLayers();
   if (tourMode !== 'view') return;
   visibleTours().filter(e => e.members).forEach(e => {
-    const lines = e.members.filter(m => m.type === 'way' && m.geometry).map(m => m.geometry.map(g => [g.lat, g.lon]));
+    const lines = wayLines(e.members);
     if (!lines.length) return;
     const c = routeColor(e.tags).hex;
     if (light(c)) L.polyline(lines, { renderer: allRenderer, color: '#333', weight: 6, opacity: .5, interactive: false }).addTo(allLayer);
@@ -512,15 +548,23 @@ async function openTour(id, full) {
   d.innerHTML = `<button class="btn ghost small" id="tBack">‹ Zurück zur Liste</button><h2>${esc(meta.tags.name || meta.tags.ref || 'Route')}</h2><p class="empty">Lade Verlauf …</p>`;
   $('tBack').onclick = () => closeTour();
   try {
-    let rel = meta.members ? meta : (await overpass(`[out:json][timeout:60];relation(${id});out geom;`)).elements[0];
+    let partial = false, rel = meta.members && !meta._clipped ? meta : null;
+    if (!rel) {
+      const long = (+meta.tags.len || 0) > 150000 || /^(iwn|nwn|icn|ncn)$/.test(meta.tags.network || '');
+      if (long) { // sehr lange Route: nur ca. 40 km um den Kartenausschnitt
+        const c = map.getCenter(), dLat = .36, dLon = .6;
+        rel = (await overpass(`[out:json][timeout:90];relation(${id});out geom(${c.lat - dLat},${c.lng - dLon},${c.lat + dLat},${c.lng + dLon});`)).elements[0];
+        partial = true;
+      } else rel = (await overpass(`[out:json][timeout:90];relation(${id});out geom;`)).elements[0];
+    }
     if (!rel) throw 0;
-    let lines = rel.members.filter(m => m.type === 'way' && m.geometry).map(m => m.geometry.map(g => [g.lat, g.lon]));
+    let lines = wayLines(rel.members);
     const subs = rel.members.filter(m => m.type === 'relation');
     if (!lines.length && subs.length) { // Fernweg aus Etappen
       if (full !== true) return showStages(rel);
       d.querySelector('.empty').textContent = `Lade alle ${subs.length} Etappen …`;
       const all = (await overpass(`[out:json][timeout:120];relation(${id});rel(r);out geom;`)).elements;
-      lines = all.flatMap(r => (r.members || []).filter(m => m.type === 'way' && m.geometry).map(m => m.geometry.map(g => [g.lat, g.lon])));
+      lines = all.flatMap(r => wayLines(r.members));
       if (!lines.length) throw 0;
     }
     const t = rel.tags || {}, bike = isBike(t), col = routeColor(t);
@@ -534,7 +578,7 @@ async function openTour(id, full) {
     d.innerHTML = `<button class="btn ghost small" id="tBack">‹ Zurück zur Liste</button>
       <div class="thead">${swatch(t)}<h2>${esc(curTour.name)}</h2></div>
       <div class="meta">${esc([col.name && 'Markierung ' + col.name, bike ? 'Radroute' : 'Wanderroute', t.roundtrip === 'yes' && 'Rundweg', t.ref && 'Nr. ' + t.ref, NET[t.network], t.operator].filter(Boolean).join(' · '))}</div>
-      <div class="stats"><div><b>${km(len)}</b><span>Länge</span></div><div><b>${dur(time)}</b><span>${bike ? 'bei 16 km/h' : 'bei 4,5 km/h'}</span></div><div><b>${bike ? dur(len / SPEED.hike) : dur(len / SPEED.bike)}</b><span>${bike ? 'zu Fuß' : 'mit dem Rad'}</span></div></div>
+      <div class="stats"><div><b>${km(len)}</b><span>${partial ? 'Abschnitt' : 'Länge'}</span></div><div><b>${dur(time)}</b><span>${bike ? 'bei 16 km/h' : 'bei 4,5 km/h'}</span></div><div><b>${bike ? dur(len / SPEED.hike) : dur(len / SPEED.bike)}</b><span>${bike ? 'zu Fuß' : 'mit dem Rad'}</span></div></div>
       ${t.description ? `<p>${esc(t.description)}</p>` : ''}
       ${t.from || t.to ? `<p>${esc([t.from && 'Von ' + t.from, t.to && 'nach ' + t.to].filter(Boolean).join(' '))}</p>` : ''}
       ${t.website ? `<p><a href="${esc(/^https?:/.test(t.website) ? t.website : 'https://' + t.website)}" target="_blank" rel="noopener">Offizielle Seite der Route</a></p>` : ''}
@@ -545,6 +589,7 @@ async function openTour(id, full) {
         <button class="btn ghost" id="tOff">Offline speichern</button>
         <button class="btn ghost" id="tNear">Orte entlang</button>
       </div>
+      ${partial ? `<p class="small"><b>Sehr lange Route</b>${meta.tags.len ? ` (gesamt ca. ${km(+meta.tags.len)})` : ''} – gezeigt wird der Abschnitt im Umkreis von ca. 40 km.</p>` : ''}
       <p class="small">Quelle: OpenStreetMap. Hat eine Route Varianten oder Abstecher, sind sie in der Länge enthalten.</p>`;
     $('tBack').onclick = () => closeTour();
     $('tGo').onclick = () => startNav({ name: curTour.name, mode: curTour.mode, lines: curTour.lines, len: curTour.len });
