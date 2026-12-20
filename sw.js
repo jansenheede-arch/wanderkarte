@@ -37,6 +37,6 @@ self.addEventListener('fetch', e => {
   if (u.origin === location.origin) {
     // App-Dateien: Netz zuerst (für Updates), sonst Cache
     e.respondWith(fetch(e.request, { cache: 'no-cache' }).then(r => { const cl = r.clone(); caches.open(V).then(c => c.put(e.request, cl)); return r; })
-      .catch(() => caches.match(e.request).then(r => r || caches.match('index.html'))));
+      .catch(() => caches.match(e.request, { ignoreSearch: true }).then(r => r || caches.match('index.html'))));
   }
 });
