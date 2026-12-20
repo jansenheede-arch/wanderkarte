@@ -155,3 +155,30 @@ body.nav #recbar{top:calc(var(--sat) + 100px)}
 .pin{width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.4)}
 .poi{width:34px;height:34px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.4);background:#8a5a00 center/cover;display:grid;place-items:center;color:#fff;font:700 13px sans-serif}
 body.nav #toast{top:calc(var(--sat) + 150px)}
+
+/* Routenfarben */
+.sw{position:relative;width:34px;height:34px;border-radius:8px;flex:none;border:1px solid rgba(0,0,0,.25);display:grid;place-items:center;overflow:hidden}
+.sw i{position:absolute;left:0;right:0;top:50%;height:12px;margin-top:-6px}
+.sw em{position:relative;font:700 11px/1 -apple-system,sans-serif;font-style:normal;text-shadow:0 0 2px rgba(0,0,0,.25)}
+.list .it .km{font-weight:700;font-size:15px;white-space:nowrap;color:var(--ink)}
+.thead{display:flex;align-items:center;gap:10px;margin-top:8px}
+.thead h2{margin:0!important}
+#ctx button.pick{display:flex;align-items:center;gap:10px}
+#ctx button.pick span{flex:1}
+#ctx button.pick small{display:block;color:var(--mute);font-size:12px}
+#tourSort{height:40px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:0 10px;flex:1}
+
+#tourCtl select{height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 8px;flex:0 1 46%}
+#tourCtl .row input{flex:1 1 30%}
+#tourLoad{padding:0 14px;font-size:20px}
+#tourQuickBox{margin-top:8px}
+#navTurn{width:100%;display:flex;align-items:center;gap:14px;background:#fff;color:#17352a;border-radius:14px;padding:10px 14px;order:-1}
+#navArrow{font-size:40px;line-height:1;font-weight:700;width:44px;text-align:center;display:inline-block;transition:transform .2s}
+#navTurn b{display:block;font-size:24px;line-height:1.1}
+#navTurn span{font-size:15px}
+#navSound{background:rgba(255,255,255,.15);color:#fff;border:0}
+#navSound.off{opacity:.6;text-decoration:line-through}
+.navstats{flex:1 1 100%;justify-content:space-between}
+.navstats b{white-space:nowrap;font-size:20px}
+#navSound,#navStop{flex:1}
+#navArrow{font-size:48px}

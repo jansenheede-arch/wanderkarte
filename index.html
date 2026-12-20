@@ -56,12 +56,14 @@
 <div id="ctx" class="pop" hidden></div>
 
 <div id="navbar" hidden>
+  <div id="navTurn" hidden><span id="navArrow">↑</span><div><b id="navTurnDist"></b><span id="navTurnText"></span></div></div>
   <div class="navstats">
     <div><b id="navLeft">–</b><span>verbleibend</span></div>
     <div><b id="navEta">–</b><span>Ankunft</span></div>
     <div><b id="navDone">–</b><span>gelaufen</span></div>
   </div>
   <div id="navWarn" hidden>Du bist von der Route abgekommen</div>
+  <button id="navSound" class="btn small ghost" aria-label="Ansagen an/aus">Ton an</button>
   <button id="navStop" class="btn danger">Beenden</button>
 </div>
 
@@ -81,19 +83,22 @@
   <div id="panes">
 
     <div class="pane on" id="pane-touren">
-      <div class="row">
-        <div class="seg" id="tourKind">
-          <button data-k="hike" class="on">Wandern</button>
-          <button data-k="bike">Rad</button>
-          <button data-k="all">Alle</button>
+      <div id="tourCtl">
+        <div class="row">
+          <div class="seg" id="tourKind">
+            <button data-k="hike" class="on">Wandern</button>
+            <button data-k="bike">Rad</button>
+            <button data-k="all">Alle</button>
+          </div>
+        </div>
+        <div class="row">
+          <select id="tourSort" aria-label="Sortieren"><option value="near">in meiner Nähe</option><option value="name">nach Name</option><option value="len">kürzeste zuerst</option><option value="lenD">längste zuerst</option></select>
+          <input id="tourFilter" type="search" placeholder="Filtern …">
+          <button id="tourLoad" class="btn" aria-label="Aktualisieren">↻</button>
         </div>
       </div>
-      <div class="row">
-        <input id="tourFilter" type="search" placeholder="Filtern, z. B. Hexen, Gele, Ems …">
-        <button id="tourLoad" class="btn">Im Kartenausschnitt</button>
-      </div>
-      <div class="chips" id="tourQuick"></div>
-      <div id="tourList" class="list"><p class="empty">Tippe auf „Im Kartenausschnitt“, um alle markierten Routen der sichtbaren Gegend zu laden, oder suche nach einem Namen.</p></div>
+      <div id="tourList" class="list"><p class="empty">Hier erscheinen automatisch alle markierten Routen im Kartenausschnitt – mit Farbe und Länge. Zoome z. B. auf Sellingen.</p></div>
+      <div id="tourQuickBox"><h3>Im ganzen Gebiet suchen</h3><div class="chips" id="tourQuick"></div></div>
       <div id="tourDetail" hidden></div>
     </div>
 

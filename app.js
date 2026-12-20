@@ -157,6 +157,8 @@ function showTab(t, open = true) {
   document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === 'pane-' + t));
   if (open && sheetH < SNAP()[1] - 5) snapSheet(1);
   if (t === 'meine') renderMine();
+  if (t === 'touren' && tourMode === 'view' && !curTour) loadToursInView(false);
+  if (t !== 'touren') { allLayer.clearLayers(); lastViewKey = ''; }
 }
 $('tabs').onclick = e => { const t = e.target.dataset.tab; if (t) showTab(t); };
 
@@ -213,6 +215,7 @@ function onPos(p) {
   if (first && gpsMode >= 1) map.setView(ll, Math.max(map.getZoom(), 15));
   else if (gpsMode >= 2) map.panTo(ll, { animate: true });
   gpsListeners.forEach(f => f(me));
+  if (first && tab === 'touren' && tours.length) renderTours();
 }
 function setHeading(h) {
   heading = h;
@@ -305,95 +308,198 @@ $('tourQuick').onclick = e => { if (e.target.classList.contains('chip')) { $('to
 $('tourKind').onclick = e => {
   const k = e.target.dataset.k; if (!k) return; tourKind = k;
   [...$('tourKind').children].forEach(b => b.classList.toggle('on', b.dataset.k === k));
-  if (tours.length) renderTours();
+  if (tours.length) { renderTours(); drawAllTours(); }
 };
 let tours = [];
 const reEsc = s => s.replace(/[.*+?^${}()|[\]\\"]/g, '\\$&');
-async function searchTours(name) {
-  name = name.trim(); if (!name) return loadToursInView();
-  $('tourDetail').hidden = true; $('tourList').hidden = false;
-  $('tourList').innerHTML = '<p class="empty">Suche markierte Routen im ganzen Gebiet …</p>';
-  const n = reEsc(name);
-  const ql = `[out:json][timeout:50];(relation["type"="route"]["route"~"^(${KIND_RE.all})$"]["name"~"${n}",i](${ALL_BBOX.join(',')});relation["type"="route"]["route"~"^(${KIND_RE.all})$"]["ref"~"${n}",i](${ALL_BBOX.join(',')}););out tags center;`;
-  try { const d = await overpass(ql); tours = d.elements; tourFilterText = ''; renderTours(`für „${name}“`); }
-  catch { $('tourList').innerHTML = '<p class="empty">Der Routendienst antwortet gerade nicht. Bitte gleich nochmal versuchen.</p>'; }
-}
-let tourFilterText = '';
-async function loadToursInView() {
-  if (map.getZoom() < 9) { toast('Bitte etwas näher heranzoomen'); return; }
-  $('tourDetail').hidden = true; $('tourList').hidden = false;
-  $('tourList').innerHTML = '<p class="empty">Lade Routen im Kartenausschnitt …</p>';
-  const b = map.getBounds();
-  const ql = `[out:json][timeout:50];relation["type"="route"]["route"~"^(${KIND_RE.all})$"](${b.getSouth()},${b.getWest()},${b.getNorth()},${b.getEast()});out tags center;`;
-  try { const d = await overpass(ql); tours = d.elements; tourFilterText = $('tourFilter').value.trim().toLowerCase(); renderTours('im Kartenausschnitt'); }
-  catch { $('tourList').innerHTML = '<p class="empty">Der Routendienst antwortet gerade nicht. Bitte gleich nochmal versuchen.</p>'; }
-}
-$('tourLoad').onclick = () => { $('tourFilter').value = ''; loadToursInView(); };
-$('tourFilter').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); searchTours(e.target.value); e.target.blur(); } });
-$('tourFilter').addEventListener('input', e => { tourFilterText = e.target.value.trim().toLowerCase(); if (tours.length) renderTours(); });
 const isBike = t => /bicycle|mtb/.test(t.route);
 const NET = { iwn: 'International', nwn: 'National', rwn: 'Regional', lwn: 'Lokal', icn: 'International', ncn: 'National', rcn: 'Regional', lcn: 'Lokal' };
+
+/* Markierungsfarbe aus colour / osmc:symbol (z. B. "yellow:white:yellow_bar") */
+const CN = { yellow: ['#f2c200', 'Gelb'], red: ['#e0322b', 'Rot'], blue: ['#1f5fd1', 'Blau'], green: ['#1e9e5a', 'Grün'], orange: ['#f08c00', 'Orange'], purple: ['#7b3fc4', 'Lila'], violet: ['#7b3fc4', 'Lila'], white: ['#ffffff', 'Weiß'], black: ['#222222', 'Schwarz'], brown: ['#8b5a2b', 'Braun'], gray: ['#888888', 'Grau'], grey: ['#888888', 'Grau'], pink: ['#e85aa8', 'Rosa'] };
+function colName(x) {
+  if (!x) return null; x = String(x).trim().toLowerCase();
+  if (CN[x]) return CN[x];
+  if (/^#[0-9a-f]{6}$|^#[0-9a-f]{3}$/.test(x)) return [x, null];
+  return null;
+}
+function routeColor(t) {
+  const o = (t['osmc:symbol'] || '').split(':');
+  const way = colName(o[0]), bg = colName((o[1] || '').split('_')[0]), fg = colName((o[2] || '').split('_')[0]);
+  const cand = [colName(t.colour), fg, way, bg].filter(c => c && c[0] !== '#ffffff');
+  const main = cand[0] || [isBike(t) ? '#0a63c9' : '#c2417f', null];
+  return { hex: main[0], name: main[1], bg: bg ? bg[0] : '#ffffff', fg: (fg || main)[0] };
+}
+const light = h => { const n = parseInt(h.slice(1).replace(/^(.)(.)(.)$/, '$1$1$2$2$3$3'), 16); return ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000 > 165; };
+function swatch(t) {
+  const c = routeColor(t), txt = esc((t.ref || '').slice(0, 4));
+  return `<span class="sw" style="background:${c.bg}"><i style="background:${c.fg}"></i>${txt ? `<em style="color:${light(c.fg) ? '#222' : '#fff'}">${txt}</em>` : ''}</span>`;
+}
+function tourLen(e) {
+  if (e._len) return e._len;
+  if (e.members) e._len = e.members.filter(m => m.geometry).reduce((s, m) => s + lineLen(m.geometry.map(g => [g.lat, g.lon])), 0);
+  else if (e.tags.len && +e.tags.len > 0) e._len = +e.tags.len;
+  else if (e.tags.distance) { const d = parseFloat(e.tags.distance.replace(',', '.')); if (d > 0) e._len = /m$/.test(e.tags.distance) && !/km/.test(e.tags.distance) ? d : d * 1000; }
+  return e._len || 0;
+}
+const useful = e => e.tags && (e.tags.name || e.tags.ref) && e.tags['network:type'] !== 'node_network';
+
+/* Abfragen: zuerst mit Länge, bei Problemen ohne */
+const SEL = `relation["type"="route"]["route"~"^(${KIND_RE.all})$"]`;
+async function queryTours(sel) {
+  try {
+    const d = await overpass(`[out:json][timeout:50];(${sel});convert route ::id=id(),::=::,len=length();out tags;`);
+    if (d.elements.length && d.elements.some(e => e.tags && e.tags.len)) return d.elements;
+    if (!d.elements.length) return [];
+  } catch {}
+  return (await overpass(`[out:json][timeout:50];(${sel});out tags;`)).elements;
+}
+
+async function searchTours(name) {
+  name = name.trim(); if (!name) return loadToursInView(true);
+  closeTour(true);
+  $('tourList').innerHTML = '<p class="empty">Suche markierte Routen im ganzen Gebiet …</p>';
+  const n = reEsc(name), bb = ALL_BBOX.join(',');
+  try {
+    tours = (await queryTours(`${SEL}["name"~"${n}",i](${bb});${SEL}["ref"~"${n}",i](${bb});`)).filter(useful);
+    tourFilterText = ''; tourMode = 'search'; allLayer.clearLayers(); renderTours(`für „${name}“`);
+  } catch { $('tourList').innerHTML = '<p class="empty">Der Routendienst antwortet gerade nicht. Bitte gleich nochmal versuchen.</p>'; }
+}
+let tourFilterText = '', tourMode = 'view', tourSeq = 0, lastViewKey = '';
+async function loadToursInView(force) {
+  const z = map.getZoom();
+  if (z < 10) { if (force) toast('Bitte etwas näher heranzoomen'); $('tourList').innerHTML = '<p class="empty">Zoome näher heran (z. B. auf Sellingen), dann erscheinen hier alle Routen mit Farbe und Länge.</p>'; return; }
+  const b = map.getBounds(), key = b.toBBoxString() + z;
+  if (!force && key === lastViewKey) return;
+  lastViewKey = key;
+  const seq = ++tourSeq;
+  closeTour(true);
+  $('tourList').innerHTML = '<p class="empty">Lade Routen in deiner Umgebung …</p>';
+  const bb = `${b.getSouth()},${b.getWest()},${b.getNorth()},${b.getEast()}`;
+  try {
+    let els;
+    if (z >= 12) els = (await overpass(`[out:json][timeout:60];${SEL}(${bb});out geom;`)).elements; // mit Verlauf: farbig auf der Karte
+    else els = await queryTours(`${SEL}(${bb});`);
+    if (seq !== tourSeq) return;
+    tours = els.filter(useful); tourMode = 'view';
+    tourFilterText = $('tourFilter').value.trim().toLowerCase();
+    drawAllTours(); renderTours('in diesem Kartenausschnitt');
+  } catch { if (seq === tourSeq) $('tourList').innerHTML = '<p class="empty">Der Routendienst antwortet gerade nicht. Bitte gleich nochmal versuchen.</p>'; }
+}
+/* Alle Routen farbig zeichnen; Tippen auf eine Linie öffnet sie */
+const allRenderer = L.canvas({ padding: .3 });
+const allLayer = L.featureGroup().addTo(map);
+function visibleTours() {
+  return tours.filter(e => tourKind === 'all' || (tourKind === 'bike') === isBike(e.tags))
+    .filter(e => !tourFilterText || ((e.tags.name || '') + ' ' + (e.tags.ref || '') + ' ' + (e.tags.description || '')).toLowerCase().includes(tourFilterText));
+}
+function drawAllTours() {
+  allLayer.clearLayers();
+  if (tourMode !== 'view') return;
+  visibleTours().filter(e => e.members).forEach(e => {
+    const lines = e.members.filter(m => m.type === 'way' && m.geometry).map(m => m.geometry.map(g => [g.lat, g.lon]));
+    if (!lines.length) return;
+    const c = routeColor(e.tags).hex;
+    if (light(c)) L.polyline(lines, { renderer: allRenderer, color: '#333', weight: 6, opacity: .5, interactive: false }).addTo(allLayer);
+    L.polyline(lines, { renderer: allRenderer, color: c, weight: 4, opacity: .9, interactive: false }).addTo(allLayer);
+    e._lines = lines;
+  });
+}
+function toursAt(ll) {
+  const mPerPx = 40075016 * Math.cos(rad(ll.lat)) / (256 * 2 ** map.getZoom());
+  const tol = 22 * mPerPx;
+  return visibleTours().filter(e => e._lines).map(e => ({ e, d: nearestOnLines([ll.lat, ll.lng], e._lines).d })).filter(x => x.d < tol).sort((a, b) => a.d - b.d).map(x => x.e);
+}
+map.on('click', e => {
+  if (tab === 'planen' || document.body.classList.contains('nav') || curTour || !allLayer.getLayers().length) return;
+  const hit = toursAt(e.latlng); if (!hit.length) return;
+  if (hit.length === 1) { showTab('touren'); openTour(hit[0].id); return; }
+  const c = $('ctx'), p = map.latLngToContainerPoint(e.latlng);
+  c.innerHTML = `<div class="coord">${hit.length} Routen hier – welche?</div>` + hit.slice(0, 12).map(x => `<button data-id="${x.id}" class="pick">${swatch(x.tags)}<span>${esc(x.tags.name || x.tags.ref)}<small>${km(tourLen(x))}</small></span></button>`).join('');
+  c.hidden = false;
+  const w = c.offsetWidth, h = c.offsetHeight;
+  c.style.left = Math.min(innerWidth - w - 8, Math.max(8, p.x - w / 2)) + 'px';
+  c.style.top = Math.min(innerHeight - sheetH - h - 8, Math.max(80, p.y + 14)) + 'px';
+  c.onclick = ev => { const b = ev.target.closest('button[data-id]'); if (!b) return; c.hidden = true; showTab('touren'); openTour(+b.dataset.id); };
+  setTimeout(() => c.hidden = false, 0);
+});
+let viewTimer;
+map.on('moveend', () => {
+  if (tab !== 'touren' || tourMode !== 'view' || curTour || document.body.classList.contains('nav')) return;
+  clearTimeout(viewTimer); viewTimer = setTimeout(() => loadToursInView(false), 1200);
+});
+
+$('tourLoad').onclick = () => { $('tourFilter').value = ''; tourFilterText = ''; tourMode = 'view'; loadToursInView(true); };
+$('tourFilter').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); searchTours(e.target.value); e.target.blur(); } });
+$('tourFilter').addEventListener('input', e => { tourFilterText = e.target.value.trim().toLowerCase(); if (tours.length) { renderTours(); drawAllTours(); } });
+$('tourSort').onchange = () => tours.length && renderTours();
 let tourWhere = '';
 function renderTours(where) {
   if (where) tourWhere = where;
-  const list = tours.filter(e => e.tags && e.tags.name || e.tags?.ref)
-    .filter(e => tourKind === 'all' || (tourKind === 'bike') === isBike(e.tags))
-    .filter(e => !tourFilterText || ((e.tags.name || '') + ' ' + (e.tags.ref || '') + ' ' + (e.tags.description || '')).toLowerCase().includes(tourFilterText))
-    .sort((a, b) => ('' + (a.tags.name || a.tags.ref)).localeCompare(b.tags.name || b.tags.ref, 'de'));
+  const sort = $('tourSort').value;
+  const o = me ? me.ll : [map.getCenter().lat, map.getCenter().lng];
+  tours.forEach(e => { e._dist = e._lines ? nearestOnLines(o, e._lines).d : null; });
+  const list = visibleTours().sort((a, b) => sort === 'near' ? (a._dist ?? 1e9) - (b._dist ?? 1e9) || tourLen(a) - tourLen(b) : sort === 'len' ? (tourLen(a) || 1e9) - (tourLen(b) || 1e9) : sort === 'lenD' ? tourLen(b) - tourLen(a) : ('' + (a.tags.name || a.tags.ref)).localeCompare(b.tags.name || b.tags.ref, 'de'));
   const rows = list.slice(0, 300);
-  $('tourList').innerHTML = `<p class="small">${list.length} Routen ${esc(tourWhere)}${list.length > 300 ? ' – die ersten 300' : ''}</p>` +
+  $('tourList').innerHTML = `<p class="small">${list.length} Routen ${esc(tourWhere)}${list.length > 300 ? ' – die ersten 300' : ''}${tourMode === 'view' && map.getZoom() >= 12 ? ' · auf der Karte antippbar' : ''}</p>` +
     (rows.length ? rows.map(e => {
-      const t = e.tags, bike = isBike(t);
-      const sym = esc((t.ref || (bike ? 'Rad' : 'W')).slice(0, 5));
-      const sub = [bike ? 'Radroute' : 'Wanderroute', NET[t.network], t.distance ? t.distance.replace('.', ',') + (/[a-z]/i.test(t.distance) ? '' : ' km') : '', t.operator].filter(Boolean).join(' · ');
-      return `<div class="it"><span class="sym ${bike ? 'bike' : 'hike'}">${sym}</span><button class="open" data-id="${e.id}"><b>${esc(t.name || t.ref)}</b><small>${esc(sub)}</small></button></div>`;
-    }).join('') : '<p class="empty">Keine passenden Routen gefunden. Tipp: „Im Kartenausschnitt“ laden oder einen anderen Namen probieren.</p>');
+      const t = e.tags, bike = isBike(t), c = routeColor(t), L0 = tourLen(e);
+      const near = e._dist == null ? '' : e._dist < 60 ? (me ? 'du bist dran' : 'hier') : km(e._dist) + ' entfernt';
+      const sub = [c.name, bike ? 'Rad' : 'Wandern', t.roundtrip === 'yes' ? 'Rundweg' : '', near].filter(Boolean).join(' · ');
+      return `<div class="it">${swatch(t)}<button class="open" data-id="${e.id}"><b>${esc(t.name || t.ref)}</b><small>${esc(sub)}</small></button><span class="km">${L0 ? km(L0) : ''}</span></div>`;
+    }).join('') : '<p class="empty">Keine passenden Routen gefunden. Verschiebe die Karte oder probiere einen anderen Namen.</p>');
 }
 $('tourList').onclick = e => { const b = e.target.closest('button.open'); if (b) openTour(+b.dataset.id); };
 
 let curTour = null;
 async function openTour(id) {
   const meta = tours.find(e => e.id === id) || { tags: {} };
-  $('tourList').hidden = true; const d = $('tourDetail'); d.hidden = false; $('panes').scrollTop = 0;
-  d.innerHTML = `<button class="btn ghost small" id="tBack">‹ Zurück</button><h2>${esc(meta.tags.name || meta.tags.ref || 'Route')}</h2><p class="empty">Lade Verlauf …</p>`;
-  $('tBack').onclick = closeTour;
+  $('tourList').hidden = true; $('tourCtl').hidden = true; $('tourQuickBox').hidden = true; const d = $('tourDetail'); d.hidden = false; $('panes').scrollTop = 0;
+  if (sheetH < SNAP()[1] - 5) snapSheet(1);
+  d.innerHTML = `<button class="btn ghost small" id="tBack">‹ Zurück zur Liste</button><h2>${esc(meta.tags.name || meta.tags.ref || 'Route')}</h2><p class="empty">Lade Verlauf …</p>`;
+  $('tBack').onclick = () => closeTour();
   try {
-    const r = await overpass(`[out:json][timeout:60];relation(${id});out geom;`);
-    const rel = r.elements[0]; if (!rel) throw 0;
+    const rel = meta.members ? meta : (await overpass(`[out:json][timeout:60];relation(${id});out geom;`)).elements[0];
+    if (!rel) throw 0;
     const lines = rel.members.filter(m => m.type === 'way' && m.geometry).map(m => m.geometry.map(g => [g.lat, g.lon]));
-    const t = rel.tags || {}, bike = isBike(t);
+    const t = rel.tags || {}, bike = isBike(t), col = routeColor(t);
     const len = lines.reduce((s, l) => s + lineLen(l), 0);
-    tourLayer.clearLayers();
-    const pl = L.polyline(lines, { color: bike ? '#0a63c9' : '#c2417f', weight: 6, opacity: .9 }).addTo(tourLayer);
+    tourLayer.clearLayers(); map.removeLayer(allLayer);
+    L.polyline(lines, { color: light(col.hex) ? '#333' : '#fff', weight: 11, opacity: .9, interactive: false }).addTo(tourLayer);
+    const pl = L.polyline(lines, { color: col.hex, weight: 7, opacity: 1 }).addTo(tourLayer);
     map.fitBounds(pl.getBounds(), { paddingTopLeft: [20, 120], paddingBottomRight: [20, sheetH + 20] });
     curTour = { name: t.name || t.ref || 'Route', mode: bike ? 'bike' : 'hike', lines, len, osm: id, tags: t };
     const time = len / SPEED[curTour.mode];
-    d.innerHTML = `<button class="btn ghost small" id="tBack">‹ Zurück</button>
-      <h2>${esc(curTour.name)}</h2>
-      <div class="meta">${esc([bike ? 'Radroute' : 'Wanderroute', t.ref && 'Kennung ' + t.ref, NET[t.network], t.operator].filter(Boolean).join(' · '))}</div>
-      <div class="stats"><div><b>${km(len)}</b><span>Wegenetz gesamt</span></div><div><b>${dur(time)}</b><span>${bike ? 'mit 16 km/h' : 'mit 4,5 km/h'}</span></div><div><b>${lines.length}</b><span>Abschnitte</span></div></div>
+    d.innerHTML = `<button class="btn ghost small" id="tBack">‹ Zurück zur Liste</button>
+      <div class="thead">${swatch(t)}<h2>${esc(curTour.name)}</h2></div>
+      <div class="meta">${esc([col.name && 'Markierung ' + col.name, bike ? 'Radroute' : 'Wanderroute', t.roundtrip === 'yes' && 'Rundweg', t.ref && 'Nr. ' + t.ref, NET[t.network], t.operator].filter(Boolean).join(' · '))}</div>
+      <div class="stats"><div><b>${km(len)}</b><span>Länge</span></div><div><b>${dur(time)}</b><span>${bike ? 'bei 16 km/h' : 'bei 4,5 km/h'}</span></div><div><b>${bike ? dur(len / SPEED.hike) : dur(len / SPEED.bike)}</b><span>${bike ? 'zu Fuß' : 'mit dem Rad'}</span></div></div>
       ${t.description ? `<p>${esc(t.description)}</p>` : ''}
       ${t.from || t.to ? `<p>${esc([t.from && 'Von ' + t.from, t.to && 'nach ' + t.to].filter(Boolean).join(' '))}</p>` : ''}
-      ${t['osmc:symbol'] ? `<p class="small">Markierung: ${esc(t['osmc:symbol'])}</p>` : ''}
-      ${t.website ? `<p><a href="${esc(/^https?:/.test(t.website) ? t.website : 'https://' + t.website)}" target="_blank" rel="noopener">Offizielle Seite</a></p>` : ''}
+      ${t.website ? `<p><a href="${esc(/^https?:/.test(t.website) ? t.website : 'https://' + t.website)}" target="_blank" rel="noopener">Offizielle Seite der Route</a></p>` : ''}
       <div class="row wrap">
         <button class="btn go" id="tGo">Route starten</button>
         <button class="btn" id="tSave">Speichern</button>
         <button class="btn ghost" id="tGpx">GPX</button>
         <button class="btn ghost" id="tNear">Orte entlang</button>
       </div>
-      <p class="small">Quelle: OpenStreetMap-Relation ${id}. Bei Netzen mit Varianten werden alle Abschnitte gezeigt.</p>`;
-    $('tBack').onclick = closeTour;
+      <p class="small">Quelle: OpenStreetMap. Hat eine Route Varianten oder Abstecher, sind sie in der Länge enthalten.</p>`;
+    $('tBack').onclick = () => closeTour();
     $('tGo').onclick = () => startNav({ name: curTour.name, mode: curTour.mode, lines: curTour.lines, len: curTour.len });
     $('tSave').onclick = async () => { await saveRoute({ id: uid(), name: curTour.name, mode: curTour.mode, lines: curTour.lines, len: curTour.len, src: 'OSM ' + id, created: Date.now() }); toast('Unter „Meine“ gespeichert'); };
     $('tGpx').onclick = () => exportGpx(curTour.name, curTour.lines, 'trk');
-    $('tNear').onclick = () => { showTab('entdecken'); discover(pl.getBounds().getCenter(), Math.min(10000, Math.max(2000, hav([pl.getBounds().getSouth(), pl.getBounds().getWest()], [pl.getBounds().getNorth(), pl.getBounds().getEast()]) / 2))); };
+    $('tNear').onclick = () => { const bo = pl.getBounds(); showTab('entdecken'); discover(bo.getCenter(), Math.min(10000, Math.max(2000, hav([bo.getSouth(), bo.getWest()], [bo.getNorth(), bo.getEast()]) / 2))); };
   } catch {
-    d.innerHTML = `<button class="btn ghost small" id="tBack">‹ Zurück</button><p class="empty">Verlauf konnte nicht geladen werden.</p>`;
-    $('tBack').onclick = closeTour;
+    d.innerHTML = `<button class="btn ghost small" id="tBack">‹ Zurück zur Liste</button><p class="empty">Verlauf konnte nicht geladen werden.</p>`;
+    $('tBack').onclick = () => closeTour();
   }
 }
-function closeTour() { $('tourDetail').hidden = true; $('tourList').hidden = false; tourLayer.clearLayers(); curTour = null; }
+function closeTour(quiet) {
+  $('tourDetail').hidden = true; $('tourList').hidden = false; $('tourCtl').hidden = false; $('tourQuickBox').hidden = false; tourLayer.clearLayers();
+  if (!map.hasLayer(allLayer)) allLayer.addTo(map);
+  const was = curTour; curTour = null;
+  if (was && !quiet && tourMode === 'view') { lastViewKey = ''; clearTimeout(viewTimer); viewTimer = setTimeout(() => loadToursInView(false), 1200); }
+}
 
 /* ---------- Routenplaner ---------- */
 const plan = { mode: 'hike', wps: [], line: [], ele: [], len: 0, asc: 0, time: 0, busy: false, hist: [] };
@@ -646,12 +752,75 @@ function showPoi(p) {
 }
 
 /* ---------- Navigation ---------- */
-let nav = null, wakeLock = null;
+let nav = null, wakeLock = null, sound = ls.get('sound', true);
+/* Einzelne Wegstücke (OSM-Routen) zu einem durchgehenden Weg verbinden */
+function chainLines(lines) {
+  const rest = lines.map(l => l.slice());
+  rest.sort((a, b) => lineLen(b) - lineLen(a));
+  let path = rest.shift();
+  for (let grew = true; grew && rest.length;) {
+    grew = false;
+    let best = null;
+    rest.forEach((l, i) => {
+      const opts = [[hav(path[path.length - 1], l[0]), i, 'endFwd'], [hav(path[path.length - 1], l[l.length - 1]), i, 'endRev'], [hav(path[0], l[l.length - 1]), i, 'startFwd'], [hav(path[0], l[0]), i, 'startRev']];
+      opts.forEach(o => { if (o[0] < 30 && (!best || o[0] < best[0])) best = o; });
+    });
+    if (best) {
+      const l = rest.splice(best[1], 1)[0];
+      if (best[2] === 'endFwd') path = path.concat(l.slice(1));
+      if (best[2] === 'endRev') path = path.concat(l.reverse().slice(1));
+      if (best[2] === 'startFwd') path = l.slice(0, -1).concat(path);
+      if (best[2] === 'startRev') path = l.reverse().slice(0, -1).concat(path);
+      grew = true;
+    }
+  }
+  return path;
+}
+function bearing(a, b) {
+  const y = Math.sin(rad(b[1] - a[1])) * Math.cos(rad(b[0])), x = Math.cos(rad(a[0])) * Math.sin(rad(b[0])) - Math.sin(rad(a[0])) * Math.cos(rad(b[0])) * Math.cos(rad(b[1] - a[1]));
+  return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+}
+/* Abbiegungen aus dem Verlauf berechnen: Richtungswechsel über ca. 20 m vor und nach einem Punkt */
+function findTurns(path) {
+  const d = [0]; for (let i = 1; i < path.length; i++) d.push(d[i - 1] + hav(path[i - 1], path[i]));
+  const at = (dist) => { // Punkt bei Strecke dist
+    let i = 1; while (i < d.length - 1 && d[i] < dist) i++;
+    const seg = d[i] - d[i - 1] || 1, t = Math.max(0, Math.min(1, (dist - d[i - 1]) / seg));
+    return [path[i - 1][0] + (path[i][0] - path[i - 1][0]) * t, path[i - 1][1] + (path[i][1] - path[i - 1][1]) * t];
+  };
+  const raw = [];
+  for (let i = 1; i < path.length - 1; i++) {
+    if (d[i] < 15 || d[d.length - 1] - d[i] < 15) continue;
+    const bin = bearing(at(d[i] - 20), path[i]), bout = bearing(path[i], at(d[i] + 20));
+    let delta = ((bout - bin + 540) % 360) - 180;
+    if (Math.abs(delta) >= 40) raw.push({ along: d[i], delta, ll: path[i] });
+  }
+  const turns = []; // nah beieinander liegende zusammenfassen
+  raw.forEach(t => { const lt = turns[turns.length - 1]; if (lt && t.along - lt.along < 30) { if (Math.abs(t.delta) > Math.abs(lt.delta)) turns[turns.length - 1] = t; } else turns.push(t); });
+  return turns;
+}
+function turnWords(delta) {
+  const side = delta > 0 ? 'rechts' : 'links', a = Math.abs(delta);
+  if (a < 65) return ['halb ' + side, 'halb ' + side + ' halten'];
+  if (a < 140) return [side, side + ' abbiegen'];
+  return ['scharf ' + side, 'scharf ' + side + ' abbiegen'];
+}
+function say(text) {
+  if (!sound || !('speechSynthesis' in window)) return;
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = 'de-DE'; u.rate = 1; speechSynthesis.speak(u); } catch {}
+}
+const roundM = m => m > 150 ? Math.round(m / 50) * 50 : Math.max(10, Math.round(m / 10) * 10);
+$('navSound').textContent = sound ? 'Ton an' : 'Ton aus'; $('navSound').classList.toggle('off', !sound);
+$('navSound').onclick = () => { sound = !sound; ls.set('sound', sound); $('navSound').textContent = sound ? 'Ton an' : 'Ton aus'; $('navSound').classList.toggle('off', !sound); if (sound) say('Ansagen an'); else try { speechSynthesis.cancel(); } catch {} };
 const navLine = L.polyline([], { color: '#c2417f', weight: 7, opacity: .95 }).addTo(planLayer);
 function startNav(r) {
   const lines = r.lines.filter(l => l.length > 1);
   if (!lines.length) return toast('Diese Route hat keinen Verlauf');
   nav = { ...r, lines, len: r.len || lines.reduce((s, l) => s + lineLen(l), 0), done: 0, start: Date.now(), off: 0 };
+  nav.path = lines.length === 1 ? lines[0] : chainLines(lines);
+  nav.pathLen = lineLen(nav.path);
+  nav.turns = findTurns(nav.path); nav.said = {};
+  say(`Navigation gestartet. ${km(nav.pathLen).replace(',', ' Komma ')}.`);
   navLine.setStyle({ color: r.mode === 'bike' ? '#0a63c9' : '#c2417f' }).setLatLngs(lines);
   document.body.classList.add('nav'); $('navbar').hidden = false; snapSheet(0);
   gpsMode = 2; paintGps(); startGps();
@@ -679,20 +848,39 @@ function nearestOnLines(p, lines) {
 }
 function navUpdate(m) {
   if (!nav) return;
-  const n = nearestOnLines(m.ll, nav.lines);
-  const lineTotal = n.line ? lineLen(n.line) : nav.len;
-  const left = nav.lines.length === 1 ? Math.max(0, lineTotal - n.along) : nav.len - n.along;
+  let n = nearestOnLines(m.ll, [nav.path]);
+  if (!nav.oriented) { // OSM-Routen haben keine feste Richtung: dort beginnen, wo man näher dran ist
+    nav.oriented = true;
+    if (nav.lines.length > 1 && n.along > nav.pathLen / 2) { nav.path = nav.path.slice().reverse(); nav.turns = findTurns(nav.path); n = nearestOnLines(m.ll, [nav.path]); }
+  }
+  const left = Math.max(0, nav.pathLen - n.along);
   const v = (m.speed && m.speed > .5) ? m.speed : SPEED[nav.mode];
   $('navLeft').textContent = km(left);
   $('navEta').textContent = new Date(Date.now() + left / v * 1000).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
   $('navDone').textContent = km(n.along);
   const off = n.d > Math.max(40, (m.acc || 0) * 1.2);
-  if (off && !nav.wasOff) navigator.vibrate?.([200, 100, 200]);
+  if (off && !nav.wasOff) { navigator.vibrate?.([200, 100, 200]); say('Achtung, du hast die Route verlassen.'); }
+  if (!off && nav.wasOff) say('Du bist wieder auf der Route.');
   nav.wasOff = off; $('navWarn').hidden = !off;
-  if (left < 30 && nav.lines.length === 1 && !nav.arrived) { nav.arrived = true; toast('Ziel erreicht!', 5000); }
+  // nächste Abbiegung
+  const next = nav.turns.find(t => t.along > n.along - 5);
+  const far = nav.mode === 'bike' ? 200 : 100, near = nav.mode === 'bike' ? 40 : 20;
+  if (next && !off) {
+    const dist = next.along - n.along, [short, long] = turnWords(next.delta), key = next.along;
+    $('navTurn').hidden = false;
+    $('navArrow').style.transform = `rotate(${Math.max(-150, Math.min(150, next.delta))}deg)`;
+    $('navTurnDist').textContent = dist < 15 ? 'Jetzt' : 'In ' + roundM(dist) + ' m';
+    $('navTurnText').textContent = short.charAt(0).toUpperCase() + short.slice(1);
+    if (dist <= far && dist > near * 2 && !nav.said[key + 'f']) { nav.said[key + 'f'] = 1; say(`In ${roundM(dist)} Metern ${long}.`); navigator.vibrate?.(150); }
+    if (dist <= near && !nav.said[key + 'n']) { nav.said[key + 'n'] = 1; nav.said[key + 'f'] = 1; say(`Jetzt ${long}.`); navigator.vibrate?.([120, 80, 120]); }
+  } else if (!off) {
+    $('navTurn').hidden = false; $('navArrow').style.transform = 'none';
+    $('navTurnDist').textContent = km(left); $('navTurnText').textContent = 'geradeaus bis zum Ziel';
+  } else $('navTurn').hidden = true;
+  if (left < 30 && !nav.arrived) { nav.arrived = true; say('Du hast dein Ziel erreicht.'); toast('Ziel erreicht!', 5000); }
 }
 $('navStop').onclick = () => {
-  nav = null; gpsListeners.delete(navUpdate); navLine.setLatLngs([]);
+  nav = null; gpsListeners.delete(navUpdate); navLine.setLatLngs([]); $('navTurn').hidden = true; try { speechSynthesis.cancel(); } catch {}
   document.body.classList.remove('nav'); $('navbar').hidden = true; snapSheet(1);
   try { wakeLock?.release(); } catch {} wakeLock = null;
 };
@@ -768,6 +956,7 @@ $('modal').addEventListener('click', e => { if (e.target === $('modal')) closeMo
 /* ---------- Start ---------- */
 loadData();
 drawPlan(); renderPlanStats();
+setTimeout(() => { if (tab === 'touren') loadToursInView(false); }, 400);
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 if (!ls.get('seenIntro', false)) {
   ls.set('seenIntro', true);
