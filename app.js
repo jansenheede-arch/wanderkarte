@@ -159,6 +159,7 @@ function showTab(t, open = true) {
   if (t === 'meine') renderMine();
   if (t === 'touren' && tourMode === 'view' && !curTour) loadToursInView(false);
   if (t !== 'touren') { allLayer.clearLayers(); lastViewKey = ''; }
+  if (typeof rundLayer !== 'undefined') { if (t === 'rund') { rundLayer.addTo(map); } else map.removeLayer(rundLayer); }
 }
 $('tabs').onclick = e => { const t = e.target.dataset.tab; if (t) showTab(t); };
 
@@ -259,6 +260,7 @@ function showCtx(ll, title) {
      <button data-a="to">Route hierhin (von meinem Standort)</button>
      <button data-a="from">Route von hier starten</button>
      <button data-a="add">Als Wegpunkt hinzufügen</button>
+     <button data-a="loop">Rundweg von hier</button>
      <button data-a="near">Besondere Orte hier</button>
      <button data-a="copy">Koordinaten kopieren</button>`;
   c.hidden = false;
@@ -273,6 +275,7 @@ function showCtx(ll, title) {
     if (a === 'add') { showTab('planen'); addWp(pt); }
     if (a === 'from') { showTab('planen'); plan.wps = [pt]; drawPlan(); routePlan(); }
     if (a === 'to') { showTab('planen'); toast('Suche deinen Standort …'); const m = await needMe(); plan.wps = [m.ll, pt]; drawPlan(); routePlan(); }
+    if (a === 'loop') { map.panTo(ll); showTab('rund'); rund.from = 'map'; [...$('rundFrom').children].forEach(b => b.classList.toggle('on', b.dataset.f === 'map')); setTimeout(findLoops, 400); }
     if (a === 'near') { map.setView(ll); showTab('entdecken'); discover(); }
     if (a === 'copy') { try { await navigator.clipboard.writeText(`${ll.lat.toFixed(6)}, ${ll.lng.toFixed(6)}`); toast('Kopiert'); } catch { toast(`${ll.lat.toFixed(6)}, ${ll.lng.toFixed(6)}`, 6000); } }
   };
@@ -596,6 +599,137 @@ $('planSave').onclick = async () => {
   $('planName').value = ''; toast(`„${name}“ gespeichert`);
 };
 $('planGo').onclick = () => startNav({ name: $('planName').value.trim() || 'Geplante Route', mode: plan.mode, lines: [plan.line], len: plan.len });
+
+/* ---------- Rundwege ab Standort ---------- */
+const rund = { mode: 'hike', km: 7, from: 'me', loops: [], sel: -1, busy: false };
+const LOOP_COLORS = ['#c2417f', '#0a63c9', '#f08c00', '#1e9e5a', '#7b3fc4', '#e0322b'];
+const rundLayer = L.featureGroup().addTo(map);
+$('rundPresets').innerHTML = [3, 5, 7, 10, 15, 20, 30, 40].map(k => `<button class="chip" data-k="${k}">${k} km</button>`).join('');
+function setRundKm(k) {
+  rund.km = k; $('rundKm').value = k; $('rundKmOut').textContent = k + ' km';
+  [...$('rundPresets').children].forEach(b => b.classList.toggle('on', +b.dataset.k === k));
+  ls.set('rundKm', k);
+}
+setRundKm(ls.get('rundKm', 7));
+$('rundKm').oninput = e => setRundKm(+e.target.value);
+$('rundPresets').onclick = e => { const k = +e.target.dataset.k; if (k) setRundKm(k); };
+$('rundMode').onclick = e => { const m = e.target.dataset.m; if (!m) return; rund.mode = m; [...$('rundMode').children].forEach(b => b.classList.toggle('on', b.dataset.m === m)); };
+$('rundFrom').onclick = e => { const f = e.target.dataset.f; if (!f) return; rund.from = f; [...$('rundFrom').children].forEach(b => b.classList.toggle('on', b.dataset.f === f)); };
+
+/* Punkt in Entfernung d (m) und Richtung b (Grad) */
+function dest(p, d, b) {
+  const dr = d / R, br = rad(b), la = rad(p[0]), lo = rad(p[1]);
+  const la2 = Math.asin(Math.sin(la) * Math.cos(dr) + Math.cos(la) * Math.sin(dr) * Math.cos(br));
+  const lo2 = lo + Math.atan2(Math.sin(br) * Math.sin(dr) * Math.cos(la), Math.cos(dr) - Math.sin(la) * Math.sin(la2));
+  return [la2 * 180 / Math.PI, lo2 * 180 / Math.PI];
+}
+/* Wegpunkte auf einem Kreis, der durch den Start geht – ergibt eine Runde in Richtung dir */
+function loopWps(start, len, dir) {
+  const r = len / (2 * Math.PI), c = dest(start, r, dir);
+  const back = (dir + 180) % 360, wps = [start];
+  for (const a of [70, 145, 215, 290]) wps.push(dest(c, r, (back + a) % 360));
+  wps.push(start);
+  return wps;
+}
+/* Anteil der Strecke, die doppelt gelaufen wird (Hin und zurück auf demselben Weg) */
+function overlap(line) {
+  const pts = []; let acc = 0;
+  for (let i = 1; i < line.length; i++) { const d = hav(line[i - 1], line[i]); acc += d; if (!pts.length || acc - pts[pts.length - 1].a >= 25) pts.push({ p: line[i], a: acc }); }
+  const grid = new Map(), key = p => Math.round(p[0] / .0002) + ':' + Math.round(p[1] / .0003);
+  let dup = 0;
+  pts.forEach(q => {
+    const k = key(q.p).split(':').map(Number);
+    let hit = false;
+    for (let dx = -1; dx <= 1 && !hit; dx++) for (let dy = -1; dy <= 1 && !hit; dy++)
+      (grid.get((k[0] + dx) + ':' + (k[1] + dy)) || []).forEach(o => { if (!hit && q.a - o.a > 150 && hav(q.p, o.p) < 22) hit = true; });
+    if (hit) dup++;
+    const kk = key(q.p); (grid.get(kk) || grid.set(kk, []).get(kk)).push(q);
+  });
+  return pts.length ? dup / pts.length : 0;
+}
+async function oneLoop(start, target, dir, mode) {
+  let guess = target / (mode === 'bike' ? 1.2 : 1.3) / .93, best = null; // .93: Vieleck statt Kreis
+  for (let tries = 0; tries < 3; tries++) {
+    const wps = loopWps(start, guess, dir);
+    let r;
+    try { r = await routeLeg(wps, mode); } catch { return best; }
+    const cand = { ...r, wps, dir, err: Math.abs(r.len - target) / target };
+    if (!best || cand.err < best.err) best = cand;
+    if (cand.err < .08) break;
+    guess *= target / r.len; // Kreis vergrößern oder verkleinern
+  }
+  if (best) { best.dup = overlap(best.line); best.time = best.len / SPEED[mode] + (mode === 'hike' ? best.asc / 600 * 3600 : best.asc / 400 * 1800); }
+  return best;
+}
+const DIRS = ['Norden', 'Nordosten', 'Osten', 'Südosten', 'Süden', 'Südwesten', 'Westen', 'Nordwesten'];
+const dirName = d => DIRS[Math.round(d / 45) % 8];
+async function findLoops() {
+  if (rund.busy) return;
+  rund.busy = true; $('rundGo').disabled = true;
+  rundLayer.clearLayers(); rund.loops = []; rund.sel = -1;
+  try {
+    let start;
+    if (rund.from === 'me') { $('rundList').innerHTML = '<p class="empty">Suche deinen Standort …</p>'; start = (await Promise.race([needMe(), new Promise(r => setTimeout(() => r(null), 15000))]))?.ll; if (!start) { toast('Kein Standort – ich nehme die Kartenmitte'); } }
+    if (!start) { const c = map.getCenter(); start = [c.lat, c.lng]; }
+    const target = rund.km * 1000, mode = rund.mode;
+    const off = Math.random() * 60, dirs = [0, 60, 120, 180, 240, 300].map(d => (d + off) % 360);
+    L.circleMarker(start, { radius: 9, color: '#fff', weight: 3, fillColor: '#1e9e5a', fillOpacity: 1 }).addTo(rundLayer);
+    let done = 0;
+    $('rundList').innerHTML = `<p class="empty">Berechne Rundwege von ca. ${rund.km} km … 0 von ${dirs.length}</p>`;
+    const res = [];
+    for (let i = 0; i < dirs.length; i += 3) { // höchstens drei Anfragen gleichzeitig
+      const part = await Promise.all(dirs.slice(i, i + 3).map(d => oneLoop(start, target, d, mode).finally(() => { done++; const el = $('rundList').querySelector('.empty'); if (el) el.textContent = `Berechne Rundwege von ca. ${rund.km} km … ${done} von ${dirs.length}`; })));
+      res.push(...part.filter(Boolean));
+    }
+    // Gute Runden: passende Länge, wenig doppelter Weg, nicht zu ähnlich
+    const ok = res.filter(l => l.err < .3).sort((a, b) => (a.err + a.dup * 1.5) - (b.err + b.dup * 1.5));
+    const pick = [];
+    ok.forEach(l => { if (pick.length < 5 && !pick.some(p => overlapBetween(p.line, l.line) > .6)) pick.push(l); });
+    rund.loops = pick.map((l, i) => ({ ...l, color: LOOP_COLORS[i], mode, start }));
+    drawLoops(); renderLoops();
+    try { $('rundList').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch {}
+    if (rund.loops.length) map.fitBounds(rundLayer.getBounds(), { paddingTopLeft: [20, 120], paddingBottomRight: [20, sheetH + 20] });
+  } catch {
+    $('rundList').innerHTML = '<p class="empty">Der Routendienst antwortet gerade nicht. Bitte gleich nochmal versuchen.</p>';
+  } finally { rund.busy = false; $('rundGo').disabled = false; }
+}
+function overlapBetween(a, b) { // wie viel von b auf a liegt
+  const step = Math.max(1, Math.floor(b.length / 60)); let n = 0, hit = 0;
+  for (let i = 0; i < b.length; i += step) { n++; if (nearestOnLines(b[i], [a]).d < 30) hit++; }
+  return n ? hit / n : 0;
+}
+function drawLoops() {
+  rundLayer.eachLayer(l => { if (l instanceof L.Polyline) rundLayer.removeLayer(l); });
+  rund.loops.forEach((l, i) => {
+    const sel = rund.sel === i, dim = rund.sel >= 0 && !sel;
+    if (sel) L.polyline(l.line, { color: '#fff', weight: 11, opacity: .9, interactive: false }).addTo(rundLayer);
+    L.polyline(l.line, { color: l.color, weight: sel ? 7 : 5, opacity: dim ? .25 : .9 }).addTo(rundLayer).on('click', ev => { L.DomEvent.stopPropagation(ev); selectLoop(i); });
+  });
+}
+function renderLoops() {
+  if (!rund.loops.length) { $('rundList').innerHTML = '<p class="empty">Hier ließ sich keine passende Runde finden. Probiere eine andere Länge oder „Ab Kartenmitte“ an einem anderen Ort.</p>'; return; }
+  $('rundList').innerHTML = `<p class="small">${rund.loops.length} Rundwege gefunden – antippen zum Ansehen. „Neu suchen“ liefert andere Varianten.</p>` + rund.loops.map((l, i) => `
+    <div class="it ${rund.sel === i ? 'sel' : ''}"><span class="loopsw" style="border-color:${l.color};color:${l.color}">${i + 1}</span>
+      <button class="open" data-i="${i}"><b>${km(l.len)} Runde Richtung ${dirName(l.dir)}</b><small>${[dur(l.time), l.asc ? Math.round(l.asc) + ' m Anstieg' : '', l.dup > .15 ? Math.round(l.dup * 100) + ' % Hin und zurück' : 'kaum doppelte Wege'].filter(Boolean).join(' · ')}</small></button></div>
+    ${rund.sel === i ? `<div class="loopact"><button class="btn go small" data-a="go" data-i="${i}">Starten</button><button class="btn small" data-a="save" data-i="${i}">Speichern</button><button class="btn ghost small" data-a="edit" data-i="${i}">Anpassen</button><button class="btn ghost small" data-a="gpx" data-i="${i}">GPX</button></div>` : ''}`).join('') +
+    '<div class="row" style="margin-top:12px"><button class="btn ghost wide" id="rundAgain">Neu suchen (andere Varianten)</button></div>';
+  $('rundAgain').onclick = findLoops;
+}
+function selectLoop(i) {
+  rund.sel = rund.sel === i ? -1 : i; drawLoops(); renderLoops();
+  if (rund.sel >= 0) { showTab('rund'); map.fitBounds(L.polyline(rund.loops[i].line).getBounds(), { paddingTopLeft: [20, 120], paddingBottomRight: [20, sheetH + 20] }); }
+}
+$('rundGo').onclick = findLoops;
+$('rundList').onclick = async e => {
+  const b = e.target.closest('button[data-i]'); if (!b) return;
+  const i = +b.dataset.i, l = rund.loops[i], a = b.dataset.a;
+  const name = `Rundweg ${km(l.len)} Richtung ${dirName(l.dir)}`;
+  if (!a) return selectLoop(i);
+  if (a === 'go') startNav({ name, mode: l.mode, lines: [l.line], len: l.len });
+  if (a === 'save') { await saveRoute({ id: uid(), name, mode: l.mode, lines: [l.line], ele: l.ele, wps: l.wps, len: l.len, asc: l.asc, time: l.time, created: Date.now() }); toast('Unter „Meine“ gespeichert'); }
+  if (a === 'gpx') exportGpx(name, [l.line], 'trk');
+  if (a === 'edit') { rundLayer.clearLayers(); showTab('planen'); plan.mode = l.mode; [...$('planMode').children].forEach(x => x.classList.toggle('on', x.dataset.m === l.mode)); plan.wps = l.wps.map(p => p.slice()); $('planName').value = name; drawPlan(); routePlan(); toast('Punkte verschieben, um die Runde anzupassen'); }
+};
 
 /* ---------- Gespeicherte Daten ---------- */
 let DATA = { routes: [], tracks: [], marks: [] };

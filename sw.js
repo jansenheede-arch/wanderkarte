@@ -1,5 +1,5 @@
 // Offline-Unterstützung: App-Dateien vorhalten, besuchte Kartenkacheln zwischenspeichern
-const V = 'wk-v3';
+const V = 'wk-v4';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'vendor/leaflet.js', 'vendor/leaflet.css', 'icons/icon-192.png', 'icons/icon-180.png'];
 const TILES = 'wk-tiles';
 const TILE_HOSTS = /tile\.openstreetmap\.org|tile\.opentopomap\.org|tile-cyclosm|waymarkedtrails\.org|arcgisonline\.com|upload\.wikimedia\.org/;

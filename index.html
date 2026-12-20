@@ -76,6 +76,7 @@
   <div id="grab"><span></span></div>
   <nav id="tabs">
     <button data-tab="touren" class="on">Touren</button>
+    <button data-tab="rund">Rundwege</button>
     <button data-tab="planen">Planen</button>
     <button data-tab="entdecken">Entdecken</button>
     <button data-tab="meine">Meine</button>
@@ -100,6 +101,29 @@
       <div id="tourList" class="list"><p class="empty">Hier erscheinen automatisch alle markierten Routen im Kartenausschnitt – mit Farbe und Länge. Zoome z. B. auf Sellingen.</p></div>
       <div id="tourQuickBox"><h3>Im ganzen Gebiet suchen</h3><div class="chips" id="tourQuick"></div></div>
       <div id="tourDetail" hidden></div>
+    </div>
+
+    <div class="pane" id="pane-rund">
+      <div class="row">
+        <div class="seg" id="rundMode">
+          <button data-m="hike" class="on">Zu Fuß</button>
+          <button data-m="bike">Fahrrad</button>
+        </div>
+      </div>
+      <div class="kmpick">
+        <label for="rundKm">Wie lang soll die Runde sein?</label>
+        <output id="rundKmOut">7 km</output>
+        <input type="range" id="rundKm" min="1" max="40" step="1" value="7">
+        <div class="chips" id="rundPresets"></div>
+      </div>
+      <div class="row">
+        <div class="seg" id="rundFrom">
+          <button data-f="me" class="on">Ab meinem Standort</button>
+          <button data-f="map">Ab Kartenmitte</button>
+        </div>
+      </div>
+      <div class="row"><button id="rundGo" class="btn go wide">Rundwege suchen</button></div>
+      <div id="rundList" class="list"><p class="empty">Wähle eine Länge – die App sucht dir mehrere Runden in verschiedene Richtungen, die wieder an deinem Startpunkt enden.</p></div>
     </div>
 
     <div class="pane" id="pane-planen">
