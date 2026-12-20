@@ -1081,13 +1081,43 @@ function shrink(file, max) {
 
 /* ---------- Entdecken: besondere Orte (Wikipedia) ---------- */
 async function wiki(lang, c, radius) {
-  const u = `https://${lang}.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=geosearch&ggscoord=${c.lat}|${c.lng}&ggsradius=${radius}&ggslimit=40&prop=coordinates|pageimages|extracts|info&piprop=thumbnail&pithumbsize=480&exintro=1&explaintext=1&exsentences=3&exlimit=40&inprop=url`;
+  const u = `https://${lang}.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=geosearch&ggscoord=${c.lat}|${c.lng}&ggsradius=${radius}&ggslimit=40&prop=coordinates|pageimages|extracts|info&piprop=thumbnail|name&pithumbsize=480&exintro=1&explaintext=1&exsentences=3&exlimit=40&inprop=url`;
   const j = await getJSON(u);
-  return Object.values(j.query?.pages || {}).filter(p => p.coordinates).map(p => ({
+  const list = Object.values(j.query?.pages || {}).filter(p => p.coordinates).map(p => ({
     id: lang + p.pageid, title: p.title, lat: p.coordinates[0].lat, lng: p.coordinates[0].lon,
-    img: p.thumbnail?.source, text: p.extract || '', url: p.fullurl, lang
+    img: p.thumbnail?.source, file: p.pageimage, text: p.extract || '', url: p.fullurl, lang
   }));
+  await addImageCredits(lang, list);
+  return list;
 }
+/* Bildnachweis: Urheber und Lizenz jedes Fotos laden. Ohne freie Lizenz wird kein Foto gezeigt. */
+const FREE_LIC = /^(cc|public domain|pd|gfdl|gpl|lgpl|free art|attribution|copyrighted free use|no restrictions)/i;
+const htmlText = h => { try { return (new DOMParser().parseFromString(String(h || ''), 'text/html').body.textContent || '').replace(/\s+/g, ' ').trim(); } catch { return ''; } };
+async function addImageCredits(lang, list) {
+  const withImg = list.filter(p => p.img && p.file);
+  list.forEach(p => { if (!p.file) p.img = null; });
+  for (let i = 0; i < withImg.length; i += 40) {
+    const part = withImg.slice(i, i + 40);
+    let pages = {};
+    try {
+      const titles = part.map(p => 'File:' + p.file).join('|');
+      const j = await getJSON(`https://${lang}.wikipedia.org/w/api.php?action=query&format=json&origin=*&prop=imageinfo&iiprop=extmetadata|url&iiextmetadatafilter=Artist|LicenseShortName|LicenseUrl|UsageTerms|Credit|Copyrighted&titles=${encodeURIComponent(titles)}`);
+      const norm = {}; (j.query?.normalized || []).forEach(n => norm[n.to] = n.from);
+      Object.values(j.query?.pages || {}).forEach(pg => { pages[(norm[pg.title] || pg.title).replace(/^(File|Datei|Bestand):/, '').replace(/_/g, ' ')] = pg; });
+    } catch {}
+    part.forEach(p => {
+      const pg = pages[p.file.replace(/_/g, ' ')], ii = pg?.imageinfo?.[0], md = ii?.extmetadata || {};
+      const lic = htmlText(md.LicenseShortName?.value || md.UsageTerms?.value);
+      const artist = htmlText(md.Artist?.value) || htmlText(md.Credit?.value);
+      const free = lic && FREE_LIC.test(lic) && !/fair use|non-free|nicht frei/i.test(lic);
+      if (!ii || !free || (!artist && !/public domain|^pd|cc0/i.test(lic))) { p.img = null; return; }
+      p.credit = { artist: artist.length > 80 ? artist.slice(0, 77) + '…' : artist, lic, licUrl: md.LicenseUrl?.value || '', page: ii.descriptionurl || '' };
+    });
+  }
+}
+const creditLine = (c, links) => !c ? '' : links
+  ? `Foto: ${esc(c.artist || 'unbekannt')} · ${c.licUrl ? `<a href="${esc(c.licUrl)}" target="_blank" rel="noopener">${esc(c.lic)}</a>` : esc(c.lic)}${c.page ? ` · <a href="${esc(c.page)}" target="_blank" rel="noopener">Wikimedia Commons</a>` : ''}`
+  : `Foto: ${esc(c.artist || 'unbekannt')} · ${esc(c.lic)}`;
 // Dinge, die keine Ausflugsziele sind, herausfiltern
 const BORING = /^(Liste |Bahnhof |Haltepunkt |Bundesstraße|Bundesautobahn|Landesstraße|Kreisstraße|Provinciale weg|Rijksweg|Postleitzahl)|Wahlkreis|Gemeindefreies|\(Gemeindeteil\)/;
 let pois = [];
@@ -1108,20 +1138,21 @@ async function discover(center, radius = 10000) {
 function renderPois() {
   poiLayer.clearLayers();
   pois.forEach(p => {
-    const icon = L.divIcon({ className: '', html: `<div class="poi" style="${p.img ? `background-image:url('${esc(p.img)}')` : ''}">${p.img ? '' : 'i'}</div>`, iconSize: [34, 34], iconAnchor: [17, 17] });
+    const icon = L.divIcon({ className: '', html: `<div class="poi">${p.img ? '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="2"/><circle cx="12" cy="12.5" r="3.2"/><path d="M8 6l1.5-2h5L16 6"/></svg>' : 'i'}</div>`, iconSize: [34, 34], iconAnchor: [17, 17] });
     L.marker([p.lat, p.lng], { icon }).addTo(poiLayer).on('click', () => showPoi(p));
   });
   $('discList').innerHTML = pois.length ? pois.map(p => `<button class="card" data-id="${esc(p.id)}" style="text-align:left;padding:0">
       ${p.img ? `<img src="${esc(p.img)}" alt="" loading="lazy">` : '<div class="noimg"></div>'}
-      <div class="tx"><b>${esc(p.title)}</b><small>${km(p.d)} entfernt${p.lang === 'nl' ? ' · NL' : ''}</small><p>${esc(p.text)}</p></div></button>`).join('')
+      <div class="tx"><b>${esc(p.title)}</b><small>${km(p.d)} entfernt${p.lang === 'nl' ? ' · NL' : ''}</small><p>${esc(p.text)}</p>${p.img && p.credit ? `<span class="credit">${creditLine(p.credit)}</span>` : ''}</div></button>`).join('')
     : '<p class="empty">Hier in der Nähe wurde nichts gefunden. Verschiebe die Karte und versuche es erneut.</p>';
 }
 $('discList').onclick = e => { const b = e.target.closest('.card'); if (!b) return; const p = pois.find(x => x.id === b.dataset.id); if (p) { map.setView([p.lat, p.lng], Math.max(map.getZoom(), 14)); showPoi(p); } };
 $('discLoad').onclick = () => discover();
 function showPoi(p) {
-  modal(`${p.img ? `<img class="big" src="${esc(p.img.replace(/\/\d+px-/, '/800px-'))}" onerror="this.src='${esc(p.img)}'" alt="">` : ''}
+  modal(`${p.img ? `<figure class="fig"><img class="big" src="${esc(p.img.replace(/\/\d+px-/, '/800px-'))}" onerror="this.src='${esc(p.img)}'" alt="${esc(p.title)}"><figcaption>${creditLine(p.credit, true)}</figcaption></figure>` : ''}
     <h2>${esc(p.title)}</h2><p>${esc(p.text)}</p>
     <p><a href="${esc(p.url)}" target="_blank" rel="noopener">Mehr auf Wikipedia</a></p>
+    <p class="small">Text: Wikipedia, Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Autoren siehe Artikel.</p>
     <div class="row wrap"><button class="btn go" data-a="to">Route hierhin</button><button class="btn ghost" data-a="mark">Als Markierung merken</button></div>
     <button class="btn ghost wide" data-a="x">Schließen</button>`, async a => {
     if (a === 'to') { closeModal(); showTab('planen'); toast('Suche deinen Standort …'); const m = await needMe(); plan.wps = [m.ll, [p.lat, p.lng]]; drawPlan(); routePlan(); }
