@@ -1,4 +1,4 @@
-# Wanderkarte Grenzland
+# Paddsööker
 
 Web-App (PWA) für Wander- und Radrouten im Emsland, in NRW, rund um Bourtange/Sellingen, in Westerwolde und Groningen.
 

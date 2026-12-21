@@ -1,4 +1,4 @@
-/* Wanderkarte Grenzland – Emsland · NRW · Bourtange · Westerwolde · Groningen
+/* Paddsööker – Emsland · NRW · Bourtange · Westerwolde · Groningen
    Daten: OpenStreetMap (Overpass), Waymarked Trails, BRouter, FOSSGIS-OSRM, Nominatim, Wikipedia */
 {
 'use strict';
@@ -1377,7 +1377,7 @@ if (rec) recStart(true);
 /* ---------- GPX ---------- */
 async function exportGpx(name, lines, kind, times) {
   const pt = (p, i, j) => `<trkpt lat="${p[0].toFixed(6)}" lon="${p[1].toFixed(6)}">${times && j === 0 && times[i] ? `<time>${new Date(times[i]).toISOString()}</time>` : ''}</trkpt>`;
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Wanderkarte Grenzland" xmlns="http://www.topografix.com/GPX/1/1">\n<metadata><name>${esc(name)}</name></metadata>\n<trk><name>${esc(name)}</name>${lines.map((l, j) => `<trkseg>${l.map((p, i) => pt(p, i, j)).join('')}</trkseg>`).join('')}</trk>\n</gpx>`;
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Paddsööker" xmlns="http://www.topografix.com/GPX/1/1">\n<metadata><name>${esc(name)}</name></metadata>\n<trk><name>${esc(name)}</name>${lines.map((l, j) => `<trkseg>${l.map((p, i) => pt(p, i, j)).join('')}</trkseg>`).join('')}</trk>\n</gpx>`;
   const fname = name.replace(/[^\wäöüÄÖÜß -]+/g, '').trim().replace(/\s+/g, '_') + '.gpx';
   const file = new File([xml], fname, { type: 'application/gpx+xml' });
   try { if (navigator.canShare?.({ files: [file] })) { await navigator.share({ files: [file], title: name }); return; } } catch (e) { if (e.name === 'AbortError') return; }
@@ -1599,7 +1599,7 @@ const HELP = [
     <li>Kommt keine Abfrage oder steht dort „verweigert“: iPhone-<b>Einstellungen</b> öffnen → <b>Datenschutz &amp; Sicherheit</b> → <b>Ortungsdienste</b> einschalten. Dann weiter unten <b>Chrome</b> (oder <b>Safari</b>, wenn du die App vom Home-Bildschirm startest) → <b>„Beim Verwenden der App“</b> und <b>„Genauer Standort“</b> an.</li>
     <li>App ganz schließen und neu öffnen.</li></ol>
     <p>Der Knopf hat drei Stufen: <b>blau</b> = Karte folgt dir, nochmal tippen = <b>Kompass</b> (Blickrichtung), nochmal = nur anzeigen.</p>`],
-  ['App auf den Home-Bildschirm', `<p>In Chrome auf das <b>Teilen-Symbol</b> oben rechts tippen → <b>„Zum Home-Bildschirm“</b>. In Safari unten auf Teilen → „Zum Home-Bildschirm“. Danach startet die Wanderkarte wie eine normale App.</p>`],
+  ['App auf den Home-Bildschirm', `<p>In Chrome auf das <b>Teilen-Symbol</b> oben rechts tippen → <b>„Zum Home-Bildschirm“</b>. In Safari unten auf Teilen → „Zum Home-Bildschirm“. Danach startet der Paddsööker wie eine normale App.</p>`],
   ['Touren – markierte Routen', `<p>Karte auf eine Gegend schieben, z. B. Sellingen. Unter <b>Touren</b> erscheinen automatisch alle Routen mit <b>Farbe der Markierung</b> und <b>Länge</b>. Auf der Karte kannst du eine farbige Linie antippen. Oben in der Suche findest du Routen auch nach Namen, z. B. „Hexen“ oder „Gele“.</p>`],
   ['Bekannte Fernwege', `<p>Unter <b>Touren</b> ganz unten findest du <b>„Bekannte Fernwege“</b> – nach Land (Deutschland/Niederlande) und Wandern/Rad sortiert. Antippen sucht die Route; Fernwege mit Etappen zeigen erst die Etappenliste mit km, „Gesamte Strecke“ zeigt alles auf der Karte.</p>`],
   ['Rundwege nach Länge', `<p>Unter <b>Rundwege</b> Zu Fuß oder Rad wählen, die Länge (1–40 km) einstellen und <b>„Rundwege suchen“</b> tippen. Du bekommst mehrere Runden ab deinem Standort, mit Schwierigkeit, Landschaft, Wegearten und Einkehr.</p>`],

@@ -1,6 +1,6 @@
 {
-  "name": "Wanderkarte Grenzland",
-  "short_name": "Wanderkarte",
+  "name": "Paddsööker",
+  "short_name": "Paddsööker",
   "description": "Wander- und Radrouten für ganz Deutschland und die Niederlande",
   "start_url": "./",
   "scope": "./",
