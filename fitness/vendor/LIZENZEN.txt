@@ -120,9 +120,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 === Videos (Ordner clips) ===
 
-Studio-Videos: Goulart über wger.de, CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
-Einzelnachweise und Änderungen stehen in clips/QUELLEN.txt.
-Trainerin: computererzeugt mit Blender, Grundmodelle von MakeHuman (CC0).
+Trainerinnen: computererzeugt mit Blender, Grundmodelle von MakeHuman (CC0), Gesichter und Haut nach KI-erzeugten Bildern.
 
 ----------
 three.js 0.188.0 (3D-Ansicht, https://threejs.org), benötigte Teile mit esbuild zu three.min.js gebündelt
