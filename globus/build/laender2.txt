@@ -1,0 +1,205 @@
+# Code|Flagge|Feste, Musik und Spiele
+DE|Die Flagge hat drei Streifen: Schwarz, Rot und Gold.|Im November ziehen Kinder mit bunten Laternen durch die Straßen. An Karneval verkleiden sich viele Menschen.
+AT|Die Flagge ist rot, weiß und rot gestreift. Sie ist eine der ältesten der Welt.|Anfang Dezember laufen wilde Krampusse mit Masken und Glocken durch die Dörfer. In Wien tanzt man Walzer.
+CH|Auf rotem Grund steht ein weißes Kreuz. Die Flagge ist nicht länglich, sondern quadratisch.|Auf dem Alphorn spielt man tiefe, weiche Töne. Es ist oft über drei Meter lang.
+LI|Die Flagge ist oben blau und unten rot. Links oben leuchtet eine goldene Krone.|Am 15. August feiern alle den Staatsfeiertag, mit einem großen Feuerwerk über dem Schloss.
+NL|Die Flagge hat drei Streifen: Rot, Weiß und Blau.|Am Königstag im April ziehen sich fast alle orange an. Kinder verkaufen dann ihr altes Spielzeug auf der Straße.
+BE|Die Flagge hat drei senkrechte Streifen: Schwarz, Gelb und Rot.|Beim Karneval in Binche werfen die Gilles, das sind Figuren mit großen Federhüten, Orangen in die Menge.
+LU|Die Flagge ist rot, weiß und hellblau gestreift.|In Echternach gibt es eine Springprozession. Tausende Menschen hüpfen dabei durch die Stadt.
+FR|Die Flagge hat drei senkrechte Streifen: Blau, Weiß und Rot. Man nennt sie Trikolore.|Am 14. Juli ist Nationalfeiertag. Dann gibt es am Eiffelturm ein riesiges Feuerwerk.
+MC|Die Flagge ist oben rot und unten weiß.|Im Januar kommen Artisten und Clowns zu einem berühmten Zirkusfestival.
+ES|Die Flagge ist rot, gelb und rot gestreift und trägt ein Wappen.|Beim Flamenco klatschen, singen und stampfen die Tänzer im Takt. Geschenke bringen hier die Heiligen Drei Könige.
+PT|Die Flagge ist grün und rot. In der Mitte ist ein Wappen mit einer goldenen Kugel, die Seefahrer früher benutzten.|Der Fado ist ein trauriger, schöner Gesang mit Gitarre. In Porto klopft man sich beim Johannisfest mit Plastikhämmerchen auf den Kopf.
+AD|Die Flagge ist blau, gelb und rot. In der Mitte ist ein Wappen mit zwei Kühen.|Im Juni feiert man die Sommersonnenwende mit Feuern in den Bergen.
+IT|Die Flagge hat drei senkrechte Streifen: Grün, Weiß und Rot.|Beim Karneval in Venedig tragen die Menschen prächtige Masken. Am 6. Januar bringt die Hexe Befana den Kindern Süßigkeiten.
+VA|Die Flagge ist gelb und weiß, mit zwei gekreuzten Schlüsseln. Auch sie ist quadratisch.|An Ostern kommen Zehntausende Menschen auf den Petersplatz, um den Segen des Papstes zu hören.
+SM|Die Flagge ist weiß und hellblau. Im Wappen siehst du die drei Türme.|Am 3. September ist Nationalfeiertag. Dann schießen Armbrustschützen in alten Trachten um die Wette.
+MT|Die Flagge ist links weiß und rechts rot. Oben links ist ein Kreuz.|Im Sommer feiert jedes Dorf ein Fest für seinen Heiligen, mit Blaskapelle und viel Feuerwerk.
+GB|Die Flagge heißt Union Jack. In ihr stecken die Kreuze von England, Schottland und Irland.|Am 5. November zünden die Menschen große Feuer an. In Schottland spielt man Dudelsack.
+IE|Die Flagge hat drei senkrechte Streifen: Grün, Weiß und Orange.|Am 17. März ist der Sankt-Patricks-Tag. Dann ist alles grün, und überall wird Musik gemacht.
+IS|Auf blauem Grund liegt ein rotes Kreuz mit weißem Rand.|In der Weihnachtszeit kommen gleich dreizehn Weihnachtsgesellen. Sie legen den Kindern kleine Geschenke in die Schuhe.
+DK|Die Flagge ist rot mit einem weißen Kreuz. Sie heißt Dannebrog und ist eine der ältesten der Welt.|An Geburtstagen schmückt man den Tisch und den Kuchen mit kleinen Flaggen. An Weihnachten tanzt man um den Baum.
+NO|Auf rotem Grund liegt ein blaues Kreuz mit weißem Rand.|Am 17. Mai ziehen Tausende Kinder mit Fahnen und Musik durch die Straßen. Das ist der Nationalfeiertag.
+SE|Die Flagge ist blau mit einem gelben Kreuz.|An Mittsommer tanzen alle um eine geschmückte Stange und hüpfen wie kleine Frösche. Im Dezember feiert man das Lichterfest Lucia.
+FI|Die Flagge ist weiß mit einem blauen Kreuz. Das erinnert an Schnee und Seen.|Hier gibt es verrückte Wettbewerbe, zum Beispiel Gummistiefel-Weitwurf und Luftgitarre spielen.
+EE|Die Flagge ist blau, schwarz und weiß gestreift.|Alle fünf Jahre singen beim Liederfest Zehntausende Menschen gemeinsam auf einer riesigen Bühne.
+LV|Die Flagge ist dunkelrot mit einem weißen Streifen in der Mitte.|Beim Fest Ligo in der kürzesten Nacht des Jahres tragen die Menschen Kränze aus Blumen und Eichenlaub.
+LT|Die Flagge ist gelb, grün und rot gestreift.|Vor der Fastenzeit verkleiden sich alle mit lustigen Masken und vertreiben lautstark den Winter.
+PL|Die Flagge ist oben weiß und unten rot.|Am Ostermontag bespritzen sich alle mit Wasser. Der Komponist Frédéric Chopin kam aus Polen.
+CZ|Die Flagge ist weiß und rot, und von links ragt ein blaues Dreieck hinein.|Puppentheater hat hier eine lange Tradition. Die Marionetten sind oft aus Holz geschnitzt.
+SK|Die Flagge ist weiß, blau und rot. Im Wappen steht ein Doppelkreuz auf drei Bergen.|Hirten spielen die Fujara. Das ist eine Flöte, die fast zwei Meter lang ist.
+HU|Die Flagge ist rot, weiß und grün gestreift.|In der Stadt Mohács vertreiben Männer mit zotteligen Fellen und Holzmasken den Winter.
+SI|Die Flagge ist weiß, blau und rot. Im Wappen siehst du den Berg Triglav und drei Sterne.|An Fasching laufen die Kurenti herum. Sie tragen Schaffelle und schwere Glocken.
+HR|Die Flagge ist rot, weiß und blau. In der Mitte ist ein rot-weißes Schachbrett.|In Sinj reiten Männer im Galopp und versuchen, mit der Lanze einen kleinen Ring zu treffen.
+BA|Die Flagge ist blau mit einem gelben Dreieck und einer Reihe weißer Sterne.|In Sarajevo gibt es jeden Sommer ein großes Filmfest.
+RS|Die Flagge ist rot, blau und weiß. Im Wappen ist ein weißer Adler mit zwei Köpfen.|In Guča spielen jedes Jahr Hunderte Trompeter um die Wette.
+ME|Die Flagge ist rot mit goldenem Rand. In der Mitte ist ein goldener Adler mit zwei Köpfen.|Im Februar feiert die Stadt Herceg Novi das Fest der gelben Mimosenblüten.
+XK|Die Flagge ist blau. In Gelb zeigt sie die Umrisse des Landes, darüber stehen sechs Sterne.|In Prizren gibt es ein Filmfest. Dabei steht sogar eine Leinwand über dem Fluss.
+AL|Die Flagge ist rot mit einem schwarzen Adler. Er hat zwei Köpfe.|Am 14. März feiert man den Sommertag. Dann backt man süße Kekse, die Ballokume heißen.
+MK|Die Flagge ist rot. In der Mitte strahlt eine gelbe Sonne mit acht Strahlen.|Im Dorf Galitschnik feiert man im Sommer eine Hochzeit wie vor hundert Jahren, mit Trommeln und Trachten.
+GR|Die Flagge ist blau und weiß gestreift. Oben links ist ein weißes Kreuz.|An Ostern schlägt man rot gefärbte Eier aneinander. Beim Tanz Sirtaki werden die Schritte immer schneller.
+BG|Die Flagge ist weiß, grün und rot gestreift.|Am 1. März schenkt man sich rot-weiße Bändchen. Man trägt sie, bis man den ersten Storch sieht.
+RO|Die Flagge hat drei senkrechte Streifen: Blau, Gelb und Rot.|Nach Weihnachten tanzen Menschen in Bärenfellen durch die Dörfer. Das soll Glück bringen.
+MD|Die Flagge ist blau, gelb und rot. In der Mitte hält ein Adler ein Kreuz im Schnabel.|Im Oktober feiert das ganze Land ein Weinfest mit Musik und Tanz.
+UA|Die Flagge ist oben blau und unten gelb. Das ist wie Himmel über einem Weizenfeld.|Zu Ostern bemalt man Eier mit feinen Mustern. Sie heißen Pysanky.
+BY|Die Flagge ist rot und grün. Am Rand läuft ein rot-weißes Stickmuster entlang.|In der Nacht von Kupala springen Menschen über Feuer und lassen Blumenkränze auf dem Fluss schwimmen.
+RU|Die Flagge ist weiß, blau und rot gestreift.|In der Butterwoche isst man ganz viele Pfannkuchen. Berühmt sind hier auch das Ballett und der Zirkus.
+TR|Die Flagge ist rot mit einem weißen Halbmond und einem weißen Stern.|Am 23. April ist Kinderfest. Dann dürfen Kinder für einen Tag die Plätze der Politiker einnehmen.
+CY|Die Flagge ist weiß und zeigt die Insel in Kupfergelb. Darunter sind zwei Olivenzweige.|Im Karneval von Limassol ziehen bunte Wagen durch die Stadt.
+GE|Die Flagge ist weiß mit einem großen roten Kreuz und vier kleinen.|Die Menschen singen hier Lieder mit mehreren Stimmen gleichzeitig. Ein georgisches Lied flog sogar mit einer Sonde ins Weltall.
+AM|Die Flagge ist rot, blau und orange gestreift.|Beim Fest Vardavar im Sommer schüttet jeder jedem Wasser über den Kopf.
+AZ|Die Flagge ist blau, rot und grün. In der Mitte sind ein Halbmond und ein Stern mit acht Zacken.|Zum Frühlingsfest Nouruz springen die Menschen über kleine Feuer.
+IL|Die Flagge ist weiß mit zwei blauen Streifen. In der Mitte ist der Davidstern.|Beim Lichterfest Chanukka zündet man acht Tage lang jeden Tag eine Kerze mehr an. Kinder spielen mit einem Kreisel.
+PS|Die Flagge ist schwarz, weiß und grün. Links ist ein rotes Dreieck.|Beim Tanz Dabke halten sich alle in einer Reihe an den Händen und stampfen im Takt.
+LB|Die Flagge ist rot und weiß. In der Mitte steht eine grüne Zeder.|Zwischen den römischen Tempeln von Baalbek gibt es im Sommer große Konzerte.
+SY|Die Flagge ist grün, weiß und schwarz. In der Mitte sind drei rote Sterne.|Am Ende des Fastenmonats Ramadan feiert man das Zuckerfest. Die Kinder bekommen Süßigkeiten.
+JO|Die Flagge ist schwarz, weiß und grün. Links ist ein rotes Dreieck mit einem weißen Stern.|In der alten Römerstadt Gerasa gibt es jedes Jahr ein Fest mit Musik und Tanz.
+IQ|Die Flagge ist rot, weiß und schwarz. In der Mitte steht eine grüne Schrift.|Die Oud ist eine bauchige Laute. Sie wird hier schon sehr lange gespielt.
+IR|Die Flagge ist grün, weiß und rot. In der Mitte ist ein rotes Zeichen.|In der längsten Nacht des Jahres bleibt man lange wach, isst Granatäpfel und hört Gedichte.
+KW|Die Flagge ist grün, weiß und rot, mit einer schwarzen Fläche am Mast.|Mitten im Fastenmonat ziehen Kinder singend von Haus zu Haus und bekommen Nüsse und Süßes.
+SA|Die Flagge ist grün mit weißer Schrift und einem Schwert.|Kamelrennen sind sehr beliebt. Es gibt sogar einen Schönheitswettbewerb für Kamele.
+YE|Die Flagge ist rot, weiß und schwarz gestreift.|Bei Hochzeiten tanzen die Männer den Bara, einen Tanz mit krummen Dolchen.
+OM|Die Flagge ist weiß, rot und grün. Oben links sind zwei Schwerter und ein Dolch.|In der Stadt Salala feiert man im Sommer den Regen, weil dann alles grün wird.
+AE|Die Flagge ist grün, weiß und schwarz, mit einem roten Streifen am Mast.|Bei Kamelrennen sitzen kleine Roboter statt Reiter auf den Tieren.
+QA|Die Flagge ist weinrot und weiß, mit Zacken in der Mitte.|Am 18. Dezember ist Nationalfeiertag. Dann gibt es Umzüge und Schwerttänze.
+BH|Die Flagge ist weiß und rot. Die Grenze dazwischen hat fünf weiße Zacken.|Die Perlentaucher hatten früher eigene Lieder. Man singt sie noch heute.
+KZ|Die Flagge ist himmelblau mit einer goldenen Sonne und einem Adler.|Beim Kampfspiel auf Pferden reiten zwei Mannschaften um die Wette. Zum Frühlingsfest Nauryz stellt man Jurten auf.
+UZ|Die Flagge ist blau, weiß und grün. Oben sind ein Halbmond und zwölf Sterne.|Bei Festen zeigen Seiltänzer hoch in der Luft ihre Kunststücke.
+TM|Die Flagge ist grün mit einem Streifen voller Teppichmuster.|Hier gibt es einen Feiertag für Teppiche und einen für Pferde.
+KG|Die Flagge ist rot mit einer gelben Sonne. In der Sonne siehst du das Dach einer Jurte.|Geschichtenerzähler tragen das Lied vom Helden Manas vor. Es ist eines der längsten Gedichte der Welt.
+TJ|Die Flagge ist rot, weiß und grün. In der Mitte sind eine Krone und sieben Sterne.|Zum Neujahrsfest Navruz kocht man die ganze Nacht einen süßen Brei aus Weizenkeimen.
+AF|Die bekannte Flagge ist schwarz, rot und grün. Seit 2021 benutzen die Machthaber eine weiße Flagge mit schwarzer Schrift.|Die Rubab ist eine Laute aus Maulbeerholz. Sie gilt als das wichtigste Instrument im Land.
+PK|Die Flagge ist dunkelgrün mit einem weißen Halbmond und Stern. Links ist ein weißer Streifen.|Viele Lastwagen sind über und über bunt bemalt. Cricket ist der beliebteste Sport.
+IN|Die Flagge ist orange, weiß und grün. In der Mitte ist ein blaues Rad mit 24 Speichen.|Beim Fest Holi bewerfen sich alle mit buntem Farbpulver. Beim Lichterfest Diwali leuchten überall kleine Öllampen.
+NP|Die Flagge besteht aus zwei roten Dreiecken mit blauem Rand. Darin sind ein Mond und eine Sonne.|Beim Fest Tihar bekommen sogar die Hunde Blumenketten umgehängt.
+BT|Die Flagge ist gelb und orange. Quer darüber liegt ein weißer Drache.|Bei den Klosterfesten tanzen Mönche mit bunten Masken. Der Nationalsport ist Bogenschießen.
+BD|Die Flagge ist grün mit einem roten Kreis.|Zum bengalischen Neujahr im April ziehen riesige bunte Tierfiguren durch die Stadt Dhaka.
+LK|Auf der Flagge hält ein goldener Löwe ein Schwert.|In der Stadt Kandy ziehen geschmückte Elefanten nachts durch die Straßen, begleitet von Trommlern und Feuertänzern.
+MV|Die Flagge ist rot mit einem grünen Rechteck. Darin ist ein weißer Halbmond.|Beim Bodu Beru schlagen Männer große Trommeln. Der Rhythmus wird dabei immer schneller.
+CN|Die Flagge ist rot mit einem großen und vier kleinen gelben Sternen.|Zum chinesischen Neujahr tanzen bunte Drachen durch die Straßen. Jedes Jahr gehört einem Tier, zum Beispiel dem Hasen oder dem Tiger.
+MN|Die Flagge ist rot, blau und rot, mit einem gelben Zeichen.|Beim Naadam-Fest messen sich die Menschen im Ringen, Reiten und Bogenschießen. Manche Sänger können zwei Töne gleichzeitig singen.
+KP|Die Flagge ist blau, weiß und rot, mit einem roten Stern in einem weißen Kreis.|Bei riesigen Vorführungen turnen Tausende Menschen genau gleichzeitig.
+KR|Die Flagge ist weiß. In der Mitte ist ein Kreis aus Rot und Blau, der Yin und Yang zeigt.|Am 5. Mai ist Kindertag. Dann haben alle Kinder schulfrei und machen Ausflüge.
+JP|Die Flagge ist weiß mit einem roten Kreis. Er steht für die Sonne.|Im Frühling picknicken alle unter blühenden Kirschbäumen. Am Kindertag flattern Karpfen aus Stoff im Wind.
+TW|Die Flagge ist rot. Oben links ist ein blaues Feld mit einer weißen Sonne.|Beim Drachenbootfest rudern Mannschaften in langen Booten mit Drachenköpfen um die Wette.
+MM|Die Flagge ist gelb, grün und rot, mit einem großen weißen Stern.|Beim Neujahrsfest Thingyan spritzen sich alle nass. Beliebt ist auch das Spiel Chinlone mit einem geflochtenen Ball.
+TH|Die Flagge hat rote, weiße und blaue Streifen.|Beim Fest Loi Krathong setzt man kleine Boote mit Kerzen und Blumen aufs Wasser.
+LA|Die Flagge ist rot und blau. In der Mitte ist ein weißer Kreis, der an den Mond erinnert.|Beim Raketenfest schießt man selbst gebaute Bambusraketen in den Himmel, damit es regnet.
+KH|Die Flagge ist blau und rot. In der Mitte steht der Tempel Angkor Wat.|Beim Apsara-Tanz bewegen die Tänzerinnen ihre Finger ganz langsam und kunstvoll.
+VN|Die Flagge ist rot mit einem großen gelben Stern.|Beim Wasserpuppentheater tanzen Holzfiguren auf einem Teich. Das Neujahrsfest heißt Tet.
+MY|Die Flagge hat rote und weiße Streifen. Oben links sind ein Halbmond und ein Stern mit vierzehn Zacken.|Hier lässt man riesige Papierdrachen steigen, die Wau heißen.
+SG|Die Flagge ist rot und weiß, mit einem Halbmond und fünf Sternen.|Hier feiert man die Feste vieler Religionen, zum Beispiel das chinesische Neujahr, Diwali, das Zuckerfest und Weihnachten.
+ID|Die Flagge ist oben rot und unten weiß.|Beim Schattentheater Wayang spielt ein einziger Mann alle Figuren. Dazu klingen Gongs und Metallplatten, das Gamelan-Orchester.
+BN|Die Flagge ist gelb mit einem weißen und einem schwarzen Streifen und einem roten Wappen.|Nach dem Fastenmonat öffnet der Sultan seinen Palast. Dann dürfen alle Menschen zu Besuch kommen.
+PH|Die Flagge ist blau und rot, mit einer gelben Sonne in einem weißen Dreieck.|Beim Tanz Tinikling hüpft man zwischen Bambusstangen, die auf und zu schlagen.
+TL|Die Flagge ist rot, mit einem gelben und einem schwarzen Dreieck und einem weißen Stern.|Frauen weben bunte Tücher, die Tais heißen. Man trägt sie bei allen großen Festen.
+EG|Die Flagge ist rot, weiß und schwarz. In der Mitte ist ein goldener Adler.|Im Fastenmonat Ramadan leuchten überall bunte Laternen, die Fanus heißen.
+LY|Die Flagge ist rot, schwarz und grün, mit einem weißen Halbmond und Stern.|In der Oasenstadt Ghadames feiert man ein Fest mit Musik, Tanz und Kamelrennen.
+TN|Die Flagge ist rot. In einem weißen Kreis sind ein roter Halbmond und ein Stern.|In der Stadt Douz feiert man das Sahara-Fest mit Reitern, Kamelen und Windhunden.
+DZ|Die Flagge ist grün und weiß, mit einem roten Halbmond und Stern.|Der Raï ist eine Musik aus der Stadt Oran, zu der man gut tanzen kann.
+MA|Die Flagge ist rot mit einem grünen Stern.|Bei der Fantasia galoppieren Reiter nebeneinander und schießen alle zugleich mit alten Gewehren in die Luft.
+EH|Viele Sahrauis benutzen eine Flagge in Schwarz, Weiß und Grün, mit einem roten Dreieck und einem roten Halbmond mit Stern.|Musik und Gedichte sind sehr wichtig. Dazu spielt man die Tidinit, eine kleine Laute.
+MR|Die Flagge ist grün mit einem goldenen Halbmond und Stern. Oben und unten ist ein roter Streifen.|Musiker heißen hier Griots. Die Frauen spielen die Ardin, eine Art Harfe.
+ML|Die Flagge hat drei senkrechte Streifen: Grün, Gelb und Rot.|Die Kora ist eine Harfe mit 21 Saiten. Ihr Bauch ist ein halber Kürbis.
+NE|Die Flagge ist orange, weiß und grün, mit einem orangen Kreis in der Mitte.|Beim Fest Gerewol schminken sich die jungen Männer und tanzen, um den Frauen zu gefallen.
+TD|Die Flagge hat drei senkrechte Streifen: Blau, Gelb und Rot. Sie sieht fast genauso aus wie die von Rumänien.|Beim Festival Dary in der Hauptstadt zeigen die vielen Volksgruppen ihre Tänze und Trachten.
+SD|Die Flagge ist rot, weiß und schwarz, mit einem grünen Dreieck.|Bei Hochzeiten malt man der Braut kunstvolle Muster aus Henna auf Hände und Füße.
+SS|Die Flagge ist schwarz, rot und grün, mit einem blauen Dreieck und einem gelben Stern.|Ringen ist hier sehr beliebt. Zu den Wettkämpfen kommen viele Menschen, trommeln und singen.
+ER|Die Flagge besteht aus einem grünen, einem roten und einem blauen Dreieck. Darin ist ein goldener Olivenzweig.|Zum Fest gehört die Kaffeezeremonie. Dabei wird der Kaffee frisch geröstet und in drei Runden getrunken.
+DJ|Die Flagge ist hellblau und grün, mit einem weißen Dreieck und einem roten Stern.|Am 27. Juni feiert man die Unabhängigkeit mit Paraden und Tänzen.
+ET|Die Flagge ist grün, gelb und rot. In der Mitte strahlt ein gelber Stern auf blauem Grund.|Beim Fest Timkat ziehen Priester mit bunten Schirmen durch die Straßen. Neujahr ist hier im September.
+SO|Die Flagge ist hellblau mit einem weißen Stern.|Dichter sind hier große Stars. Man nennt Somalia auch das Land der Dichter.
+KE|Die Flagge ist schwarz, rot und grün. In der Mitte sind ein Schild und zwei Speere.|Die jungen Massai-Männer springen beim Tanzen aus dem Stand so hoch sie können.
+UG|Die Flagge ist schwarz, gelb und rot gestreift. In der Mitte steht ein Kronenkranich.|Hier spielt man große Xylofone, an denen mehrere Leute gleichzeitig sitzen.
+RW|Die Flagge ist blau, gelb und grün. Oben rechts strahlt eine Sonne.|Beim Intore-Tanz tragen die Tänzer lange Mähnen aus Gras und springen wie Löwen.
+BI|Die Flagge ist rot und grün mit einem weißen Kreuz. In der Mitte sind drei rote Sterne.|Die großen Trommeln bestehen aus ausgehöhlten Baumstämmen. Früher spielte man sie nur für den König.
+TZ|Die Flagge ist grün und blau. Quer darüber läuft ein schwarzer Streifen mit gelbem Rand.|Der Taarab ist Musik aus Sansibar mit Geigen, Trommeln und Gesang.
+CD|Die Flagge ist himmelblau mit einem roten Streifen quer und einem gelben Stern.|Hier entstand die Tanzmusik Rumba aus dem Kongo mit ihren hellen Gitarren.
+CG|Die Flagge ist grün, gelb und rot. Der gelbe Streifen läuft schräg.|Die Sapeurs sind Männer, die in besonders eleganten, bunten Anzügen spazieren gehen.
+CF|Die Flagge ist blau, weiß, grün und gelb gestreift. Ein roter Streifen läuft von oben nach unten.|Die Aka im Regenwald singen Lieder, in denen viele Stimmen ineinandergreifen.
+CM|Die Flagge ist grün, rot und gelb, mit einem gelben Stern in der Mitte.|Fußball ist hier riesig. Die Nationalmannschaft trägt den Spitznamen: die unbezähmbaren Löwen.
+GQ|Die Flagge ist grün, weiß und rot, mit einem blauen Dreieck. In der Mitte ist ein Baum.|Beim Tanz Balélé stampfen und singen alle gemeinsam im Takt der Trommeln.
+GA|Die Flagge ist grün, gelb und blau: für den Wald, die Sonne und das Meer.|Die Volksgruppe der Punu ist bekannt für kunstvolle weiße Masken.
+ST|Die Flagge ist grün und gelb, mit einem roten Dreieck. Zwei schwarze Sterne stehen für die zwei Inseln.|Tchiloli ist ein Theaterstück mit Masken und Musik, das viele Stunden dauert.
+NG|Die Flagge ist grün, weiß und grün.|Der Afrobeat kommt aus Nigeria. Zu dieser Musik tanzen Menschen auf der ganzen Welt.
+BJ|Die Flagge ist grün, gelb und rot.|Die Zangbeto sind Tänzer, die wie wandelnde Heuhaufen aussehen und sich schnell im Kreis drehen.
+TG|Die Flagge ist grün und gelb gestreift. Oben links ist ein weißer Stern auf rotem Grund.|Beim Fest Evala messen sich junge Männer im Ringen.
+GH|Die Flagge ist rot, gelb und grün, mit einem schwarzen Stern.|Es gibt hier Särge, die wie Fische, Autos oder Kakaobohnen aussehen. Man will die Verstorbenen damit ehren.
+CI|Die Flagge ist orange, weiß und grün.|Beim Zaouli tanzt ein Mann mit Maske so schnell, dass man seine Füße kaum sehen kann.
+LR|Die Flagge sieht der von den USA ähnlich. Sie hat aber nur einen einzigen Stern.|Am 26. Juli ist Unabhängigkeitstag. Dann gibt es Umzüge und viel Musik.
+SL|Die Flagge ist grün, weiß und blau gestreift.|Beim Laternenfest in Freetown ziehen Menschen mit großen, bunt leuchtenden Wagen durch die Stadt.
+GN|Die Flagge ist rot, gelb und grün.|Die Djembé ist eine Trommel, die man mit den Händen spielt. Sie stammt aus dieser Gegend.
+GW|Die Flagge ist gelb, grün und rot, mit einem schwarzen Stern.|Im Karneval tragen die Menschen riesige, selbst gebaute Masken.
+GM|Die Flagge ist rot, blau und grün, mit weißen Streifen dazwischen. Das Blau steht für den Fluss.|Der Kankurang ist eine Figur aus roter Baumrinde. Er soll Kinder vor bösen Geistern beschützen.
+SN|Die Flagge ist grün, gelb und rot, mit einem grünen Stern.|Ringen ist hier der Lieblingssport. Die Kämpfer tanzen vorher zu Trommeln.
+CV|Die Flagge ist blau mit weißen und roten Streifen. Zehn Sterne stehen für die zehn Inseln.|In der Stadt Mindelo feiert man einen bunten Karneval, fast wie in Brasilien.
+BF|Die Flagge ist oben rot und unten grün, mit einem gelben Stern.|Alle zwei Jahre findet hier das größte Filmfest Afrikas statt.
+AO|Die Flagge ist rot und schwarz. In der Mitte sind ein Stern, ein halbes Zahnrad und ein Buschmesser.|Der Tanz Kizomba kommt aus Angola.
+ZM|Die Flagge ist grün. Rechts fliegt ein orangefarbener Adler über drei bunten Streifen.|Beim Fest Kuomboka zieht der König der Lozi in einem großen Ruderboot um, wenn der Fluss über die Ufer tritt.
+MW|Die Flagge ist schwarz, rot und grün. Oben geht eine rote Sonne auf.|Beim Gule Wamkulu tanzen Männer mit Masken, die Tiere und Geister darstellen.
+MZ|Die Flagge ist grün, schwarz und gelb, mit einem roten Dreieck.|Die Timbila ist ein großes Xylofon aus Holz. Ganze Orchester spielen darauf.
+ZW|Die Flagge hat Streifen in Grün, Gelb, Rot und Schwarz. Links sitzt ein Vogel aus Stein.|Die Mbira ist ein kleines Instrument mit Metallzungen. Man zupft sie mit den Daumen.
+BW|Die Flagge ist hellblau mit einem schwarzen Streifen und weißem Rand. Das Blau steht für den kostbaren Regen.|Die San tanzen mit Rasseln an den Beinen um ein Feuer.
+NA|Die Flagge ist blau, rot und grün, mit einer gelben Sonne.|Die Frauen der Herero tragen zu Festen weite Kleider und Hüte, die wie Kuhhörner geformt sind.
+ZA|Die Flagge hat sechs Farben. Ein grünes Band läuft wie ein liegendes Ypsilon hindurch.|Beim Gummistiefeltanz klatschen und stampfen die Tänzer auf ihre Stiefel.
+LS|Die Flagge ist blau, weiß und grün. In der Mitte ist ein schwarzer, spitzer Strohhut.|Viele Menschen tragen warme Wolldecken mit schönen Mustern wie einen Mantel.
+SZ|Die Flagge ist blau, gelb und rot, mit einem schwarz-weißen Schild und Speeren.|Beim Schilftanz bringen Tausende Mädchen langes Schilfrohr zum Palast der Königinmutter.
+MG|Die Flagge ist weiß, rot und grün.|Die Valiha ist eine Harfe, die aus einem Bambusrohr gebaut wird.
+KM|Die Flagge hat vier Streifen in Gelb, Weiß, Rot und Blau. Links ist ein grünes Dreieck mit Halbmond und vier Sternen.|Eine große Hochzeit dauert hier viele Tage, und oft feiert das ganze Dorf mit.
+MU|Die Flagge hat vier Streifen: Rot, Blau, Gelb und Grün.|Zum Tanz Sega spielt man eine flache Trommel, die über dem Feuer gewärmt wird.
+SC|Die Flagge hat fünf bunte Strahlen: Blau, Gelb, Rot, Weiß und Grün.|Beim Tanz Moutya sitzen die Menschen am Strand um ein Feuer und trommeln.
+US|Die Flagge hat 13 Streifen und 50 Sterne. Jeder Stern steht für einen Bundesstaat.|An Halloween gehen die Kinder verkleidet von Tür zu Tür. Am 4. Juli gibt es überall Feuerwerk.
+CA|Die Flagge ist rot und weiß. In der Mitte ist ein rotes Ahornblatt.|Eishockey ist der liebste Wintersport. Beim Rodeo in Calgary reiten Cowboys auf wilden Pferden.
+GL|Die Flagge ist weiß und rot. Der Kreis in der Mitte erinnert an die Sonne, die ins Meer sinkt.|Wenn nach dem dunklen Winter die Sonne zurückkommt, feiern die Menschen und singen für sie.
+MX|Die Flagge ist grün, weiß und rot. In der Mitte sitzt ein Adler auf einem Kaktus und fängt eine Schlange.|Am Geburtstag schlagen Kinder mit einem Stock auf eine Piñata, bis Süßigkeiten herausfallen. Mariachi-Musiker tragen riesige Hüte.
+GT|Die Flagge ist hellblau, weiß und hellblau. In der Mitte sitzt ein Quetzal.|Anfang November lässt man riesige runde Papierdrachen steigen. Manche sind über zehn Meter groß.
+BZ|Die Flagge ist blau mit rotem Rand. In der Mitte stehen zwei Männer unter einem Baum.|Die Garifuna feiern im November ihre Ankunft im Land, mit Trommeln und Booten.
+SV|Die Flagge ist blau, weiß und blau, mit einem runden Wappen.|In Nejapa bewerfen sich zwei Mannschaften am 31. August mit brennenden Bällen. Das ist aber nur etwas für Mutige.
+HN|Die Flagge ist blau, weiß und blau. In der Mitte sind fünf blaue Sterne.|Hier tanzt man die Punta. Dabei wackelt man ganz schnell mit den Hüften.
+NI|Die Flagge ist blau, weiß und blau. Im Wappen ist ein kleiner Regenbogen versteckt.|Beim Güegüense tanzen und spielen Menschen mit Masken eine lustige Geschichte auf der Straße.
+CR|Die Flagge hat blaue, weiße und rote Streifen.|Früher fuhr man den Kaffee mit Ochsenkarren. Heute sind diese Karren bunt bemalt und werden bei Umzügen gezeigt.
+PA|Die Flagge hat vier Felder: ein rotes, ein blaues und zwei weiße mit Sternen.|Zu Festen tragen die Frauen die Pollera, ein weißes Kleid mit bunten Stickereien.
+CU|Die Flagge hat blaue und weiße Streifen. Links ist ein rotes Dreieck mit einem weißen Stern.|Überall hört man Musik, zum Beispiel Son und Salsa mit Trommeln und Rasseln.
+JM|Die Flagge ist grün und schwarz mit einem goldenen Kreuz. In ihr ist weder Rot noch Weiß noch Blau, das ist sehr selten.|Der Reggae kommt von hier. Und Jamaika hatte sogar eine Bobmannschaft bei den Olympischen Winterspielen.
+HT|Die Flagge ist blau und rot. Im Wappen steht eine Palme.|In der Zeit vor Ostern ziehen Rara-Gruppen mit Bambustrompeten durch die Straßen.
+DO|Die Flagge ist blau und rot mit einem weißen Kreuz. In der Mitte ist ein Buch.|Im Karneval tanzen Figuren mit gehörnten Teufelsmasken. Jeder Ort hat seine eigenen.
+PR|Die Flagge hat rote und weiße Streifen. Links ist ein blaues Dreieck mit einem weißen Stern.|Bei der Bomba gibt der Tänzer den Takt vor, und der Trommler muss ihm folgen.
+BS|Die Flagge ist türkis und gelb, mit einem schwarzen Dreieck.|Bei der Junkanoo-Parade nach Weihnachten tanzen Menschen in riesigen Papierkostümen zu Kuhglocken und Trommeln.
+TT|Die Flagge ist rot. Quer darüber läuft ein schwarzer Streifen mit weißem Rand.|Der Karneval hier ist einer der größten der Welt. Beim Limbo tanzt man unter einer Stange hindurch.
+BB|Die Flagge ist blau und gelb. In der Mitte ist die Spitze eines Dreizacks.|Beim Fest Crop Over feiert man das Ende der Zuckerrohrernte.
+AG|Auf der Flagge geht eine gelbe Sonne auf. Das große V steht für das englische Wort für Sieg.|Im Frühling gibt es eine berühmte Segelwoche mit vielen Booten.
+DM|Die Flagge ist grün mit einem bunten Kreuz. In der Mitte sitzt ein Papagei.|Im Karneval zieht man mit Trommeln und bunten Kostümen durch die Straßen.
+KN|Die Flagge ist grün und rot. Ein schwarzer Streifen mit zwei Sternen läuft quer darüber.|Um Weihnachten und Neujahr feiert man hier Karneval mit Tänzern in Masken und Pfauenfedern.
+LC|Die Flagge ist hellblau mit Dreiecken in der Mitte. Sie stehen für die Berge Pitons.|Im Mai gibt es ein großes Jazz-Fest unter freiem Himmel.
+VC|Die Flagge ist blau, gelb und grün. In der Mitte sind drei grüne Rauten.|Vor Weihnachten stehen die Menschen neun Tage lang ganz früh auf und feiern noch vor Sonnenaufgang.
+GD|Die Flagge ist gelb und grün mit rotem Rand. Links siehst du eine Muskatnuss.|Im August ziehen Tänzer, die Shortknee heißen, mit Glöckchen an den Füßen durch die Orte.
+CO|Die Flagge ist gelb, blau und rot. Der gelbe Streifen ist so breit wie die anderen zusammen.|Beim Blumenfest in Medellín tragen Bauern riesige Blumenbilder auf dem Rücken. Von hier kommt der Tanz Cumbia.
+VE|Die Flagge ist gelb, blau und rot, mit einem Bogen aus acht Sternen.|Zu Fronleichnam tanzen Männer mit bunten Teufelsmasken. In Caracas fahren manche an Weihnachten auf Rollschuhen zur Kirche.
+GY|Die Flagge ist grün mit einem gelben und einem roten Dreieck. Man nennt sie den goldenen Pfeil.|Am 23. Februar feiert man Mashramani mit Kostümen und Umzügen.
+SR|Die Flagge ist grün, weiß und rot, mit einem gelben Stern.|Zu Silvester zünden die Menschen lange rote Bänder aus Knallfröschen an.
+EC|Die Flagge ist gelb, blau und rot. Auf dem Wappen sitzt ein Kondor.|Zu Silvester verbrennt man große Puppen, um das alte Jahr zu verabschieden.
+PE|Die Flagge ist rot, weiß und rot.|Beim Sonnenfest Inti Raymi in Cusco verkleiden sich Menschen als Inka. Die Panflöte klingt hier oft durch die Berge.
+BO|Die Flagge ist rot, gelb und grün.|Im Karneval von Oruro tanzen Teufel und Bären in funkelnden Kostümen durch die Stadt.
+BR|Die Flagge ist grün mit einer gelben Raute. Die blaue Kugel zeigt den Sternenhimmel über Rio.|Zum Samba tanzt man im Karneval. Die Capoeira ist ein Kampf, der wie ein Tanz aussieht.
+PY|Die Flagge ist rot, weiß und blau, mit einem runden Wappen.|Die Harfe ist das wichtigste Instrument. In einem Ort spielt ein Orchester auf Instrumenten aus Müll.
+UY|Die Flagge hat weiße und blaue Streifen. Oben links lacht eine Sonne mit Gesicht.|Der Karneval dauert hier über einen Monat. Beim Candombe ziehen Trommler durch die Straßen.
+AR|Die Flagge ist hellblau, weiß und hellblau. In der Mitte ist eine Sonne mit Gesicht.|Zum Tango spielt man das Bandoneon. Dieses Instrument wurde in Deutschland erfunden.
+CL|Die Flagge ist weiß und rot. Oben links ist ein weißer Stern auf blauem Grund.|Am 18. September tanzen alle die Cueca. Dabei schwingt man ein Taschentuch.
+FK|Die Flagge ist blau. Oben links ist die britische Flagge, rechts ein Wappen mit einem Schaf.|Im Sommer gibt es Wettbewerbe im Schafescheren und Pferderennen.
+AU|Die Flagge ist blau. Sie zeigt die britische Flagge und die Sterne vom Kreuz des Südens.|Das Didgeridoo ist ein langes Holzrohr. Die Aborigines spielen darauf tiefe, brummende Töne.
+NZ|Die Flagge ist blau, mit der britischen Flagge und vier roten Sternen.|Vor Rugbyspielen tanzt die Mannschaft den Haka. Das ist ein lauter Tanz der Maori.
+PG|Die Flagge ist rot und schwarz. Darauf sind ein gelber Paradiesvogel und fünf Sterne.|Beim Sing-Sing treffen sich viele Volksgruppen und tanzen mit bemalten Gesichtern und prächtigen Federn.
+FJ|Die Flagge ist hellblau, mit der britischen Flagge und einem Wappen.|Beim Tanz Meke erzählen die Menschen alte Geschichten mit Bewegungen und Gesang.
+SB|Die Flagge ist blau und grün, getrennt durch einen gelben Streifen. Oben links sind fünf weiße Sterne.|Hier spielt man Panflöten aus Bambus, manche sind größer als ein Mensch.
+VU|Die Flagge ist rot und grün, mit einem schwarzen Dreieck. Darin ist ein Schweinezahn, der sich zu einem Kreis biegt.|Auf der Insel Pentecost springen Männer von hohen Holztürmen, nur mit Lianen an den Füßen.
+NC|Hier wehen zwei Flaggen: die von Frankreich und die der Kanaken in Blau, Rot und Grün mit gelber Sonne.|Beim Tanz Pilou stampfen viele Menschen gemeinsam im Kreis.
+WS|Die Flagge ist rot. Oben links sind fünf weiße Sterne auf blauem Grund.|Beim Feuertanz wirbeln die Tänzer brennende Stäbe durch die Luft.
+TO|Die Flagge ist rot. Oben links ist ein rotes Kreuz auf weißem Grund.|Der Lakalaka ist ein Tanz, bei dem Hunderte Menschen in langen Reihen mitmachen.
+KI|Auf der Flagge fliegt ein goldener Vogel über einer aufgehenden Sonne und Wellen.|Beim Tanzen breiten die Menschen die Arme aus wie ein Fregattvogel.
+TV|Die Flagge ist hellblau, mit der britischen Flagge und neun gelben Sternen für die Inseln.|Beim Fatele singen und tanzen alle immer schneller, bis das Lied plötzlich endet.
+NR|Die Flagge ist blau mit einem gelben Strich. Darunter ist ein weißer Stern mit zwölf Zacken.|Am 26. Oktober feiert man den Angam-Tag. Angam bedeutet: nach Hause kommen.
+MH|Die Flagge ist blau, mit einem orangen und einem weißen Strahl. Oben ist ein weißer Stern.|Am ersten Geburtstag eines Kindes feiert die ganze Familie ein riesiges Fest.
+FM|Die Flagge ist hellblau mit vier weißen Sternen, einer für jeden Teilstaat.|Am Yap-Tag zeigen die Menschen Tänze mit Bambusstöcken.
+PW|Die Flagge ist hellblau mit einem gelben Kreis. Er zeigt den Vollmond.|Auf Balken aus Holz schnitzt man hier Geschichten in Bildern.
+FO|Die Flagge ist weiß mit einem roten Kreuz und blauem Rand.|Beim Kettentanz fassen sich alle an den Händen und singen sehr lange Lieder.
+AQ|Eine offizielle Flagge gibt es nicht. Oft nimmt man eine blaue Flagge mit dem weißen Umriss der Antarktis.|Am 21. Juni ist hier die Mitte des Winters. Dann feiern die Forscher, und manche springen sogar kurz ins eiskalte Wasser.

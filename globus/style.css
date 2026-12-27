@@ -17,22 +17,23 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke
 #kopf h1{flex:1;margin:0;font-size:25px;line-height:1.1;font-weight:600}
 #flagge{font-size:34px;line-height:1}
 #flagge:empty{display:none}
-#zu,#dlgZu{width:44px;height:44px;border-radius:50%;background:#eef0f5;display:grid;place-items:center;flex:none}
+#zu,#dlgZu,#nochmal{width:44px;height:44px;border-radius:50%;background:#eef0f5;display:grid;place-items:center;flex:none}
 #text{max-height:6.1em;min-height:3em;overflow-y:auto;margin:8px 0 12px;user-select:text;-webkit-user-select:text}
 #text .an{background:#ffe9a6;border-radius:5px;box-shadow:0 0 0 3px #ffe9a6}
 #text b.gruss{display:block;font-size:30px;line-height:1.25;font-weight:600}
 #text small{font-size:15px}
 #tasten{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 #tasten button{position:relative;border-radius:16px;padding:7px 2px 8px;min-height:68px;background:var(--f,#eef0f5);color:var(--s,#17264a);font-size:14px;line-height:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+#tasten.zehn{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
 #tasten button strong{font-size:27px;line-height:1;font-weight:600}
 #tasten button:active{transform:translateY(2px)}
 #tasten button.lauft{outline:4px solid var(--tinte);outline-offset:-4px}
-#tasten button.war::after{content:"";position:absolute;right:8px;top:9px;width:11px;height:6px;border:solid currentColor;border-width:0 0 3px 3px;transform:rotate(-45deg)}
+#tasten button.war::after{content:"";position:absolute;right:6px;top:7px;width:11px;height:6px;border:solid currentColor;border-width:0 0 3px 3px;transform:rotate(-45deg)}
 #tasten.quiz{grid-template-columns:minmax(0,1fr)}
 #tasten.quiz button{flex-direction:row;justify-content:flex-start;gap:14px;padding:8px 16px;min-height:52px;font-size:19px;text-align:left}
 #tasten.quiz button.fl span{font-size:34px;line-height:1}
 #tasten button.gut{background:#16794a;color:#fff}#tasten button.schlecht{background:#f3d4cf;color:#17264a}
-#tasten.drei{grid-template-columns:repeat(3,minmax(0,1fr))}
+#tasten.drei{grid-template-columns:repeat(2,minmax(0,1fr))}
 #start{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center}
 #start>div{width:100%;max-width:620px;background:#fff;border-radius:28px 28px 0 0;padding:26px 24px calc(22px + env(safe-area-inset-bottom,0px));text-align:center}
 #start h1{font-size:46px;line-height:1.05;margin:0 0 8px;font-weight:700}

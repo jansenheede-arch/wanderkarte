@@ -1,84 +1,102 @@
 'use strict';
-/* Weltkieker – sprechender Globus. Daten in daten/, Texte in build/laender.txt */
+/* Weltkieker – sprechender Globus. Daten in daten/, Texte in build/laender.txt und laender2.txt */
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 const misch = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const eins = a => a[Math.random() * a.length | 0];
 const merk = { get(k, d) { try { return JSON.parse(localStorage.getItem('weltkieker.' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('weltkieker.' + k, JSON.stringify(v)); } catch { /* ohne Speicher */ } } };
 
-/* ---------- Sprechen ---------- */
+/* ---------- Sprechen ----------
+   Alle Sätze sind mit einer freundlichen Stimme vorab eingesprochen (ton/*.mp3, Verzeichnis daten/ton.json).
+   Fehlt ein Satz, springt die Stimme des Handys ein. */
 const synth = window.speechSynthesis;
-let stimmen = [], lauf = 0, halten = [], tonOk = false, tonHinweis = false;
+let stimmen = [], lauf = 0, halten = [], hinweis = false, TON = new Map(), ac, quelle = null;
+const eigene = () => merk.get('stimme', '') !== '' && stimmen.some(v => v.voiceURI === merk.get('stimme'));
 const tempo = () => merk.get('tempo', .95);
 function ladeStimmen() { if (synth) stimmen = synth.getVoices(); }
 if (synth) { ladeStimmen(); synth.addEventListener?.('voiceschanged', ladeStimmen); }
 const code = v => v.lang.replace('_', '-').toLowerCase();
-function guete(v) {
-  let p = v.localService === false ? -10 : 0; // Stimmen auf dem Gerät bevorzugen: datensparsam und offline
-  if (/premium|enhanced|erweitert|natural|neural|siri/i.test(v.name + v.voiceURI)) p += 5;
-  if (/google|anna|petra|markus|katja/i.test(v.name)) p += 2;
-  if (/eloquence|espeak|compact|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley/i.test(v.name + v.voiceURI)) p -= 4;
-  return p + (code(v) === 'de-de' ? 1 : 0);
+const deutsche = () => stimmen.filter(v => code(v).startsWith('de')).sort((a, b) => (b.localService !== false) - (a.localService !== false));
+// Kurzer Schlüssel für einen Satz (muss zu build/ton.py passen: dort kommen die Schlüssel aus dieser Funktion)
+function schluessel(t) { let a = 0xdeadbeef, b = 0x41c6ce57; for (let i = 0; i < t.length; i++) { const c = t.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); } a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909); b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909); return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36); }
+function wecke() { // Tonausgabe braucht einen Fingertipp
+  try {
+    if (navigator.audioSession) navigator.audioSession.type = 'playback'; // iPhone: auch bei Stummschalter hörbar
+    if (!ac) { const A = window.AudioContext || window.webkitAudioContext; try { ac = new A({ sampleRate: 24000 }); } catch { ac = new A(); } }
+    if (ac.state !== 'running') ac.resume().catch(() => {});
+  } catch { ac = null; }
 }
-const deutsche = () => stimmen.filter(v => code(v).startsWith('de')).sort((a, b) => guete(b) - guete(a));
-function stimme(lang) {
-  if (lang === 'de-DE') return deutsche().find(v => v.voiceURI === merk.get('stimme')) || deutsche()[0];
-  const l = lang.toLowerCase(), k = l.split('-')[0];
-  return stimmen.find(v => code(v) === l) || stimmen.find(v => code(v).split('-')[0] === k);
+addEventListener('pointerup', wecke, true); addEventListener('click', wecke, true); addEventListener('keydown', wecke, true);
+const spur = new Map(); // zuletzt gebrauchte Tondateien
+function ladeTon(f) {
+  let p = spur.get(f); if (p) { spur.delete(f); spur.set(f, p); return p; }
+  p = fetch(`ton/${f}.mp3`).then(r => { if (!r.ok) throw Error(f); return r.arrayBuffer(); }).then(b => new Promise((ja, nein) => ac.decodeAudioData(b, ja, nein)));
+  p.catch(() => spur.delete(f)); spur.set(f, p);
+  for (const k of spur.keys()) { if (spur.size <= 5) break; if (k !== 'allgemein') spur.delete(k); }
+  return p;
 }
-// Text in Sätze teilen: kurze Stücke, damit lange Texte nicht abbrechen
+// Text in Sätze teilen
 function saetze(t) {
   const r = []; let s = '';
   for (const w of t.split(' ')) { s += (s ? ' ' : '') + w; if (/[.!?]$/.test(w) && !/^(St\.|D\.C\.|\d{1,2}\.)$/.test(w)) { r.push(s); s = ''; } }
   if (s) r.push(s);
   return r;
 }
-function still() { lauf++; halten = []; if (synth && (synth.speaking || synth.pending)) synth.cancel(); document.querySelectorAll('#text .an').forEach(e => e.classList.remove('an')); }
-// teile: [{t, lang?, el?}]; danach() wird aufgerufen, wenn alles gesprochen ist
+function still() {
+  lauf++; halten = []; if (quelle) { quelle.onended = null; try { quelle.stop(); } catch { /* war schon aus */ } quelle = null; }
+  if (synth && (synth.speaking || synth.pending)) synth.cancel(); document.querySelectorAll('#text .an').forEach(e => e.classList.remove('an'));
+}
+// teile: [{t, el?, laut?, pause?}]; danach() wird aufgerufen, wenn alles gesprochen ist
 function sprich(teile, danach) {
-  still();
+  still(); wecke();
   const nr = lauf; let i = 0;
-  const weiter = () => {
+  const naechster = pause => { if (nr === lauf) setTimeout(weiter, pause); };
+  const weiter = async () => {
     if (nr !== lauf) return;
     halten[i - 1]?.el?.classList.remove('an');
     if (i >= halten.length) { danach?.(); return; }
-    const p = halten[i++]; let fertig = false, uhr;
-    const ende = () => { if (fertig) return; fertig = true; clearTimeout(uhr); weiter(); };
+    const p = halten[i++], ton = !eigene() && ac && TON.get(schluessel(p.t));
     if (p.el) { p.el.classList.add('an'); const b = $('text'); b.scrollTop = Math.max(0, p.el.offsetTop - b.offsetTop - 26); }
-    if (!synth) { uhr = setTimeout(ende, 900 + p.t.length * 65); return; }
-    const u = new SpeechSynthesisUtterance(p.t.replace(/\bSt\. /g, 'Sankt ').replace(/D\.C\./g, 'D C'));
-    const v = stimme(p.lang || 'de-DE');
-    u.lang = p.lang || 'de-DE'; if (v) u.voice = v;
-    u.rate = p.lang ? .8 : tempo();
-    u.onstart = () => { tonOk = true; };
-    u.onend = ende;
-    u.onerror = e => { if (e.error !== 'interrupted' && e.error !== 'canceled') setTimeout(ende, 600 + p.t.length * 60); };
-    p.u = u; synth.speak(u);
-    // Manche Handys melden das Ende nicht: dann nach großzügiger Zeit weitermachen
-    uhr = setTimeout(() => { if (!tonOk && !tonHinweis) { tonHinweis = true; keinTon(); } ende(); }, 5000 + p.t.length * 130);
+    if (ton) {
+      try {
+        const buf = await ladeTon(ton[0]); if (nr !== lauf) return;
+        const q = quelle = ac.createBufferSource(); q.buffer = buf; q.connect(ac.destination);
+        q.onended = () => { clearTimeout(uhr); if (quelle === q) quelle = null; naechster(p.pause ?? 130); };
+        const uhr = setTimeout(() => { if (nr === lauf && quelle === q) { zeigHinweis('Tippe einmal auf den Bildschirm, dann kommt der Ton.'); wecke(); } }, ton[2] * 1000 + 2500);
+        q.start(0, ton[1], ton[2]); return;
+      } catch { if (nr !== lauf) return; }
+    }
+    geraet(p, nr, () => naechster(60));
   };
   halten = teile.filter(p => p.t);
   weiter();
 }
-// Zeigt den Text an und liest ihn vor. Teile: Text oder {gruss, laut, lang}
+function geraet(p, nr, danach) {
+  const t = p.laut || p.t; let fertig = false, uhr;
+  const ende = () => { if (fertig) return; fertig = true; clearTimeout(uhr); danach(); };
+  if (!synth) { zeigHinweis('Der Ton konnte nicht geladen werden. Prüfe die Internetverbindung.'); uhr = setTimeout(ende, 900 + t.length * 65); return; }
+  const u = new SpeechSynthesisUtterance(t.replace(/\bSt\. /g, 'Sankt ').replace(/D\.C\./g, 'D C'));
+  const v = deutsche().find(v => v.voiceURI === merk.get('stimme')) || deutsche()[0];
+  u.lang = 'de-DE'; if (v) u.voice = v; u.rate = tempo(); u.onend = ende;
+  u.onerror = e => { if (e.error !== 'interrupted' && e.error !== 'canceled') setTimeout(ende, 600 + t.length * 60); };
+  p.u = u; synth.speak(u); uhr = setTimeout(ende, 5000 + t.length * 130);
+}
+// Zeigt den Text an und liest ihn vor. Teile: Text, {gruss, laut, k} oder {zeig, sag}
 function erzaehl(teile, danach) {
   const box = $('text'), sag = []; box.textContent = ''; box.scrollTop = 0;
   for (const p of teile) {
     if (typeof p === 'string') { for (const s of saetze(p)) { const e = document.createElement('span'); e.textContent = s; box.append(e, ' '); sag.push({ t: s, el: e }); } continue; }
+    if (p.zeig !== undefined) { const e = document.createElement('span'); e.textContent = p.zeig; box.append(e, ' '); for (const t of p.sag) sag.push({ t, el: e, pause: 40 }); continue; }
     const e = document.createElement('b'); e.className = 'gruss'; e.textContent = p.gruss; if (p.fremd) { const k = document.createElement('small'); k.textContent = ' ' + p.laut; e.append(k); } box.append(e);
-    const da = p.lang === 'de-DE' || stimme(p.lang);
-    const sp = da ? { t: p.gruss, lang: p.lang === 'de-DE' ? undefined : p.lang, el: e } : { t: p.laut, el: e };
-    sag.push(sp, { ...sp });
+    sag.push({ t: 'gruss:' + p.k, laut: p.laut, el: e, pause: 900 }, { t: 'gruss:' + p.k, laut: p.laut, el: e, pause: 500 });
   }
   letztes = { teile, danach }; sprich(sag, danach);
-  if (!synth && !tonHinweis) { tonHinweis = true; keinTon('Dieser Browser kann nicht sprechen. Öffne die Seite in Safari oder Chrome.'); }
 }
 let letztes = null;
 
-let ac;
 function klang(gut) {
   try {
-    ac ||= new (window.AudioContext || window.webkitAudioContext)(); ac.resume();
+    wecke();
     (gut ? [523, 659, 784] : [240, 190]).forEach((f, i) => {
       const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i * .11;
       o.type = gut ? 'triangle' : 'sine'; o.frequency.value = f; g.gain.setValueAtTime(.16, t); g.gain.exponentialRampToValueAtTime(.001, t + .22);
@@ -105,14 +123,27 @@ function rund(n) {
 }
 const liste = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' und ' + a.at(-1);
 
-/* ---------- Die Funktionen 1 bis 7 ---------- */
+/* ---------- Die Funktionen 1 bis 10 ---------- */
 let L, LAND, GEBIET;
 const FUNK = [
-  ['Land', '#e2402b', '#fff', 'etwas über das Land'], ['Hauptstadt', '#1f6fd1', '#fff', 'die Hauptstadt und die Menschen'],
+  ['Land', '#e2402b', '#fff', 'etwas über das Land'], ['Stadt', '#1f6fd1', '#fff', 'die Hauptstadt und die Menschen'],
   ['Sprache', '#7b3fb5', '#fff', 'die Sprache'], ['Tiere', '#16794a', '#fff', 'Tiere und Natur'],
-  ['Essen', '#ff9f2e', '#17264a', 'das Essen'], ['Staunen', '#0c7f8c', '#fff', 'etwas zum Staunen'], ['Quiz', '#17264a', '#fff', 'das Quiz'],
-];
-const ZAHLWORT = ['', 'Eins', 'Zwei', 'Drei', 'Vier', 'Fünf', 'Sechs', 'Sieben'];
+  ['Essen', '#ff9f2e', '#17264a', 'das Essen'], ['Orte', '#0c7f8c', '#fff', 'tolle Orte'],
+  ['Staunen', '#c42a78', '#fff', 'etwas zum Staunen'], ['Flagge', '#a35a00', '#fff', 'die Flagge'], ['Feste', '#4a4fc4', '#fff', 'Feste und Musik'], ['Quiz', '#17264a', '#fff', 'das Quiz'],
+], QUIZ = 10;
+const ZAHLWORT = ['', 'Eins', 'Zwei', 'Drei', 'Vier', 'Fünf', 'Sechs', 'Sieben', 'Acht', 'Neun', 'Zehn'];
+// Feste Sätze: einzeln eingesprochen
+const SAG = {
+  wahl: ['Was möchtest du wissen?', 'Such dir eine Zahl aus!', 'Drück eine Zahl, dann erzähle ich dir etwas!', 'Was wollen wir entdecken?'],
+  vor: { 4: ['Schau mal, wer hier lebt!', 'Jetzt geht es zu den Tieren!'], 5: ['Mmh, jetzt wird es lecker!', 'Hast du Hunger? Dann hör mal zu!'], 6: ['Komm mit, ich zeige dir etwas!', 'Das würde ich gern mit dir besuchen!'],
+    7: ['Pass auf, jetzt kommt etwas zum Staunen!', 'Wusstest du das schon?'], 8: ['Schauen wir uns die Flagge an!'], 9: ['Jetzt wird gefeiert!', 'Musik an, es geht los!'] },
+  gut: ['Richtig! Super gemacht!', 'Ja, genau! Ein Stern für dich!', 'Stimmt! Du kennst dich aus!', 'Klasse! Das ist richtig!'],
+  gefunden: ['Gefunden! Bravo!', 'Ja, da ist es! Prima!', 'Volltreffer!'],
+};
+const nummer = (f, i) => `Nummer ${i + 1}: ${['das Land', 'die Hauptstadt', 'die Sprache', 'die Tiere', 'das Essen', 'tolle Orte', 'etwas zum Staunen', 'die Flagge', 'die Feste', 'das Quiz'][i]}.`;
+const tippZu = n => `Drück die ${n} für ${FUNK[n - 1][3]}.`;
+const ergebnis = (n, m) => `Du hattest ${n} von ${m} richtig.`;
+const sucheErgebnis = n => `Geschafft! Du hast ${n} von 5 Ländern selbst gefunden.`;
 const HAUPT = {
   NL: ['Die Regierung arbeitet aber in Den Haag.'], BO: ['Die Regierung sitzt aber in La Paz.'],
   ZA: ['Dort sitzt die Regierung. Das Parlament ist in Kapstadt und das oberste Gericht in Bloemfontein.'],
@@ -135,7 +166,7 @@ function vergleich(l) {
   return m > 500 ? 'Das ist winzig: kleiner als viele deutsche Städte.' : `Es würde ungefähr ${m} Mal in Deutschland hineinpassen.`;
 }
 function geschichte(l, n) {
-  const [tiere, essen, sehen, staunen] = l.t, N = gross(nom(l)), viele = mz(l);
+  const [tiere, essen, sehen, staunen, flg, feste] = l.t, N = gross(nom(l)), viele = mz(l);
   if (l.c === 'AQ' && n < 4) return [[
     'Die Antarktis liegt rund um den Südpol. Sie ist kein Land, sondern ein Kontinent, und fast ganz mit Eis bedeckt. Sie ist etwa 40 Mal so groß wie Deutschland.',
     'Hier gibt es keine Hauptstadt und keine Städte. Nur Forscherinnen und Forscher wohnen hier, im Sommer einige tausend, im Winter etwa tausend.',
@@ -155,14 +186,14 @@ function geschichte(l, n) {
       l.w ? `Das Geld heißt ${l.w}.` : ''];
   }
   if (n === 3) {
-    const g = c => ({ gruss: SPRACHEN[c][1], laut: SPRACHEN[c][2], lang: SPRACHEN[c][3], fremd: /[^\u0000-\u024f\u1e00-\u1eff！]/.test(SPRACHEN[c][1]) });
+    const g = c => ({ k: c, gruss: SPRACHEN[c][1], laut: SPRACHEN[c][2], fremd: /[^\u0000-\u024f\u1e00-\u1eff！]/.test(SPRACHEN[c][1]) });
     const [a, b] = l.s, r = [`${gross(inn(l))} spricht man vor allem ${liste(l.s.map(c => SPRACHEN[c][0]))}.`];
     if (a === 'de' && !b) return [...r, 'Das kannst du schon! In vielen Gegenden klingt es aber ein bisschen anders, denn es gibt viele Dialekte.', g(a)];
     r.push(`Hallo auf ${SPRACHEN[a][0]} heißt:`, g(a));
     if (b) r.push(`Und auf ${SPRACHEN[b][0]}:`, g(b));
     return [...r, 'Jetzt bist du dran. Sprich es laut nach!'];
   }
-  return n === 4 ? [tiere] : n === 5 ? [essen] : [sehen, staunen];
+  return [[tiere], [essen], [sehen], [staunen], [flg], [feste]][n - 4];
 }
 
 /* ---------- Zustand und Bedienfeld ---------- */
@@ -175,11 +206,11 @@ const ico = n => `<svg viewBox="0 0 24 24">${ICO[n]}</svg>`;
 
 function heim(sagen) {
   zustand = 'heim'; land = null; spiel = null; markiert = null;
-  kopf('Wohin reisen wir?'); $('zu').hidden = true; tasten.className = '';
+  kopf('Wohin reisen wir?'); $('zu').hidden = $('nochmal').hidden = true; tasten.className = '';
   tasten.innerHTML = [['such', 'Land suchen', '#1f6fd1'], ['ziel', 'Suchspiel', '#e2402b'], ['wurf', 'Zufall', '#16794a'], ['ton', 'Stimme', '#17264a']]
     .map(([a, t, f]) => `<button data-a="${a}" style="--f:${f};--s:#fff">${ico(a)}${t}</button>`).join('');
   const t = 'Dreh den Globus mit dem Finger und tippe auf ein Land.';
-  if (sagen) erzaehl([sagen, t]); else { still(); erzaehlStumm(t + (sterne ? ` Du hast schon ${sterne} ${sterne === 1 ? 'Stern' : 'Sterne'} gesammelt.` : '')); }
+  if (sagen) { $('nochmal').hidden = true; erzaehl([sagen, t]); } else { still(); erzaehlStumm(t + (sterne ? ` Du hast schon ${sterne} ${sterne === 1 ? 'Stern' : 'Sterne'} gesammelt.` : '')); }
   blattNeu();
 }
 function erzaehlStumm(t) { $('text').textContent = t; letztes = { teile: [t] }; }
@@ -189,23 +220,27 @@ function zeigeLand(l, vorweg = '') {
   zustand = 'land'; land = l; markiert = l.c; spiel = null;
   kopf(l.n, flagge(l.c)); $('zu').hidden = false; menue();
   erste = merk.get('erklaert', 0) < 2;
-  const hallo = `${vorweg ? vorweg + ' ' : ''}Das ${mz(l) ? 'sind' : 'ist'} ${nom(l)}.`;
-  if (erste) { merk.set('erklaert', merk.get('erklaert', 0) + 1); erzaehl([hallo, 'Was möchtest du wissen?', ...FUNK.map((f, i) => `${ZAHLWORT[i + 1]}: ${f[0]}.`), 'Drück eine Zahl!']); }
-  else erzaehl([hallo, eins(['Was möchtest du wissen? Drück eine Zahl von eins bis sieben.', 'Drück eine Zahl, dann erzähle ich dir etwas.', 'Such dir eine Zahl aus.'])]);
+  const hallo = `${vorweg ? vorweg + ' ' : ''}${dasIst(l)}`;
+  if (ac && !eigene()) ladeTon(l.c).catch(() => {});
+  if (erste) { merk.set('erklaert', merk.get('erklaert', 0) + 1); erzaehl([hallo, 'Was möchtest du wissen?', ...FUNK.map(nummer), 'Drück eine Zahl!']); }
+  else erzaehl([hallo, eins(SAG.wahl)]);
   blattNeu(); fliegZu(l);
 }
 let erste = true;
+const dasIst = l => `Das ${mz(l) ? 'sind' : 'ist'} ${nom(l)}.`, woIst = l => `Wo ${mz(l) ? 'sind' : 'ist'} ${nom(l)}?`, hierIst = l => `Schau, hier ${mz(l) ? 'sind' : 'ist'} ${nom(l)}.`;
+function nochmal(aktiv) { const b = $('nochmal'); b.hidden = false; b.innerHTML = ico(aktiv ? 'stopp' : 'ton'); b.setAttribute('aria-label', aktiv ? 'Stopp' : 'Nochmal hören'); b.dataset.stopp = aktiv ? 1 : ''; }
 function menue(aktiv) {
   tasten.className = '';
   tasten.innerHTML = FUNK.map(([t, f, s], i) => `<button data-n="${i + 1}" class="${aktiv === i + 1 ? 'lauft ' : ''}${war[land.c]?.[i + 1] ? 'war' : ''}" style="--f:${f};--s:${s}"><strong>${i + 1}</strong>${t}</button>`).join('')
-    + `<button data-a="nochmal">${ico(aktiv ? 'stopp' : 'ton')}${aktiv ? 'Stopp' : 'Nochmal'}</button>`;
+    ;
+  tasten.classList.add('zehn'); nochmal(aktiv);
 }
 function drueck(n) {
-  if (n === 7) return quizStart();
+  if (n === QUIZ) return quizStart();
   const w = war[land.c] ||= {}; w[n] = 1; menue(n);
-  const l = land, naechste = [1, 2, 3, 4, 5, 6].find(i => !w[i]);
-  const tipp = naechste ? `Drück die ${naechste} für ${FUNK[naechste - 1][3]}.` : w[7] ? '' : 'Jetzt weißt du viel! Drück die 7 für das Quiz.';
-  erzaehl([...geschichte(l, n), tipp].filter(Boolean), () => { if (zustand === 'land' && land === l) menue(); });
+  const l = land, naechste = [1, 2, 3, 4, 5, 6, 7, 8, 9].find(i => !w[i]);
+  const tipp = naechste ? tippZu(naechste) : w[QUIZ] ? '' : 'Jetzt weißt du viel! Drück die 10 für das Quiz.';
+  erzaehl([l.c !== 'AQ' && SAG.vor[n] ? eins(SAG.vor[n]) : '', ...geschichte(l, n), tipp].filter(Boolean), () => { if (zustand === 'land' && land === l) menue(); });
   blattNeu();
 }
 
@@ -225,17 +260,17 @@ function fragen(l) {
     const kont = r => /Europe/.test(r) ? 'Europa' : /Asia/.test(r) ? 'Asien' : /Africa/.test(r) ? 'Afrika' : /America|Caribbean/.test(r) ? 'Amerika' : 'Ozeanien';
     if (!['TR', 'RU', 'CY', 'GE', 'AM', 'AZ', 'KZ', 'EG'].includes(l.c)) f.push({ q: `Auf welchem Teil der Erde ${mz(l) ? 'liegen' : 'liegt'} ${N}?`, r: kont(l.reg), x: misch(['Europa', 'Asien', 'Afrika', 'Amerika', 'Ozeanien'].filter(k => k !== kont(l.reg))).slice(0, 2) });
     const g = L.filter(x => x !== l && x.ew > 3e6 && (x.ew > l.ew * 2 || x.ew < l.ew / 2));
-    if (g.length) { const x = eins(g), r = x.ew > l.ew ? x : l; f.push({ q: `Wo leben mehr Menschen: ${inn(l)} oder ${inn(x)}?`, r: r.n, x: [(r === l ? x : l).n] }); }
+    if (g.length) { const x = eins(g), r = x.ew > l.ew ? x : l; f.push({ q: 'Wo leben mehr Menschen?', r: r.n, x: [(r === l ? x : l).n] }); }
   }
   return f;
 }
 function quizStart() {
   if (land.c === 'AQ') { drueckQuizAQ(); return; }
-  (war[land.c] ||= {})[7] = 1;
+  (war[land.c] ||= {})[QUIZ] = 1;
   spiel = { art: 'quiz', l: land, fr: misch(fragen(land)).slice(0, 3), i: -1, gut: 0 };
   zustand = 'quiz'; quizFrage('Los geht es mit drei Fragen!');
 }
-function drueckQuizAQ() { menue(7); erzaehl(['In der Antarktis gibt es kein Quiz, die Pinguine schlafen gerade. Such dir ein anderes Land aus.'], () => land?.c === 'AQ' && menue()); }
+function drueckQuizAQ() { menue(QUIZ); erzaehl(['In der Antarktis gibt es kein Quiz, die Pinguine schlafen gerade. Such dir ein anderes Land aus.'], () => land?.c === 'AQ' && menue()); }
 function quizFrage(vor = '') {
   const s = spiel; s.i++;
   if (s.i >= s.fr.length) return quizEnde();
@@ -243,21 +278,22 @@ function quizFrage(vor = '') {
   kopf(`Frage ${s.i + 1} von ${s.fr.length}`); $('zu').hidden = false;
   tasten.className = 'quiz';
   tasten.innerHTML = s.antw.map((a, i) => `<button data-q="${i}" class="${f.fl ? 'fl' : ''}" style="--f:#e6eefb"><strong>${i + 1}</strong><span>${esc(a)}</span></button>`).join('');
-  const t = [vor, f.q].filter(Boolean);
-  erzaehl(t, () => { if (spiel === s && !s.zeit && !f.fl) sprich(s.antw.map((a, i) => ({ t: `${ZAHLWORT[i + 1]}: ${a}.` }))); });
+  nochmal(); const t = [vor, f.q].filter(Boolean);
+  erzaehl(t, () => { if (spiel === s && !s.zeit && !f.fl) sprich(s.antw.flatMap((a, i) => [{ t: ZAHLWORT[i + 1] + '.', pause: 30 }, { t: punkt(a), pause: 250 }])); });
   blattNeu();
 }
+const punkt = a => a.replace(/\.$/, '') + '.';
 function quizAntwort(i) {
   const s = spiel, f = s.fr[s.i]; if (s.zeit || i >= s.antw.length) return; s.zeit = true;
   const ok = s.antw[i] === f.r; if (ok) { s.gut++; merk.set('sterne', ++sterne); }
   klang(ok);
   tasten.querySelectorAll('[data-q]').forEach((b, k) => b.classList.add(s.antw[k] === f.r ? 'gut' : k === i ? 'schlecht' : 'x'));
-  const r = f.fl ? `Es ist die Nummer ${ZAHLWORT[s.antw.indexOf(f.r) + 1].toLowerCase()}.` : `Richtig ist: ${f.r}.`;
-  erzaehl([ok ? eins(['Richtig! Super gemacht!', 'Ja, genau! Ein Stern für dich!', 'Stimmt! Du kennst dich aus!']) : `Leider nicht. ${r}`], () => setTimeout(() => { if (spiel === s && s.zeit) quizFrage(); }, 500));
+  const k = s.antw.indexOf(f.r) + 1, r = f.fl ? [`Richtig ist die Nummer ${k}.`] : [{ zeig: `Richtig ist: ${punkt(f.r)}`, sag: ['Richtig ist:', punkt(f.r)] }];
+  erzaehl(ok ? [eins(SAG.gut)] : ['Das war es leider nicht.', ...r], () => setTimeout(() => { if (spiel === s && s.zeit) quizFrage(); }, 500));
 }
 function quizEnde() {
   const s = spiel, l = s.l; spiel = null; zustand = 'land'; land = l; markiert = l.c; kopf(l.n, flagge(l.c)); menue();
-  erzaehl([`Fertig! Du hattest ${s.gut} von ${s.fr.length} richtig.`, s.gut === s.fr.length ? 'Fantastisch, alles richtig!' : s.gut ? 'Das war gut!' : 'Hör dir die Zahlen eins bis sechs an und versuch es noch einmal.', `Du hast jetzt ${sterne} ${sterne === 1 ? 'Stern' : 'Sterne'}.`]);
+  erzaehl(['Fertig!', ergebnis(s.gut, s.fr.length), s.gut === s.fr.length ? 'Fantastisch, alles richtig!' : s.gut ? 'Das war gut!' : 'Hör dir die Zahlen eins bis neun an und versuch es noch einmal!', { zeig: `Du hast jetzt ${sterne} ${sterne === 1 ? 'Stern' : 'Sterne'}.`, sag: [] }]);
   blattNeu();
 }
 
@@ -266,12 +302,14 @@ const LEICHT = 'DE FR ES IT GB PL SE NO FI TR UA RU EG DZ LY ZA MG SD CD NG KE E
 function sucheStart() { land = null; zustand = 'suche'; spiel = { art: 'suche', ziele: misch(LEICHT).slice(0, 5).map(c => LAND[c]), i: -1, gut: 0 }; markiert = null; sucheFrage('Wir spielen Länder suchen!'); }
 function sucheFrage(vor = '') {
   const s = spiel; s.i++; s.fehl = 0; s.zeit = false; markiert = null;
-  if (s.i >= s.ziele.length) { const g = s.gut; return heim(`Geschafft! Du hast ${g} von ${s.ziele.length} Ländern selbst gefunden.${g > 3 ? ' Du bist ein echter Weltkieker!' : ''}`); }
+  if (s.i >= s.ziele.length) { const g = s.gut; return heim(sucheErgebnis(g) + (g > 3 ? ' Du bist ein echter Weltkieker!' : '')); }
   const l = s.ziele[s.i]; kopf(`Finde ${akk(l)}!`, flagge(l.c)); $('zu').hidden = false;
   tasten.className = 'drei';
-  tasten.innerHTML = `<button data-a="nochmal">${ico('ton')}Nochmal</button><button data-a="tipp" style="--f:#ff9f2e">${ico('such')}Tipp</button><button data-a="zeig" style="--f:#1f6fd1;--s:#fff">${ico('ziel')}Zeig es mir</button>`;
-  erzaehl([vor, `Wo ${mz(l) ? 'sind' : 'ist'} ${nom(l)}? Tippe auf den Globus!`].filter(Boolean)); blattNeu();
+  nochmal(); if (ac && !eigene()) ladeTon(l.c).catch(() => {});
+  tasten.innerHTML = `<button data-a="tipp" style="--f:#ff9f2e">${ico('such')}Tipp</button><button data-a="zeig" style="--f:#1f6fd1;--s:#fff">${ico('ziel')}Zeig es mir</button>`;
+  erzaehl([vor, woIst(l), 'Tippe auf den Globus!'].filter(Boolean)); blattNeu();
 }
+const WEG = { Osten: 'Du musst weiter nach Osten, also nach rechts.', Westen: 'Du musst weiter nach Westen, also nach links.', Norden: 'Du musst weiter nach Norden, also nach oben.', Süden: 'Du musst weiter nach Süden, also nach unten.', Nordosten: 'Du musst weiter nach Nordosten.', Nordwesten: 'Du musst weiter nach Nordwesten.', Südosten: 'Du musst weiter nach Südosten.', Südwesten: 'Du musst weiter nach Südwesten.' };
 function richtung(a, b) { // von a nach b, grob
   const [x0, y0] = a.p, [x1, y1] = b.p; let dx = x1 - x0; if (dx > 180) dx -= 360; if (dx < -180) dx += 360;
   const w = Math.atan2(y1 - y0, dx * Math.cos((y0 + y1) / 2 * Math.PI / 180)) * 180 / Math.PI;
@@ -281,18 +319,17 @@ function sucheTipp(l) {
   const s = spiel, z = s.ziele[s.i]; if (s.zeit) return;
   if (l === z) {
     s.zeit = true; markiert = z.c; klang(true); if (!s.gezeigt && s.fehl < 3) { s.gut++; merk.set('sterne', ++sterne); }
-    erzaehl([eins(['Gefunden! Bravo!', 'Ja, da ist es! Prima!', 'Volltreffer!'])], () => setTimeout(() => { if (spiel === s && s.zeit) sucheFrage(); }, 400));
+    erzaehl([eins(SAG.gefunden)], () => setTimeout(() => { if (spiel === s && s.zeit) sucheFrage(); }, 400));
   } else {
     s.fehl++; klang(false); markiert = l.c;
     if (s.fehl >= 3) return sucheZeig();
-    const pfeil = { Osten: 'rechts', Westen: 'links', Norden: 'oben', Süden: 'unten' }, r = richtung(l, z);
-    erzaehl([`Das ${mz(l) ? 'sind' : 'ist'} ${nom(l)}. Du musst weiter nach ${r}${pfeil[r] ? `, also nach ${pfeil[r]}` : ''}.`]);
+    erzaehl([dasIst(l), WEG[richtung(l, z)]]);
   }
   male();
 }
 function sucheZeig() {
   const s = spiel, z = s.ziele[s.i]; if (s.zeit) return; s.zeit = true; markiert = z.c; fliegZu(z);
-  erzaehl([`Schau, hier ${mz(z) ? 'sind' : 'ist'} ${nom(z)}. Das nächste schaffst du!`], () => setTimeout(() => { if (spiel === s && s.zeit) sucheFrage(); }, 700));
+  erzaehl([hierIst(z), 'Das nächste schaffst du!'], () => setTimeout(() => { if (spiel === s && s.zeit) sucheFrage(); }, 700));
 }
 
 /* ---------- Dialoge ---------- */
@@ -311,20 +348,20 @@ function suchen() {
   $('liste').onclick = e => { const b = e.target.closest('button'); if (b) { dlg.close(); zeigeLand(LAND[b.dataset.c]); } };
 }
 function stimmeDlg() {
-  ladeStimmen(); const d = deutsche(), jetzt = stimme('de-DE');
-  dialog('Stimme', (d.length ? `<label for="wer">Wer soll sprechen?</label><select id="wer">${d.map(v => `<option value="${esc(v.voiceURI)}"${v === jetzt ? ' selected' : ''}>${esc(v.name)}</option>`).join('')}</select>` : '<p>Auf diesem Gerät ist keine deutsche Stimme gemeldet. Lade sie in den Einstellungen, wie unten beschrieben.</p>')
-    + `<label>Wie schnell?</label><div class="wahl">${[['Langsam', .8], ['Normal', .95], ['Schnell', 1.15]].map(([t, v]) => `<button data-v="${v}" class="${tempo() === v ? 'an' : ''}">${t}</button>`).join('')}</div>
+  ladeStimmen(); const d = deutsche(), an = eigene() ? merk.get('stimme') : '';
+  dialog('Stimme', `<label for="wer">Wer soll sprechen?</label><select id="wer"><option value="">Weltkieker-Stimme (empfohlen)</option>${d.map(v => `<option value="${esc(v.voiceURI)}"${v.voiceURI === an ? ' selected' : ''}>Handy: ${esc(v.name)}</option>`).join('')}</select>
+    <div id="schnell"${an ? '' : ' hidden'}><label>Wie schnell?</label><div class="wahl">${[['Langsam', .8], ['Normal', .95], ['Schnell', 1.15]].map(([t, v]) => `<button data-v="${v}" class="${tempo() === v ? 'an' : ''}">${t}</button>`).join('')}</div></div>
     <p><button class="haupt" id="probe">Stimme anhören</button></p>
-    <p><b>Kein Ton?</b> Lautstärke hochdrehen und am iPhone den Stummschalter ausschalten.</p>
-    <p><b>Schönere Stimme laden:</b> iPhone: Einstellungen, Bedienungshilfen, Gesprochene Inhalte, Stimmen, Deutsch. Android: Einstellungen, nach „Sprachausgabe“ suchen, dann deutsche Sprachdaten installieren.</p>
-    <p><small>Karte: Natural Earth. Länderdaten: world-countries (ODbL), Unicode CLDR. Einwohnerzahlen und Flächen sind gerundet. Der Fortschritt bleibt nur auf diesem Gerät.</small></p><p class="recht"><a href="impressum.html#impressum">Impressum</a> <a href="impressum.html#datenschutz">Datenschutz</a></p>`);
-  const probe = () => sprich([{ t: 'Hallo! Ich bin dein Globus. Wohin reisen wir heute?' }]);
-  if ($('wer')) $('wer').onchange = e => { merk.set('stimme', e.target.value); probe(); };
+    <p><b>Kein Ton?</b> Dreh die Lautstärke hoch. Schalte beim iPhone auch den Stummschalter aus.</p>
+    <p><small>Die Weltkieker-Stimme ist computererzeugt. Karte: Natural Earth. Länderdaten: world-countries (ODbL), Unicode CLDR. Einwohnerzahlen und Flächen sind gerundet. Der Fortschritt bleibt nur auf diesem Gerät.</small></p><p class="recht"><a href="impressum.html#impressum">Impressum</a> <a href="impressum.html#datenschutz">Datenschutz</a></p>`);
+  const probe = () => sprich(saetze(PROBE).map(t => ({ t })));
+  $('wer').onchange = e => { merk.set('stimme', e.target.value); $('schnell').hidden = !e.target.value; probe(); };
   $('probe').onclick = probe;
   $('dlgI').querySelector('.wahl').onclick = e => { const b = e.target.closest('button'); if (!b) return; merk.set('tempo', +b.dataset.v); b.parentNode.querySelectorAll('button').forEach(x => x.classList.toggle('an', x === b)); probe(); };
 }
+const PROBE = 'Hallo! Schön, dass du da bist. Ich bin dein Globus! Wohin reisen wir heute?';
 dlg.addEventListener('close', () => still());
-function keinTon(t = 'Hörst du nichts? Dreh die Lautstärke hoch oder schau unter „Stimme“ auf der Startseite nach.') { const e = document.createElement('small'); e.textContent = t; $('text').append(e); }
+function zeigHinweis(t) { if (hinweis) return; hinweis = true; const e = document.createElement('small'); e.textContent = t; $('text').append(e); }
 
 tasten.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
@@ -334,14 +371,14 @@ tasten.addEventListener('click', e => {
   if (d.a === 'ziel') sucheStart();
   if (d.a === 'wurf') zeigeLand(eins(L.filter(l => l !== land)), 'Wir fliegen los!');
   if (d.a === 'ton') stimmeDlg();
-  if (d.a === 'tipp') { const z = spiel.ziele[spiel.i]; if (!spiel.zeit) erzaehl([`${gross(nom(z))} ${mz(z) ? 'liegen' : 'liegt'} ${REGION[z.reg]}. ${z.t[0]}`]); }
+  if (d.a === 'tipp') { const z = spiel.ziele[spiel.i]; if (!spiel.zeit) erzaehl([geschichte(z, 1)[0], z.t[0]]); }
   if (d.a === 'zeig') sucheZeig();
-  if (d.a === 'nochmal') { if (tasten.querySelector('.lauft')) { still(); menue(); } else if (letztes && !spiel?.zeit) erzaehl(letztes.teile, letztes.danach); }
-});
-$('zu').onclick = () => { if (zustand === 'quiz') { const l = spiel.l; spiel = null; zustand = 'land'; land = l; still(); kopf(l.n, flagge(l.c)); menue(); erzaehlStumm('Drück eine Zahl von 1 bis 7.'); blattNeu(); } else heim(); };
+  });
+$('nochmal').onclick = () => { if ($('nochmal').dataset.stopp) { still(); if (land) menue(); } else if (letztes && !spiel?.zeit) erzaehl(letztes.teile, letztes.danach); };
+$('zu').onclick = () => { if (zustand === 'quiz') { const l = spiel.l; spiel = null; zustand = 'land'; land = l; still(); kopf(l.n, flagge(l.c)); menue(); erzaehlStumm('Drück eine Zahl von 1 bis 10.'); blattNeu(); } else heim(); };
 addEventListener('keydown', e => {
   if (dlg.open || e.ctrlKey || e.metaKey || e.altKey) return; const n = +e.key;
-  if (zustand === 'land' && n >= 1 && n <= 7) drueck(n);
+  if (zustand === 'land' && /^\d$/.test(e.key)) drueck(n || 10);
   if (zustand === 'quiz' && n >= 1 && n <= 3) quizAntwort(n - 1);
   if (e.key === 'Escape' && !$('zu').hidden) $('zu').click();
 });
@@ -473,6 +510,7 @@ cv.addEventListener('pointerup', los); cv.addEventListener('pointercancel', los)
 cv.addEventListener('wheel', e => { e.preventDefault(); if (zustand === 'start') return; stopp(); zoom = klemm(zoom * Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0016)), .8, ZMAX); bewegt = true; male(); clearTimeout(ruhe); ruhe = setTimeout(() => { bewegt = false; male(); }, 160); }, { passive: false });
 document.addEventListener('gesturestart', e => e.preventDefault());
 
+const gebietSatz = g => `Du bist hier: ${g.n}. Das Gebiet gehört zu ${dat(LAND[g.zu])}.`;
 function tippe(x, y) {
   const S = R * zoom; if (Math.hypot(x - cx, y - cy) > S) return;
   proj.scale(S).translate([cx, cy]).rotate(dreh);
@@ -485,14 +523,17 @@ function tippe(x, y) {
   const geb = GEBIET[ziel], l = LAND[ziel] || LAND[geb?.zu];
   if (zustand === 'suche') { if (l) sucheTipp(l); else if (!spiel.zeit) erzaehl(['Das ist Wasser. Versuch es an Land!']); return; }
   if (!l) return meer(p);
-  zeigeLand(l, geb ? `Du bist hier: ${geb.n}. Das Gebiet gehört zu ${dat(l)}.` : ziel === 'FR' && p[0] < -40 && p[1] < 10 ? 'Das ist Französisch-Guayana. Es liegt in Südamerika, gehört aber zu Frankreich.' : '');
+  zeigeLand(l, geb ? gebietSatz(geb) : ziel === 'FR' && p[0] < -40 && p[1] < 10 ? 'Das ist Französisch-Guayana. Es liegt in Südamerika, gehört aber zu Frankreich.' : '');
 }
+const meerSatz = m => `Das ist ${m[0][0].toLowerCase() + m[0].slice(1)}.`;
+const OZEANE = [['Der Indische Ozean', , , , 'Er ist der wärmste Ozean. Hier leben Walhaie, Mantarochen und viele Schildkröten.'], ['Der Atlantische Ozean', , , , 'Er trennt Europa und Afrika von Amerika. Jedes Jahr wird er ein paar Zentimeter breiter.'],
+  ['Der Pazifische Ozean', , , , 'Er ist der größte Ozean. Alle Länder der Erde würden zusammen hineinpassen. Hier liegt auch die tiefste Stelle der Welt, der Marianengraben.']];
 function meer(p) {
   const m = MEERE.filter(m => d3.geoDistance([m[1], m[2]], p) < m[3] * rad).sort((a, b) => a[3] - b[3])[0];
-  const [lo, la] = p, oz = m || (lo > 20 && lo < (la < -10 ? 146 : 100) && la < 30 ? ['Der Indische Ozean', , , , 'Er ist der wärmste Ozean. Hier leben Walhaie, Mantarochen und viele Schildkröten.']
-    : lo > -70 && lo < 25 || lo <= -70 && la > 8 && lo > -100 ? ['Der Atlantische Ozean', , , , 'Er trennt Europa und Afrika von Amerika. Jedes Jahr wird er ein paar Zentimeter breiter.']
-      : ['Der Pazifische Ozean', , , , 'Er ist der größte Ozean. Alle Länder der Erde würden zusammen hineinpassen. Hier liegt auch die tiefste Stelle der Welt, der Marianengraben.']);
-  zustand = 'heim'; land = null; heimLeise(oz[0].replace(/^(Der|Die|Das) /, '')); erzaehl([`Das ist ${oz[0][0].toLowerCase() + oz[0].slice(1)}.`, oz[4]]); blattNeu();
+  const [lo, la] = p, oz = m || (lo > 20 && lo < (la < -10 ? 146 : 100) && la < 30 ? OZEANE[0]
+    : lo > -70 && lo < 25 || lo <= -70 && la > 8 && lo > -100 ? OZEANE[1]
+      : OZEANE[2]);
+  zustand = 'heim'; land = null; heimLeise(oz[0].replace(/^(Der|Die|Das) /, '')); nochmal(); erzaehl([meerSatz(oz), oz[4]]); blattNeu();
 }
 function heimLeise(t) { heim(); kopf(t); $('zu').hidden = false; }
 
@@ -506,9 +547,30 @@ async function init() {
     L = l; LAND = Object.fromEntries(l.map(x => [x.c, x])); GEBIET = Object.fromEntries(geb.map(x => [x.c, x])); NACHGROESSE = l.slice().sort((a, b) => b.r - a.r);
     grob = teile(k1); fein = teile(k2);
   } catch { $('los').textContent = 'Neu laden'; $('los').disabled = false; $('los').onclick = () => location.reload(); return; }
+  try { for (const [f, a] of Object.entries(await hol('ton'))) for (const [k, s, d] of a) TON.set(k, [f, s, d]); } catch { /* dann spricht das Handy */ }
   zeichne(); document.fonts?.ready.then(male);
   $('los').textContent = 'Los geht’s'; $('los').disabled = false;
-  $('los').onclick = () => { zustand = 'heim'; $('start').hidden = true; ladeStimmen(); heim('Hallo! Ich bin dein Globus.'); };
+  $('los').onclick = () => { zustand = 'heim'; $('start').hidden = true; ladeStimmen(); wecke(); heim('Hallo! Schön, dass du da bist. Ich bin dein Globus!'); };
 }
 init();
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {});
+
+/* Für build/: alle Sätze, die gesprochen werden können, nach Tondatei geordnet */
+function alleSaetze() {
+  const r = {}, da = new Set(), dazu = (f, ...t) => { for (const x of t) for (const s of saetze(x)) if (s && !da.has(s)) { da.add(s); (r[f] ||= []).push(s); } };
+  const a = 'allgemein', stumm = new Set();
+  dazu(a, 'Hallo! Schön, dass du da bist. Ich bin dein Globus!', PROBE, 'Dreh den Globus mit dem Finger und tippe auf ein Land.', 'Drück eine Zahl!', 'Wir fliegen los!', ...SAG.wahl, ...Object.values(SAG.vor).flat(), ...SAG.gut, ...SAG.gefunden,
+    ...FUNK.map(nummer), ...FUNK.slice(0, 9).map((_, i) => tippZu(i + 1)), 'Jetzt weißt du viel! Drück die 10 für das Quiz.', 'Los geht es mit drei Fragen!', 'Wo leben mehr Menschen?', ...ZAHLWORT.slice(1, 4).map(z => z + '.'),
+    'Das war es leider nicht.', 'Richtig ist die Nummer 1.', 'Richtig ist die Nummer 2.', 'Richtig ist die Nummer 3.', 'Fertig!', 'Fantastisch, alles richtig!', 'Das war gut!', 'Hör dir die Zahlen eins bis neun an und versuch es noch einmal!',
+    ...[0, 1, 2, 3].map(n => ergebnis(n, 3)), ...[0, 1, 2, 3, 4, 5].map(sucheErgebnis), 'Du bist ein echter Weltkieker!', 'Wir spielen Länder suchen!', 'Tippe auf den Globus!', 'Das nächste schaffst du!', 'Das ist Wasser. Versuch es an Land!', ...Object.values(WEG));
+  da.add('Richtig ist:'); r[a].push('Richtig ist:');
+  const zahl = {}; for (const l of L) for (let n = 1; n < QUIZ; n++) for (const t of geschichte(l, n)) if (typeof t === 'string') for (const s of new Set(saetze(t))) zahl[s] = (zahl[s] || 0) + 1;
+  dazu(a, ...Object.keys(zahl).filter(s => zahl[s] > 2));
+  for (const c of new Set(L.flatMap(l => l.s))) r.gruesse = [...(r.gruesse || []), 'gruss:' + c];
+  for (const m of [...MEERE, ...OZEANE]) dazu('meere', meerSatz(m), m[4]);
+  for (const g of Object.values(GEBIET)) dazu(g.zu, gebietSatz(g));
+  dazu('FR', 'Das ist Französisch-Guayana. Es liegt in Südamerika, gehört aber zu Frankreich.'); dazu('AQ', 'In der Antarktis gibt es kein Quiz, die Pinguine schlafen gerade. Such dir ein anderes Land aus.');
+  for (const l of L) { dazu(l.c, dasIst(l), woIst(l), hierIst(l)); for (let n = 1; n < QUIZ; n++) dazu(l.c, ...geschichte(l, n).filter(t => typeof t === 'string')); for (let i = 0; i < 4; i++) dazu(l.c, ...fragen(l).map(f => f.q)); }
+  dazu('namen', ...L.map(l => punkt(l.n)), ...['Europa', 'Asien', 'Afrika', 'Amerika', 'Ozeanien'].map(punkt), ...Object.values(SPRACHEN).map(s => punkt(s[0]))); dazu('staedte', ...L.filter(l => l.h).map(l => punkt(l.h)));
+  return Object.fromEntries(Object.entries(r).map(([f, t]) => [f, t.map(s => [schluessel(s), s])]));
+}

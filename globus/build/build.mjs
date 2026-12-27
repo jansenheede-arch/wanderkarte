@@ -12,6 +12,7 @@ const out = new URL('../daten/', import.meta.url);
 fs.mkdirSync(out, { recursive: true });
 
 const rows = fs.readFileSync(new URL('laender.txt', import.meta.url), 'utf8').split('\n').filter(l => l && l[0] !== '#').map(l => l.split('|'));
+const zusatz = new Map(fs.readFileSync(new URL('laender2.txt', import.meta.url), 'utf8').split('\n').filter(l => l && l[0] !== '#').map(l => l.split('|')).map(r => [r[0], r.slice(1)]));
 const own = new Set(rows.map(r => r[0]));
 const byN = new Map(wc.map(c => [c.ccn3, c])), by3 = new Map(wc.map(c => [c.cca3, c])), by2 = new Map(wc.map(c => [c.cca2, c]));
 const nameFix = { Kosovo: 'XK', 'N. Cyprus': 'CY', Somaliland: 'SO' };
@@ -61,7 +62,7 @@ const land = rows.map(([c, n, a, h, s, e, tiere, essen, sehen, staunen]) => {
   if (!einw && c !== 'AQ') console.log('keine Einwohnerzahl', c);
   if (code && !cur[code]) console.log('keine Währung', c, code);
   return { c, n, a, h, s: s ? s.split(',') : [], e, ...l, f: farbe[c] ?? 0, w: NAME[c] || (code ? cur[code].displayName.replace(/ \(.*\)/, '') : ''), km: w.area, ew: einw,
-    reg: c === 'IR' ? 'Western Asia' : w.subregion || w.region, nb: w.borders.map(b => by3.get(b)?.cca2).filter(b => own.has(b)), t: [tiere, essen, sehen, staunen] };
+    reg: c === 'IR' ? 'Western Asia' : w.subregion || w.region, nb: w.borders.map(b => by3.get(b)?.cca2).filter(b => own.has(b)), t: [tiere, essen, sehen, staunen, ...zusatz.get(c)] };
 });
 const gebiete = Object.entries(GEHOERT).map(([c, s]) => ({ c, n: by2.get(c).translations.deu.common, zu: s }));
 const zeilen = a => '[\n' + a.map(x => JSON.stringify(x)).join(',\n') + '\n]\n';
