@@ -1,0 +1,138 @@
+// Holt Meldungen und Videos, übersetzt Englisches ins Deutsche und schreibt aus/nachrichten.json
+// Aufruf: node sammeln.mjs [--ohne-uebersetzung]
+import { mkdir, writeFile } from 'node:fs/promises';
+import { XMLParser } from 'fast-xml-parser';
+import { QUELLEN, VIDEO_THEMEN, VIDEO_SPORT, VIDEO_SUCHE } from './quellen.mjs';
+import { TAG, landAus, rubrikAus, klartext, kurz, saetze, zeit, kennung, gewichten, videoPasst } from './logik.mjs';
+
+const JETZT = Date.now(), JE_FEED = 12, KOPF = { 'User-Agent': 'Mozilla/5.0 (compatible; RSS-Leser)' };
+const xml = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: '@', processEntities: false, parseTagValue: false });
+const liste = x => x == null ? [] : Array.isArray(x) ? x : [x];
+
+async function holen(url, opt = {}) {
+  for (let v = 0; ; v++) {
+    try {
+      const r = await fetch(url, { headers: KOPF, signal: AbortSignal.timeout(20000), ...opt });
+      if (!r.ok) throw Object.assign(new Error('HTTP ' + r.status), { fest: r.status < 500 && r.status !== 429 });
+      return r;
+    } catch (e) { if (v || e.fest) throw e; await new Promise(f => setTimeout(f, 2500)); }
+  }
+}
+async function parallel(aufgaben, n) {
+  const warten = [...aufgaben], arbeiter = async () => { while (warten.length) await warten.shift()(); };
+  await Promise.all(Array.from({ length: n }, arbeiter));
+}
+
+// Vorige Ausgabe: spart Übersetzungen und überbrückt Ausfälle einzelner Quellen
+let alt = { artikel: [], videos: [] };
+if (process.env.ALTE_DATEN) try { alt = await (await holen(process.env.ALTE_DATEN)).json(); } catch (e) { console.log('Keine vorige Ausgabe:', e.message); }
+const altNachId = new Map(alt.artikel.map(a => [a.id, a]));
+
+const artikel = new Map(), status = [];
+const frist = q => q.art === 'zeitschrift' ? 7 * TAG : TAG; // Zeitschriften erscheinen seltener
+
+async function feed(q, rubrik, url) {
+  const s = { quelle: q.name, rubrik, gefunden: 0, frisch: 0 };
+  status.push(s);
+  try {
+    const puffer = Buffer.from(await (await holen(url)).arrayBuffer());
+    const zs = /encoding=["']([\w-]+)/i.exec(puffer.subarray(0, 200).toString('latin1'))?.[1] || 'utf-8';
+    const d = xml.parse(new TextDecoder(zs).decode(puffer));
+    const e = liste(d.rss?.channel?.item ?? d['rdf:RDF']?.item ?? d.feed?.entry);
+    s.gefunden = e.length;
+    let platz = 0;
+    for (const i of e) {
+      if (s.frisch >= JE_FEED) break;
+      const z = zeit(i.pubDate ?? i['dc:date'] ?? i.published ?? i.updated, q.land);
+      if (!(z > JETZT - frist(q)) || z > JETZT + 36e5) continue;
+      let titel = klartext(i.title), name = q.name;
+      let x = kurz(klartext(i.description ?? i.summary ?? ''));
+      const link = klartext(liste(i.link).map(l => typeof l === 'string' ? l : l['@href'] || l['#text'])[0] || i.guid);
+      if (q.name.startsWith('Presseschau')) { // Google News: "Titel - Medium", kein Anriss
+        const medium = klartext(i.source); x = '';
+        if (/\b(?:RT|Sputnik|SNA|RIA|TASS)\b/.test(medium)) continue;
+        if (medium && titel.endsWith(' - ' + medium)) titel = titel.slice(0, -medium.length - 3);
+        name = medium || name;
+      }
+      if (!titel || titel.length < 12 || !/^https?:\/\//.test(link)) continue;
+      const land = q.land === 'auto' ? landAus(titel + ' ' + x) : q.land;
+      if (!land) continue;
+      if (x.toLowerCase().startsWith(titel.toLowerCase().slice(0, 60))) x = '';
+      const id = kennung(link);
+      s.frisch++;
+      if (artikel.has(id)) continue;
+      artikel.set(id, { id, t: titel, x, u: link, q: name, ...(name !== q.name && { ps: 1 }), a: q.art, l: land, sp: q.sprache,
+        r: rubrik === 'auto' ? rubrikAus(titel + ' ' + x) : rubrik, z: Math.min(z, JETZT), platz: platz++ });
+    }
+  } catch (e) { s.fehler = e.cause?.code || e.message; }
+}
+await parallel(QUELLEN.flatMap(q => Object.entries(q.feeds).map(([r, u]) => () => feed(q, r, u))), 8);
+for (const q of new Set(status.filter(s => s.fehler).map(s => s.quelle))) {
+  const def = QUELLEN.find(d => d.name === q);
+  for (const a of alt.artikel) if (a.q === q && a.z > JETZT - frist(def) && !artikel.has(a.id))
+    artikel.set(a.id, { ...a, t: a.ot || a.t, x: a.ot ? a.ox || '' : a.x });
+}
+
+// ---- Videos ----
+const videos = new Map();
+async function mediathek(queries, sport) {
+  const r = await holen('https://mediathekviewweb.de/api/query', { method: 'POST', headers: { ...KOPF, 'Content-Type': 'text/plain' },
+    body: JSON.stringify({ queries, sortBy: 'timestamp', sortOrder: 'desc', future: false, offset: 0, size: 60, duration_min: 16, duration_max: 900 }) });
+  const j = await r.json();
+  if (j.err) throw new Error(String(j.err));
+  for (const v of j.result.results) {
+    if (!videoPasst(v, JETZT)) continue;
+    const text = `${v.title} ${v.topic} ${v.description || ''}`, istSport = sport || /sport/i.test(v.topic);
+    const id = kennung(v.channel + v.title + v.duration);
+    if (videos.has(id)) continue;
+    videos.set(id, { id, t: klartext(v.title), th: klartext(v.topic), x: kurz(klartext(v.description)), q: v.channel, z: v.timestamp * 1000, d: v.duration,
+      v: v.url_video, ...(/^https:/.test(v.url_video_low || '') && { vk: v.url_video_low }), ...(/^https?:/.test(v.url_website || '') && { u: v.url_website }),
+      l: landAus(text) || (/DW|ARTE/i.test(v.channel) || /Weltspiegel|Europamagazin/.test(v.topic) ? 'welt' : 'deutschland'), ...(istSport && { sport: 1 }) });
+  }
+}
+const vfehler = [];
+const frage = (q, sport) => async () => { try { await mediathek(q, sport); } catch (e) { vfehler.push(`${q[0].query}: ${e.message}`); } };
+await parallel([
+  ...VIDEO_THEMEN.map(t => frage([{ fields: ['topic'], query: t }])),
+  ...VIDEO_SPORT.map(t => frage([{ fields: ['topic'], query: t }], true)),
+  ...Object.values(VIDEO_SUCHE).flat().map(t => frage([{ fields: ['title', 'topic', 'description'], query: t }])),
+], 3);
+if (vfehler.length) for (const v of alt.videos) if (v.z > JETZT - TAG && !videos.has(v.id)) videos.set(v.id, v);
+
+// ---- Übersetzen (Opus-MT, läuft im Sammler selbst, kein fremder Dienst) ----
+const alle = [...artikel.values()], fremd = alle.filter(a => a.sp !== 'de');
+let neu = 0;
+if (!process.argv.includes('--ohne-uebersetzung') && fremd.length) {
+  const { pipeline } = await import('@huggingface/transformers');
+  const mt = await pipeline('translation', 'Xenova/opus-mt-en-de', { dtype: 'q8' });
+  const deutsch = async s => {
+    const aus = [];
+    for (const satz of saetze(s)) aus.push((await mt(satz, { max_new_tokens: 160 }))[0].translation_text);
+    return aus.join(' ');
+  };
+  const ende = JETZT + 25 * 6e4;
+  for (const a of fremd) {
+    const v = altNachId.get(a.id);
+    if (v?.ot === a.t && (v.ox || '') === a.x) { Object.assign(a, { ot: a.t, ox: a.x, t: v.t, x: v.x }); continue; }
+    if (Date.now() > ende) { a.weg = 1; continue; } // Rest beim nächsten Lauf
+    try {
+      const t = await deutsch(a.t), x = a.x ? await deutsch(a.x) : '';
+      if (!t) throw new Error('leer');
+      Object.assign(a, { ot: a.t, ox: a.x, t, x }); neu++;
+    } catch (e) { a.weg = 1; console.log('Übersetzung fehlgeschlagen:', a.t, e.message); }
+  }
+}
+
+const fertig = gewichten(alle.filter(a => !a.weg), JETZT);
+const kaputt = [...new Set(status.map(s => s.quelle))].filter(q => status.filter(s => s.quelle === q).every(s => s.fehler));
+const aus = { stand: JETZT, artikel: fertig, videos: [...videos.values()].sort((a, b) => b.z - a.z),
+  hinweise: Object.fromEntries(QUELLEN.filter(q => q.hinweis).map(q => [q.name, q.hinweis])), ausgefallen: kaputt };
+
+console.table(status);
+console.log('Videofehler:', vfehler);
+console.log('Meldungen je Land:', Object.fromEntries(Object.entries(Object.groupBy(fertig, a => a.l)).map(([k, v]) => [k, v.length])));
+console.log('Videos je Land:', Object.fromEntries(Object.entries(Object.groupBy(aus.videos, a => a.l)).map(([k, v]) => [k, v.length])));
+console.log('Neu übersetzt:', neu, 'Dauer s:', Math.round((Date.now() - JETZT) / 1000));
+if (fertig.length < 20) { console.error('Zu wenige Meldungen, Ausgabe wird nicht ersetzt.'); process.exit(1); }
+await mkdir('aus', { recursive: true });
+await writeFile('aus/nachrichten.json', JSON.stringify(aus));
