@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Flott</title>
+<meta name="description" content="Kalorien, Gewicht und Training in einer App. Ohne Konto, alle Daten bleiben auf deinem Gerät.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#b93a24">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Flott">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app"></main>
+<div id="pause" role="status" hidden></div>
+<nav id="leiste" aria-label="Bereiche" hidden>
+  <button data-tab="tagebuch"><svg viewBox="0 0 24 24"><path d="M6 3h11a2 2 0 0 1 2 2v16H7a2 2 0 0 1-2-2V4a1 1 0 0 1 1-1ZM9 8h6M9 12h6M5 18h14"/></svg>Tagebuch</button>
+  <button data-tab="training"><svg viewBox="0 0 24 24"><path d="M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12"/></svg>Training</button>
+  <button id="plus" data-a="plus" aria-label="Eintragen"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button data-tab="fortschritt"><svg viewBox="0 0 24 24"><path d="M4 4v16h16M7 15l4-4 3 2 5-6"/></svg>Verlauf</button>
+  <button data-tab="profil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg>Profil</button>
+</nav>
+<dialog id="blatt" aria-labelledby="blattTitel"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>Flott braucht JavaScript.</noscript>
+<script src="daten.js"></script>
+<script src="rechnen.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

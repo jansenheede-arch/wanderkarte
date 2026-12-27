@@ -22,6 +22,14 @@ Globus mit dem Finger drehen und zoomen, Land antippen, auf eines von zwölf Bil
 Texte ändern: `globus/build/laender.txt`, `laender2.txt` oder `laender3.txt` bearbeiten, dann in `globus/build` `npm install --ignore-scripts && npm run build`, `node saetze.mjs` und `ton.py` ausführen (Anleitung oben in der Datei; nur neue Sätze werden gesprochen). Danach beide Versionsnummern in `globus/sw.js` erhöhen.
 Quellen: Natural Earth / world-atlas, world-countries (ODbL), Unicode CLDR; Bibliotheken siehe `globus/vendor/LIZENZEN.txt`.
 
+## Flott – Kalorien, Gewicht und Training
+
+Eigenständige Web-App im Ordner `fitness/`: https://jansenheede-arch.github.io/wanderkarte/fitness/
+
+Kalorientagebuch mit rund 300 Lebensmitteln, Barcode-Scanner und Markensuche (Open Food Facts), Abnehmziel mit Tagesbedarf, Gewichtsverlauf, Trainingspläne für Studio und zu Hause mit Satzprotokoll und Pausenuhr, Joggen, Wandern und 36 weitere Aktivitäten, Wasser und Intervallfasten. Alle Angaben bleiben auf dem Gerät.
+
+Lebensmittel, Aktivitäten und Übungen ändern: `fitness/daten.js`. Formeln: `fitness/rechnen.js`. Prüfen mit `node fitness/test.mjs`. Danach die Versionsnummer in `fitness/sw.js` erhöhen.
+
 Daten Paddsööker: © OpenStreetMap-Mitwirkende, waymarkedtrails.org, BRouter, FOSSGIS-OSRM, Nominatim, Wikipedia.
 
 [Impressum, Datenschutz, Quellen & Lizenzen](https://jansenheede-arch.github.io/wanderkarte/impressum.html)

@@ -8,7 +8,7 @@ const MAX_TILES = 4000;
 
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(
-  caches.keys().then(ks => Promise.all(ks.filter(k => k !== V && k !== TILES && k !== OFFLINE).map(k => caches.delete(k)))).then(() => self.clients.claim())
+  caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('wk-') && k !== V && k !== TILES && k !== OFFLINE).map(k => caches.delete(k)))).then(() => self.clients.claim())
 ));
 
 let n = 0;
