@@ -15,6 +15,8 @@ Auf dem iPhone in Chrome oder Safari öffnen → Teilen → „Zum Home-Bildschi
 
 ## Die Urlauber auf Tour – der sprechende Globus
 
+Zu jedem Beitrag läuft ein Zeichentrickfilm (`globus/film.js`). Welche Figur zu welchem Wort erscheint, steht dort in `FIGUREN`; neue Figuren holt `node build/film.mjs`. Dazu passen echte Videos von Wikimedia Commons (`VIDEOS` in `film.js`, Dateien in `globus/video/`, Urheber und Lizenzen in `globus/daten/videos.json`), zugeschnitten mit `build/videos.py`. Wird ein Video ausgetauscht, `VIDEO` in `sw.js` hochzählen.
+
 Eigenständige Web-App im Ordner `globus/`: https://jansenheede-arch.github.io/wanderkarte/globus/
 
 Globus mit dem Finger drehen und zoomen, Land antippen, auf eines von zwölf Bildern tippen (Land, Stadt, Sprache, Tiere, Dinos, Essen, Orte, Staunen, Schätze, Flagge, Feste, Quiz). Dazu ein Suchspiel. Alle Sätze sind mit einer freundlichen Computerstimme vorab eingesprochen (`globus/ton/`). Bereits angehörte Länder laufen auch offline.
@@ -35,6 +37,14 @@ Trainingszeit und wischen sich die Stirn ab. Ohne WebGL erscheinen die Clips aus
 Der Coach (`fitness/coach.js`) berechnet Gewichte, Sätze und Pausen aus den gespeicherten Trainings, ohne Server. Geführte Kurse (Yoga, Pilates, Dehnen, Latin-Tanz, Bauch-Beine-Po, Beckenboden) stehen in `fitness/bewegung.js`, die Clips in `fitness/clips/`. Der Pausen-Gong (`fitness/klang.js`) ist eine Tonspur und läuft deshalb auch im Hintergrund. Apple Health ist über Kurzbefehle angebunden (`fitness/kurse.js`).
 
 Lebensmittel, Aktivitäten und Übungen ändern: `fitness/daten.js`. Formeln: `fitness/rechnen.js`. Prüfen mit `node fitness/test.mjs`. Danach die Versionsnummer in `fitness/sw.js` erhöhen.
+
+## Nachrichten
+
+Private Web-App mit Passwort im Ordner `nachrichten/`: https://jansenheede-arch.github.io/wanderkarte/nachrichten/
+
+Das Wichtigste der letzten 24 Stunden aus Emsland, Deutschland, Russland, Indien, Südkorea, China und Amerika: gemischt oder je Land, als Sendung mit höchstens 15 Minuten, dazu TV-Videos, Zeitungen und Zeitschriften nach Land und Rubrik sowie Sport. Der Bereich „KI“ zeigt Neues aus China und Amerika zu KI, Autos, Robotern und Technik.
+
+`.github/workflows/nachrichten.yml` sammelt stündlich (`nachrichten/build/sammeln.mjs`), übersetzt Englisch, Russisch, Hindi, Koreanisch und Chinesisch mit Opus-MT ins Deutsche und legt das Ergebnis verschlüsselt im Zweig `nachrichten-daten` ab. Das Passwort (mindestens 12 Zeichen) steht nur im Actions-Secret `NACHRICHTEN_PASSWORT`; ohne das Secret wird nichts abgelegt. Das läuft erst, wenn die Datei auf `main` liegt. Quellen ändern: `nachrichten/build/quellen.mjs`. Alle 59 Tage nimmt `.github/workflows/nachrichten-quelle.yml` die nächste funktionierende Quelle aus der Warteliste in `nachrichten/build/zusatz.json` auf und speichert das in `main`; Warteliste dort verlängern oder umsortieren. Nach Änderungen an der App `V` in `nachrichten/sw.js` erhöhen.
 
 Daten Paddsööker: © OpenStreetMap-Mitwirkende, waymarkedtrails.org, BRouter, FOSSGIS-OSRM, Nominatim, Wikipedia.
 

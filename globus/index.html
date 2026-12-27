@@ -23,6 +23,8 @@
   <button id="minus" aria-label="Weiter weg"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
 </div>
 
+<div id="film" hidden aria-hidden="true"><div class="szene"></div><p></p><button aria-label="Film schließen"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+
 <section id="blatt" aria-live="off">
   <header id="kopf"><span id="flagge"></span><h1 id="name"></h1>
     <button id="nochmal" aria-label="Nochmal hören" hidden></button>
@@ -47,6 +49,7 @@
 <script src="vendor/d3-geo.min.js"></script>
 <script src="vendor/topojson-client.min.js"></script>
 <script src="sprachen.js"></script>
+<script src="film.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -1,0 +1,46 @@
+# Sammelt stündlich die Meldungen für nachrichten/ und legt sie verschlüsselt (Secret NACHRICHTEN_PASSWORT) im Zweig "nachrichten-daten" ab.
+# Dieser Zweig besteht immer nur aus einem Commit, damit das Repository nicht wächst.
+name: Nachrichten sammeln
+on:
+  schedule: [{ cron: '23 * * * *' }]
+  workflow_dispatch:
+  push:
+    paths: ['nachrichten/build/**', 'nachrichten/tresor.js', '.github/workflows/nachrichten.yml']
+permissions: { contents: read }
+concurrency: { group: 'nachrichten-${{ github.ref }}', cancel-in-progress: false }
+jobs:
+  sammeln:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults: { run: { working-directory: nachrichten/build } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: nachrichten/build/package-lock.json }
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - uses: actions/cache@v4
+        with: { path: nachrichten/build/node_modules/@huggingface/transformers/.cache, key: opus-mt-5-sprachen-q8 }
+      - run: node sammeln.mjs
+        env:
+          ALTE_DATEN: https://raw.githubusercontent.com/${{ github.repository }}/nachrichten-daten/nachrichten.enc.json
+          NACHRICHTEN_PASSWORT: ${{ secrets.NACHRICHTEN_PASSWORT }}
+          PFLICHT: ${{ github.ref == 'refs/heads/main' }}
+      - uses: actions/upload-artifact@v4
+        if: github.ref == 'refs/heads/main'
+        with: { name: daten, path: nachrichten/build/aus, retention-days: 1 }
+  ablegen:
+    needs: sammeln
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: daten, path: aus }
+      - run: |
+          cd aus && git init -q -b nachrichten-daten
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add nachrichten.enc.json && git commit -qm 'Nachrichten aktualisiert'
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" nachrichten-daten
+        env: { GH_TOKEN: '${{ github.token }}' }

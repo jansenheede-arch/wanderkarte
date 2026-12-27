@@ -1,0 +1,25 @@
+# Nimmt alle 59 Tage eine neue Nachrichtenquelle auf und speichert sie in main.
+# Schaut viermal am Tag nach, falls GitHub einen Termin auslässt; meist ist nichts zu tun.
+name: Neue Nachrichtenquelle
+on:
+  schedule: [{ cron: '41 1,7,13,19 * * *' }]
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: nachrichten-quelle, cancel-in-progress: false }
+jobs:
+  aufnehmen:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node nachrichten/build/neue-quelle.mjs
+      - run: |
+          git diff --quiet -- nachrichten/build/zusatz.json && exit 0
+          node --test nachrichten/build/neue-quelle.test.mjs
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -qm 'Nachrichten: neue Quelle aufgenommen' -- nachrichten/build/zusatz.json
+          git pull -q --rebase origin main && git push -q origin HEAD:main
