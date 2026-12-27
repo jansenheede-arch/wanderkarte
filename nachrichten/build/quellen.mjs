@@ -1,6 +1,7 @@
 // Alle Quellen der Nachrichten-App. Neue Zeitung: eine Zeile ergänzen, fertig.
 // [Name, Land, Art, Sprache, { Rubrik: RSS-Adresse }]
 // Art: zeitung | zeitschrift | sender | sport     Rubrik "auto": wird aus dem Text erkannt
+// Rubrik KI, Autos, Roboter oder Technik: Fachmedien für den Bereich „KI“ (nur China und Amerika)
 // Sprache: de | en | ru | hi | ko | zh – alles außer de wird übersetzt
 // Land "auto": wird aus dem Text erkannt, Meldungen über andere Länder fallen weg
 //
@@ -80,6 +81,23 @@ export const QUELLEN = [
   ['The Atlantic', 'usa', 'zeitschrift', 'en', { auto: 'https://www.theatlantic.com/feed/all/' }],
   ['The New Yorker', 'usa', 'zeitschrift', 'en', { auto: 'https://www.newyorker.com/feed/news' }],
   ['Presseschau USA', 'usa', 'zeitung', 'de', { auto: google('USA OR Washington OR "Weißes Haus"'), Sport: google('NBA OR NFL OR NHL') }],
+
+  // KI, Autos, Roboter, Technik – China
+  ['CnEVPost', 'china', 'technik', 'en', { Autos: 'https://cnevpost.com/feed/' }],
+  ['CarNewsChina', 'china', 'technik', 'en', { Autos: 'https://carnewschina.com/feed/' }],
+  ['TechNode', 'china', 'technik', 'en', { Technik: 'https://technode.com/feed/' }],
+  ['Pandaily', 'china', 'technik', 'en', { Technik: 'https://pandaily.com/feed' }],
+  ['SCMP Tech', 'china', 'technik', 'en', { Technik: 'https://www.scmp.com/rss/36/feed' }],
+  ['ITHome', 'china', 'technik', 'zh', { Technik: 'https://www.ithome.com/rss/' }],
+  ['Presseschau China Technik', 'china', 'technik', 'de', { KI: google('China "Künstliche Intelligenz" OR "China KI"'), Autos: google('China Elektroauto OR BYD OR Xpeng'), Roboter: google('China Roboter') }],
+  // KI, Autos, Roboter, Technik – Amerika
+  ['TechCrunch', 'usa', 'technik', 'en', { KI: 'https://techcrunch.com/category/artificial-intelligence/feed/', Technik: 'https://techcrunch.com/feed/' }],
+  ['The Verge', 'usa', 'technik', 'en', { Technik: 'https://www.theverge.com/rss/index.xml' }],
+  ['Ars Technica', 'usa', 'technik', 'en', { Technik: 'https://feeds.arstechnica.com/arstechnica/index' }],
+  ['MIT Technology Review', 'usa', 'technik', 'en', { Technik: 'https://www.technologyreview.com/feed/' }],
+  ['Electrek', 'usa', 'technik', 'en', { Autos: 'https://electrek.co/feed/' }],
+  ['InsideEVs', 'usa', 'technik', 'en', { Autos: 'https://insideevs.com/rss/articles/all/' }],
+  ['Presseschau USA Technik', 'usa', 'technik', 'de', { KI: google('OpenAI OR Anthropic OR "Google Gemini" OR Nvidia'), Autos: google('Tesla OR Waymo OR Robotaxi'), Roboter: google('USA Roboter OR "Boston Dynamics" OR "Tesla Optimus"') }],
 ].map(([name, land, art, sprache, feeds, hinweis]) => ({ name, land, art, sprache, feeds, hinweis })).concat(ZUSATZ);
 
 // Videos: öffentlich-rechtliche Mediatheken über MediathekViewWeb (Titel, Dauer und Videodatei, alles deutsch)

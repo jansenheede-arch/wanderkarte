@@ -34,6 +34,17 @@ const RUBRIKEN = [
 ];
 export const rubrikAus = text => RUBRIKEN.find(([, re]) => re.test(text))?.[0] || 'Panorama';
 
+// Themen des Bereichs „KI“. Bewusst eng: „Autounfall“ ist kein Technikthema.
+export const THEMEN = ['KI', 'Autos', 'Roboter', 'Technik'];
+const THEMA_RE = {
+  KI: [wort('KI|AI|A\\.I\\.|LLMs?|AGI|KI-\\p{L}+|AI-\\p{L}+', 'u'), wort('künstliche\\p{L}* Intelligenz|artificial intelligence|machine learning|Chatbots?|ChatGPT|OpenAI|Anthropic|DeepSeek|Qwen|Gemini|Sprachmodell\\p{L}*|language models?|Nvidia')],
+  Autos: [wort('EVs?|BYD|NIO|SAIC', 'u'), wort('Elektroauto\\p{L}*|E-Autos?|Elektrofahrzeug\\p{L}*|electric (?:vehicle|car|truck)s?|Autobauer\\p{L}*|Autohersteller\\p{L}*|auto ?makers?|car ?makers?|Robotaxis?|self-driving|driverless|autonome[sn]? (?:Fahren|Fahrzeuge?)|Tesla|Waymo|Xpeng|Geely|Zeekr|Li Auto|Rivian|Lucid Motors|Hybridauto\\p{L}*')],
+  Roboter: [wort('Roboter\\p{L}*|robots?|robotics?|robotik|Humanoide?\\p{L}*|Unitree|Boston Dynamics|Robotaxis?')],
+  Technik: [wort('Halbleiter\\p{L}*|semiconductors?|Mikrochips?|chip ?makers?|Chiphersteller\\p{L}*|TSMC|SMIC|Huawei|Xiaomi|Smartphones?|Quantencomputer\\p{L}*|quantum comput\\p{L}+|Drohnenhersteller|DJI|Feststoffbatterie\\p{L}*|solid-state batter\\p{L}+')],
+};
+export const themenAus = text => THEMEN.filter(t => THEMA_RE[t].some(re => re.test(text)));
+export const WERBUNG = /\b(?:deals?|coupons?|discounts?|promo codes?|save (?:up to )?\$|gift guide)\b|\d+% off|\$\d+ off/i;
+
 const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', ndash: '–', mdash: '—', hellip: '…', rsquo: '’', lsquo: '‘', ldquo: '“', rdquo: '”', auml: 'ä', ouml: 'ö', uuml: 'ü', Auml: 'Ä', Ouml: 'Ö', Uuml: 'Ü', szlig: 'ß' };
 const entities = s => s.replace(/&(#x?[\da-f]+|\w+);/gi, (m, e) => {
   if (e[0] !== '#') return ENT[e] ?? m;

@@ -5,7 +5,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { XMLParser } from 'fast-xml-parser';
 import { QUELLEN, VIDEO_THEMEN, VIDEO_SPORT, VIDEO_SUCHE } from './quellen.mjs';
 import '../tresor.js';
-import { TAG, landAus, rubrikAus, klartext, kurz, saetze, zeit, kennung, gewichten, videoPasst, entgleist } from './logik.mjs';
+import { TAG, landAus, rubrikAus, klartext, kurz, saetze, zeit, kennung, gewichten, videoPasst, entgleist, THEMEN, themenAus, WERBUNG } from './logik.mjs';
 
 const PASSWORT = process.env.NACHRICHTEN_PASSWORT || '';
 if (PASSWORT && PASSWORT.length < 12) { console.error('NACHRICHTEN_PASSWORT muss mindestens 12 Zeichen haben.'); process.exit(1); }
@@ -61,14 +61,16 @@ async function feed(q, rubrik, url) {
         name = medium || name;
       }
       if (!titel || titel.length < (dicht ? 6 : 12) || !/^https?:\/\//.test(link)) continue;
+      const fach = THEMEN.includes(rubrik);
+      if (fach && WERBUNG.test(titel)) continue;
       const land = q.land === 'auto' ? landAus(titel + ' ' + x) : q.land;
       if (!land) continue;
       if (x.toLowerCase().startsWith(titel.toLowerCase().slice(0, 60))) x = '';
       const id = kennung(link);
       s.frisch++;
-      if (artikel.has(id)) continue;
+      if (artikel.has(id)) { if (fach) { const a = artikel.get(id); a.k = [...new Set([...(a.k || []), rubrik])]; } continue; }
       artikel.set(id, { id, t: titel, x, u: link, q: name, ...(name !== q.name && { ps: 1 }), a: q.art, l: land, sp: q.sprache,
-        r: rubrik === 'auto' ? rubrikAus(titel + ' ' + x) : rubrik, ...(rubrik === 'auto' && { ra: 1 }), z: Math.min(z, JETZT), platz: platz++ });
+        r: fach ? 'KI & Technik' : rubrik === 'auto' ? rubrikAus(titel + ' ' + x) : rubrik, ...(fach && { k: [rubrik] }), ...(rubrik === 'auto' && { ra: 1 }), z: Math.min(z, JETZT), platz: platz++ });
     }
   } catch (e) { s.fehler = e.cause?.code || e.message; }
 }
@@ -93,7 +95,7 @@ async function mediathek(queries, sport) {
     if (videos.has(id)) continue;
     videos.set(id, { id, t: klartext(v.title), th: klartext(v.topic), x: kurz(klartext(v.description)), q: v.channel, z: v.timestamp * 1000, d: v.duration,
       v: v.url_video, ...(/^https:/.test(v.url_video_low || '') && { vk: v.url_video_low }), ...(/^https?:/.test(v.url_website || '') && { u: v.url_website }),
-      l: landAus(text) || (/DW|ARTE/i.test(v.channel) || /Weltspiegel|Europamagazin/.test(v.topic) ? 'welt' : 'deutschland'), ...(istSport && { sport: 1 }) });
+      l: landAus(text) || (/DW|ARTE/i.test(v.channel) || /Weltspiegel|Europamagazin/.test(v.topic) ? 'welt' : 'deutschland'), ...(istSport ? { sport: 1 } : themenAus(text).length && { k: themenAus(text) }) });
   }
 }
 const vfehler = [];
@@ -145,7 +147,14 @@ if (!process.argv.includes('--ohne-uebersetzung') && offen.length) {
     Object.assign(a, { ot: a.t, ox: a.x, t, x }); delete a.weg; zaehler[a.sp] = (zaehler[a.sp] || 0) + 1;
   });
 }
-for (const a of alle) { if (a.ra && a.sp !== 'de') a.r = rubrikAus(`${(a.en || [a.ot || ''])[0]} ${a.t} ${a.x}`); delete a.ra; delete a.en; }
+for (const a of alle) { if (a.ra && a.sp !== 'de') a.r = rubrikAus(`${(a.en || [a.ot || ''])[0]} ${a.t} ${a.x}`); 
+  if (a.l === 'china' || a.l === 'usa') {
+    const k = new Set([...(a.k || []), ...(a.r === 'Sport' ? [] : themenAus(`${a.sp === 'en' ? `${a.ot || ''} ${a.ox || ''}` : (a.en || []).join(' ')} ${a.t} ${a.x}`))]);
+    if (k.size > 1) k.delete('Technik');
+    if (k.size) a.k = THEMEN.filter(t => k.has(t));
+  }
+  delete a.ra; delete a.en;
+}
 
 const fertig = gewichten(alle.filter(a => !a.weg), JETZT);
 const kaputt = [...new Set(status.map(s => s.quelle))].filter(q => status.filter(s => s.quelle === q).every(s => s.fehler));
@@ -155,6 +164,7 @@ const aus = { stand: JETZT, artikel: fertig, videos: [...videos.values()].sort((
 console.table(status);
 console.log('Videofehler:', vfehler);
 console.log('Meldungen je Land:', Object.fromEntries(Object.entries(Object.groupBy(fertig, a => a.l)).map(([k, v]) => [k, v.length])));
+console.log('Bereich KI:', JSON.stringify(Object.fromEntries(['china', 'usa'].map(l => [l, Object.fromEntries(THEMEN.map(t => [t, fertig.filter(a => a.l === l && a.k?.includes(t)).length]))]))));
 console.log('Videos je Land:', Object.fromEntries(Object.entries(Object.groupBy(aus.videos, a => a.l)).map(([k, v]) => [k, v.length])));
 console.log('Neu übersetzt je Sprache:', JSON.stringify(zaehler), 'nicht geschafft:', alle.filter(a => a.weg).length, 'Dauer s:', Math.round((Date.now() - JETZT) / 1000));
 if (fertig.length < 20) { console.error('Zu wenige Meldungen, Ausgabe wird nicht ersetzt.'); process.exit(1); }
