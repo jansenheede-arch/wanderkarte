@@ -302,7 +302,10 @@ function seiteTraining() {
   ${P.length ? `<ul class="liste">${P.map((e, j) => `<li><button class="zeile" data-a="einheit" data-i="${j}"><span><b>${esc(e.n)}</b><small>${esc(e.ort)}, ${e.u.length} Übungen, etwa ${dauerPlan(e)} Min.</small></span>${ic(I.rechts)}</button></li>`).join('')}</ul>` : '<p class="leise">Dein Plan ist leer. Füge eine Einheit hinzu oder lass Flott im Profil einen neuen Plan erstellen.</p>'}</section>
   <section class="teil"><header><h2>Letzte Einheiten</h2>${letzte.length > 7 ? '<button class="text" data-a="alleTrainings">Alle</button>' : ''}</header>${letzte.length ? `<ul class="liste">${letzte.map(({ d, a }) => aktZeile({ ...a, n: `${a.n}, ${tagName(d)}` }).replace('data-id', `data-d="${d}" data-id`)).join('')}</ul>` : '<p class="leise">Hier siehst du später deine Trainings, Läufe und Wanderungen.</p>'}</section></div>`;
 }
-const dauerPlan = e => Math.max(5, Math.round(minuten(e, uebung, { pauseFuer: (x, r, n) => pauseVon(x.id, r, n) }) / 5) * 5);
+const PAUSEN = { pauseFuer: (x, r, n) => pauseVon(x.id, r, n) };
+const dauerPlan = e => Math.max(5, Math.round(minuten(e, uebung, PAUSEN) / 5) * 5);
+/* Heute weniger Zeit: nur diese Einheit kürzen, der Plan bleibt. Betonte Muskeln fallen zuletzt weg. */
+const heuteKurz = (e, min) => min ? kuerzen(e.u.map(u => ({ ...u, f: (Z.profil.fokus || []).includes(gruppeVon(uebung(u.id)?.m || '')) })), min, uebung, PAUSEN).map(({ f, ...u }) => u) : e.u;
 let entwurf;
 function einheitBlatt(i) { entwurf = { i, e: structuredClone(Z.plan[i]) }; einheitZeigen(); }
 function einheitZeigen() {
@@ -331,13 +334,16 @@ const pauseVon = (id, r, s) => Z.pausen[id]?.s || (Z.profil.pauseArt === 'fest' 
 const kurzPlan = p => { const s = p.s[0], z = s.kg === '' || s.kg == null ? '' : ` × ${nf(s.kg, 2)} kg`; return `${p.s.length} × ${s.w}${z}`; };
 const PHASE = p => p.modus === 'entl' ? 'Leichte Woche: weniger Sätze, damit Muskeln und Gelenke sich erholen.' : p.modus === 'wieder' ? 'Wiedereinstieg nach einer Pause: bewusst leichter.' : `Aufbauwoche ${p.woche} von ${p.lang}, Ziel: ${p.rir} Wiederholungen in Reserve.`;
 
-function formBlatt(i) {
+let heuteMin = 0;
+const zeitWahl = i => { const voll = dauerPlan(Z.plan[i]), w = [20, 30, 45, 60].filter(m => m < voll); return w.length ? `<h3 style="margin:0 0 8px">Wie viel Zeit hast du heute?</h3><div class="reihe">${[[0, `Volle ${voll} Min.`], ...w.map(m => [m, m + ' Min.'])].map(([m, t]) => `<button class="taste${heuteMin === m ? '' : ' hell'}" data-a="heuteZeit" data-i="${i}" data-n="${m}" aria-pressed="${heuteMin === m}">${t}</button>`).join('')}</div><p class="leise klein" style="margin:8px 0 22px">${heuteMin ? `Heute ${heuteKurz(Z.plan[i], heuteMin).length} von ${Z.plan[i].u.length} Übungen, dein Plan bleibt gleich.` : 'Du kannst das Training nur für heute kürzen.'}</p>` : ''; };
+function formBlatt(i, neu) {
   if (Z.laufend) { tab = 'live'; if (dlg.open) dlg.close(); return zeichnen(); }
-  blatt('Wie erholt bist du heute?', `<p class="leise">Der Coach passt Gewichte und Sätze daran an.</p><div class="wahl" style="margin-top:14px">${[['gut', 'Gut erholt', 'Volles Programm'], ['mittel', 'Geht so', 'Etwas leichter'], ['schlecht', 'Müde oder schlecht geschlafen', 'Leichter und ein Satz weniger']].map(([f, t, k]) => `<button class="taste hell links" data-a="los" data-i="${i}" data-form="${f}"><span>${t}<small>${k}</small></span></button>`).join('')}</div>`);
+  if (neu !== false) heuteMin = 0;
+  blatt('Training heute', `${zeitWahl(i)}<h3 style="margin:0 0 4px">Wie erholt bist du?</h3><p class="leise">Der Coach passt Gewichte und Sätze daran an.</p><div class="wahl" style="margin-top:14px">${[['gut', 'Gut erholt', 'Volles Programm'], ['mittel', 'Geht so', 'Etwas leichter'], ['schlecht', 'Müde oder schlecht geschlafen', 'Leichter und ein Satz weniger']].map(([f, t, k]) => `<button class="taste hell links" data-a="los" data-i="${i}" data-form="${f}"><span>${t}<small>${k}</small></span></button>`).join('')}</div>`);
 }
 function starten(i, form) {
   const e = Z.plan[i], ph = phaseJetzt();
-  Z.laufend = { n: e.n, ort: e.ort, i, start: Date.now(), pause: null, form, modus: ph.modus, u: e.u.map(u => satzPlan(u, form, ph)) };
+  Z.laufend = { n: e.n, ort: e.ort, i, start: Date.now(), pause: null, form, modus: ph.modus, u: heuteKurz(e, heuteMin).map(u => satzPlan(u, form, ph)) }; heuteMin = 0;
   tab = 'live'; if (dlg.open) dlg.close(); fertig(); scrollTo(0, 0); wach();
 }
 function satzPlan(u, form, ph) { const p = coachPlan(u, form, ph); return { id: u.id, r: u.r, rir: p.rir, neu: !!p.neu, grund: p.grund || '', s: p.s }; }
@@ -594,7 +600,7 @@ const A = {
   einheitWeg: () => { const alt = Z.plan; Z.plan = alt.filter((_, i) => i !== entwurf.i); dlg.close(); fertig(); toast('Einheit gelöscht', () => Z.plan = alt); },
   uHoch: b => { entwurfLesen(); const j = +b.dataset.j, u = entwurf.e.u; [u[j - 1], u[j]] = [u[j], u[j - 1]]; einheitZeigen(); }, uWeg: b => { entwurfLesen(); entwurf.e.u.splice(+b.dataset.j, 1); einheitZeigen(); },
   uNeu: () => { entwurfLesen(); uebungWaehlen(entwurf.e.ort, 'uDazu', einheitZeigen); }, uDazu: b => { const x = uebung(b.dataset.id); entwurf.e.u.push({ id: x.id, s: 3, r: x.e === 's' ? 30 : 10 }); einheitZeigen(); },
-  starten: b => formBlatt(+b.dataset.i), los: b => starten(+b.dataset.i, b.dataset.form), weiterTraining: () => { wechsle('live'); wach(); }, liveZu: () => { sperre?.release(); wechsle('training'); },
+  starten: b => formBlatt(+b.dataset.i), heuteZeit: b => { heuteMin = +b.dataset.n; formBlatt(+b.dataset.i, false); }, los: b => starten(+b.dataset.i, b.dataset.form), weiterTraining: () => { wechsle('live'); wach(); }, liveZu: () => { sperre?.release(); wechsle('training'); },
   liveAbbruch: () => blatt('Training abbrechen?', '<p>Die abgehakten Sätze werden nicht gespeichert.</p><div class="reihe knopfende"><button class="taste" data-a="liveWeg">Abbrechen</button><button class="taste hell" data-a="zu">Weiter trainieren</button></div>'),
   liveWeg: () => { const L = Z.laufend; Z.laufend = null; sperre?.release(); Klang.stopp(); dlg.close(); tab = 'training'; fertig(); toast('Training abgebrochen', () => { L.pause = null; Z.laufend = L; tab = 'live'; }); },
   satz: b => { const L = Z.laufend, j = +b.dataset.j, k = +b.dataset.k, s = L.u[j].s[k]; if (!s.ok && !(lies(s.w) > 0)) return toast('Trage zuerst die Wiederholungen ein.'); s.ok = !s.ok; if (s.ok) anpassen(j, k); $('#saetze-' + j).innerHTML = satzZeilen(L.u[j], j); $(`#saetze-${j} [data-k="${k}"].ok`)?.focus({ preventScroll: true }); $('#liveStand').textContent = liveZahl(); if (s.ok && L.u.some(u => u.s.some(x => !x.ok))) pauseStarten(j); else { L.pause = null; Klang.stopp(); } ticken(); sichern(); },

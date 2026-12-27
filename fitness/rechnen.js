@@ -69,9 +69,13 @@ function trainingsplan(p, uebungen, H) {
     }
     // Auf die gewünschte Zeit kürzen: erst Sätze bei kleinen Übungen, dann ganze Übungen, betonte Muskeln zuletzt
     const x = id => uebungen.find(y => y.id === id);
-    while (u.length > 2 && minuten({ u }, x, H) > min + 3) { const j = u.findLastIndex(y => !y.f && y.s > 2), k = u.findLastIndex(y => !y.f); if (j > 0) u[j].s--; else u.splice(k > 0 ? k : u.length - 1, 1); }
+    kuerzen(u, min, x, H);
     return { n: name, ort: ort === 'S' ? 'Studio' : 'Zu Hause', u: u.map(({ id, s, r }) => ({ id, s, r })) };
   });
 }
+function kuerzen(u, min, x, H) {
+  while (u.length > 2 && minuten({ u }, x, H) > min + 3) { const j = u.findLastIndex(y => !y.f && y.s > 2), k = u.findLastIndex(y => !y.f); if (j > 0) u[j].s--; else u.splice(k > 0 ? k : u.length - 1, 1); }
+  return u;
+}
 const minuten = (e, x, H) => 4 + e.u.reduce((s, u) => { const y = x(u.id); return y ? s + 1.5 + u.s * .7 + (u.s - 1) * H.pauseFuer(y, u.r, u.s) / 60 : s; }, 0);
-if (typeof module !== 'undefined') module.exports = { bmi, kgBeiBmi, mindestKcal, grundumsatz, tagesplan, sportKcal, trainingsplan, minuten };
+if (typeof module !== 'undefined') module.exports = { bmi, kgBeiBmi, mindestKcal, grundumsatz, tagesplan, sportKcal, trainingsplan, kuerzen, minuten };

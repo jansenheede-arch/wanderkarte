@@ -12,6 +12,7 @@ assert.equal(R.sportKcal(A('joggen'), 1, 60, 80, 10), 800); assert.equal(R.sport
 for (const ort of ['studio', 'zuhause', 'beides']) for (const geraete of ['ohne', 'hantel']) for (const tage of [1, 2, 3, 4, 5, 6]) { const pl = R.trainingsplan({ ...P, ort, geraete, tage }, D.UEBUNGEN, C); assert.equal(pl.length, tage); for (const e of pl) assert(e.u.length >= 4, `${ort} ${geraete} ${tage} ${e.n}: ${e.u.length}`); }
 const X = id => D.UEBUNGEN.find(u => u.id === id);
 for (const dauer of [30, 45, 60, 90]) for (const e of R.trainingsplan({ ...P, dauer, erfahrung: 'fit', tage: 4 }, D.UEBUNGEN, C)) assert(R.minuten(e, X, C) <= dauer + 3, dauer + e.n);
+for (const min of [20, 30, 45]) for (const e of R.trainingsplan({ ...P, erfahrung: 'fit', tage: 3, dauer: 90 }, D.UEBUNGEN, C)) { const vor = JSON.stringify(e), u = R.kuerzen(e.u.map(y => ({ ...y })), min, X, C); assert(R.minuten({ u }, X, C) <= min + 3 || u.length === 2, 'kurz ' + min); assert(u.length >= 2); assert.equal(JSON.stringify(e), vor); }
 assert(R.trainingsplan({ ...P, auslassen: ['Beine'] }, D.UEBUNGEN, C).every(e => e.u.every(u => C.gruppeVon(X(u.id).m) !== 'Beine')));
 // Coach: simulierte Person mit echter Kraft, die langsam steigt. Die Vorgaben müssen folgen und machbar bleiben.
 const tag = n => new Date(Date.UTC(2026, 0, 1 + n)).toISOString().slice(0, 10);
