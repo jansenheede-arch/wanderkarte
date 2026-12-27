@@ -1,0 +1,23 @@
+{
+  "zuletzt": "2026-12-27",
+  "aktiv": [],
+  "warteliste": [
+    {"name": "taz", "land": "deutschland", "art": "zeitung", "sprache": "de", "feeds": {"auto": "https://taz.de/!p4608;rss/"}},
+    {"name": "Hindustan Times", "land": "indien", "art": "zeitung", "sprache": "en", "feeds": {"auto": "https://www.hindustantimes.com/feeds/rss/india-news/rssfeed.xml"}},
+    {"name": "ev1.tv", "land": "emsland", "art": "sender", "sprache": "de", "feeds": {"auto": "https://www.ev1.tv/feed/"}},
+    {"name": "CBS News", "land": "usa", "art": "sender", "sprache": "en", "feeds": {"auto": "https://www.cbsnews.com/latest/rss/us"}},
+    {"name": "BusinessKorea", "land": "suedkorea", "art": "zeitung", "sprache": "en", "feeds": {"Wirtschaft": "https://www.businesskorea.co.kr/rss/allArticle.xml"}},
+    {"name": "China Digital Times", "land": "china", "art": "zeitung", "sprache": "en", "feeds": {"auto": "https://chinadigitaltimes.net/feed/"}},
+    {"name": "Riddle Russia", "land": "russland", "art": "zeitschrift", "sprache": "en", "feeds": {"Politik": "https://ridl.io/feed/"}},
+    {"name": "n-tv", "land": "deutschland", "art": "sender", "sprache": "de", "feeds": {"auto": "https://www.n-tv.de/rss"}},
+    {"name": "NDTV", "land": "indien", "art": "sender", "sprache": "en", "feeds": {"auto": "https://feeds.feedburner.com/ndtvnews-india-news"}},
+    {"name": "PBS NewsHour", "land": "usa", "art": "sender", "sprache": "en", "feeds": {"auto": "https://www.pbs.org/newshour/feeds/rss/headlines"}},
+    {"name": "The World of Chinese", "land": "china", "art": "zeitschrift", "sprache": "en", "feeds": {"Kultur": "https://www.theworldofchinese.com/feed/"}},
+    {"name": "Tagesspiegel", "land": "deutschland", "art": "zeitung", "sprache": "de", "feeds": {"auto": "https://www.tagesspiegel.de/contentexport/feed/home"}},
+    {"name": "Politico", "land": "usa", "art": "zeitung", "sprache": "en", "feeds": {"Politik": "https://rss.politico.com/politics-news.xml"}},
+    {"name": "Mint", "land": "indien", "art": "zeitung", "sprache": "en", "feeds": {"Wirtschaft": "https://www.livemint.com/rss/news"}},
+    {"name": "Handelsblatt", "land": "deutschland", "art": "zeitung", "sprache": "de", "feeds": {"Wirtschaft": "https://www.handelsblatt.com/contentexport/feed/top-themen"}},
+    {"name": "The Hill", "land": "usa", "art": "zeitung", "sprache": "en", "feeds": {"Politik": "https://thehill.com/feed/"}},
+    {"name": "heise online", "land": "deutschland", "art": "zeitschrift", "sprache": "de", "feeds": {"Wissen": "https://www.heise.de/rss/heise-atom.xml"}}
+  ]
+}
