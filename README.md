@@ -13,6 +13,15 @@ Auf dem iPhone in Chrome oder Safari öffnen → Teilen → „Zum Home-Bildschi
 - Eigene Markierungen mit Notiz und Foto
 - Besondere Orte in der Nähe mit Bildern (Wikipedia)
 
-Daten: © OpenStreetMap-Mitwirkende, waymarkedtrails.org, BRouter, FOSSGIS-OSRM, Nominatim, Wikipedia.
+## Weltkieker – der sprechende Globus
+
+Eigenständige Web-App im Ordner `globus/`: https://jansenheede-arch.github.io/wanderkarte/globus/
+
+Globus mit dem Finger drehen und zoomen, Land antippen, Zahl 1 bis 7 drücken (Land, Hauptstadt, Sprache, Tiere, Essen, Staunen, Quiz). Dazu ein Suchspiel. Die Sprachausgabe nutzt die deutsche Stimme des Geräts, alles läuft auch offline.
+
+Texte ändern: `globus/build/laender.txt` bearbeiten, dann in `globus/build` `npm install --ignore-scripts && npm run build`. Danach die Versionsnummer `V` in `globus/sw.js` erhöhen.
+Quellen: Natural Earth / world-atlas, world-countries (ODbL), Unicode CLDR; Bibliotheken siehe `globus/vendor/LIZENZEN.txt`.
+
+Daten Paddsööker: © OpenStreetMap-Mitwirkende, waymarkedtrails.org, BRouter, FOSSGIS-OSRM, Nominatim, Wikipedia.
 
 [Impressum, Datenschutz, Quellen & Lizenzen](https://jansenheede-arch.github.io/wanderkarte/impressum.html)
