@@ -60,3 +60,44 @@ dialog h2{margin:0;font-size:25px;font-weight:600}
 @media(orientation:landscape) and (max-height:520px){#tasten.bilder{grid-template-columns:repeat(6,minmax(0,1fr))}#tasten.bilder button{font-size:12.5px}#blatt{left:auto;right:0;margin:0;width:50%;border-radius:24px 0 0 0;max-height:100%;overflow-y:auto}#zoom{right:auto;left:12px}}
 .recht{display:flex;justify-content:center;gap:24px}.recht a{color:inherit;padding:10px 0;font-size:16px}#start .recht{margin:4px auto 0}
 @media(max-width:350px){#tasten button{font-size:12.5px}}
+/* Zeichentrickfilm */
+#film{position:absolute;left:0;right:0;top:0;overflow:hidden;background:#17264a;cursor:pointer;animation:auf .35s ease-out}
+#film.voll{inset:0;width:auto;z-index:5}
+#blatt{z-index:2}#start{z-index:6}
+#film button{position:absolute;z-index:9;right:12px;top:calc(12px + env(safe-area-inset-top,0px));width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center}
+#film p{display:none;position:absolute;z-index:8;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px));margin:0 auto;max-width:620px;background:#fff;border-radius:18px;padding:12px 16px;font-size:21px;line-height:1.35;text-align:center}
+#film.voll p:not(:empty){display:block}
+#film .ort,#film .szene{position:absolute;inset:0;container-type:size}
+#film .ort{animation:auf .7s}
+#film .ort svg{position:absolute;inset:0;width:100%;height:100%;stroke:none}
+#film .s0{animation:schieb 16s ease-in-out infinite alternate;transform-origin:50% 100%}#film .s1{animation:schieb 11s ease-in-out infinite alternate-reverse;transform-origin:50% 100%}
+#film .ort i{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff;animation:funkel 2.2s infinite alternate}
+.fig{position:absolute;bottom:16%;width:calc(min(56cqh,46cqw)*var(--k)*var(--n));margin-left:calc(min(28cqh,23cqw)*var(--k)*var(--n)*-1);transition:opacity .4s,scale .4s}
+.fig img{display:block;width:100%;aspect-ratio:1}
+.fig b{display:block;text-align:center;font-size:calc(min(40cqh,34cqw)*var(--n));line-height:1.2;font-weight:600;white-space:nowrap;animation:wiege 2.6s ease-in-out infinite}
+.fig q{quotes:none;display:inline-block;background:#fff;border-radius:.6em;padding:.2em .6em;font-size:min(24cqh,9cqw)}
+.fig.blase{left:0!important;right:0;width:auto;margin:0;bottom:auto;top:12%;animation:plopp .55s cubic-bezier(.2,1.5,.5,1) backwards}.fig.blase b{font-size:20px}
+.fig:has(+.blase){bottom:9%;--k:.8!important}
+.fig.weg{opacity:0;scale:.6}
+.fig.steh,.fig.gross,.fig.fahne{animation:plopp .55s cubic-bezier(.2,1.5,.5,1) backwards}.fig.steh img{animation:wiege 2.2s ease-in-out infinite;transform-origin:50% 90%}
+.fig.gross{bottom:15%}.fig.gross img{animation:wachs 6s ease-in-out infinite alternate;transform-origin:50% 100%}
+.fig.lauf,.fig.fahr{animation:herein 2.4s ease-out backwards}.fig.lauf img{animation:trab .62s ease-in-out infinite alternate;transform-origin:50% 100%}.fig.fahr img{animation:ruckel .25s linear infinite alternate}
+.fig.huepf{animation:herein 2.2s ease-out backwards}.fig.huepf img{animation:huepf .8s ease-in-out infinite}
+.fig.schwimm{bottom:20%;animation:herein 3s ease-out backwards}.fig.schwimm img{animation:schwimm 2.4s ease-in-out infinite}
+.fig.springen{animation:herein 2.2s ease-out backwards}.fig.springen img{animation:sprung 2.3s ease-in-out infinite}
+.fig.flieg{bottom:40%;animation:herein 2.6s ease-out backwards}.fig.flieg img{animation:schwimm 1.7s ease-in-out infinite}
+.fig.fall{bottom:auto;top:-22%;width:min(17cqh,13cqw);margin:0;animation:fall 4.2s linear infinite}
+.fig.fahne{bottom:26%;width:auto;margin:0;translate:-50%}.fig.fahne b{font-size:min(62cqh,46cqw);line-height:1;animation:wehen 2s ease-in-out infinite}
+@keyframes auf{from{opacity:0}}@keyframes funkel{to{opacity:.15}}
+@keyframes schieb{from{transform:scale(1.08) translateX(-2%)}to{transform:scale(1.08) translateX(2%)}}
+@keyframes plopp{from{transform:scale(0) translateY(30%)}}@keyframes herein{from{transform:translateX(120cqw)}}
+@keyframes wiege{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes wachs{from{transform:scale(1)}to{transform:scale(1.14)}}
+@keyframes trab{from{transform:rotate(-3.5deg)}to{transform:rotate(3.5deg) translateY(-5%)}}
+@keyframes ruckel{to{transform:translateY(-2%)}}
+@keyframes huepf{0%,100%{transform:translateY(0) scaleY(.94)}45%{transform:translateY(-38%)}}
+@keyframes schwimm{0%,100%{transform:translateY(-6%) rotate(-4deg)}50%{transform:translateY(8%) rotate(4deg)}}
+@keyframes sprung{0%,100%{transform:translateY(30%) rotate(-24deg)}50%{transform:translateY(-34%) rotate(16deg)}}
+@keyframes fall{to{transform:translateY(130cqh) rotate(300deg)}}
+@keyframes wehen{0%,100%{transform:skewY(-5deg) scaleX(1)}50%{transform:skewY(5deg) scaleX(.94)}}
+@media(prefers-reduced-motion:reduce){#film *{animation:none!important}.fig.fall{top:8%}}

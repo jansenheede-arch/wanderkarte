@@ -15,6 +15,8 @@ Auf dem iPhone in Chrome oder Safari öffnen → Teilen → „Zum Home-Bildschi
 
 ## Die Urlauber auf Tour – der sprechende Globus
 
+Zu jedem Beitrag läuft ein Zeichentrickfilm (`globus/film.js`). Welche Figur zu welchem Wort erscheint, steht dort in `FIGUREN`; neue Figuren holt `node build/film.mjs`.
+
 Eigenständige Web-App im Ordner `globus/`: https://jansenheede-arch.github.io/wanderkarte/globus/
 
 Globus mit dem Finger drehen und zoomen, Land antippen, auf eines von zwölf Bildern tippen (Land, Stadt, Sprache, Tiere, Dinos, Essen, Orte, Staunen, Schätze, Flagge, Feste, Quiz). Dazu ein Suchspiel. Alle Sätze sind mit einer freundlichen Computerstimme vorab eingesprochen (`globus/ton/`). Bereits angehörte Länder laufen auch offline.

@@ -56,6 +56,7 @@ function sprich(teile, danach) {
     halten[i - 1]?.el?.classList.remove('an');
     if (i >= halten.length) { danach?.(); return; }
     const p = halten[i++], ton = !eigene() && ac && TON.get(schluessel(p.t));
+    if (p.el) filmSatz(p.t, p.el);
     if (p.el) { p.el.classList.add('an'); const b = $('text'); b.scrollTop = Math.max(0, p.el.offsetTop - b.offsetTop - 26); }
     if (ton) {
       try {
@@ -210,6 +211,7 @@ const ICO = { such: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>', zie
 const ico = n => `<svg viewBox="0 0 24 24">${ICO[n]}</svg>`;
 
 function heim(sagen) {
+  filmEnde();
   zustand = 'heim'; land = null; spiel = null; markiert = null;
   kopf('Wohin reisen wir?'); $('zu').hidden = $('nochmal').hidden = true; tasten.className = '';
   tasten.innerHTML = [['such', 'suchen', 'Land suchen', '#d9ecff'], ['ziel', 'ziel', 'Suchspiel', '#ffdcd6'], ['wurf', 'zufall', 'Zufall', '#d6f2cf'], ['ton', 'stimme', 'Stimme', '#fff0bd']]
@@ -221,7 +223,7 @@ function heim(sagen) {
 function erzaehlStumm(t) { $('text').textContent = t; letztes = { teile: [t] }; }
 
 function zeigeLand(l, vorweg = '') {
-  if (zustand === 'start') return;
+  if (zustand === 'start') return; filmEnde();
   zustand = 'land'; land = l; markiert = l.c; spiel = null;
   kopf(l.n, flagge(l.c)); $('zu').hidden = false; menue();
   const hallo = `${vorweg ? vorweg + ' ' : ''}${dasIst(l)}`;
@@ -242,7 +244,9 @@ function drueck(n) {
   const w = war[land.c] ||= {}; w[n] = 1; menue(n);
   const l = land, naechste = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].find(i => !w[i]);
   const tipp = naechste ? tippZu(naechste) : w[QUIZ] ? '' : FERTIG;
-  erzaehl([l.c !== 'AQ' && SAG.vor[n] ? eins(SAG.vor[n]) : '', ...geschichte(l, n), tipp].filter(Boolean), () => { if (zustand === 'land' && land === l) menue(); });
+  filmStart(n, l);
+  erzaehl([l.c !== 'AQ' && SAG.vor[n] ? eins(SAG.vor[n]) : '', ...geschichte(l, n), tipp].filter(Boolean), () => { if (zustand === 'land' && land === l) { menue(); filmEnde(3500); } });
+  letztes.film = [n, l];
   blattNeu();
 }
 
@@ -256,20 +260,21 @@ const EMS = [
   ['see', 'Heeder See', '#d9ecff', 'Der Heeder See war früher ein Baggersee. Heute kannst du hier baden, denn der Strand ist etwa 700 Meter lang. Beim Wasserski zieht dich ein langes Seil über das Wasser. Halt dich gut fest!'],
   ['moor', 'Moor', '#e8dccb', 'Früher war im Emsland überall Moor. Der Boden dort ist weich und nass wie ein Schwamm. Im Moormuseum in Groß Hesepe kannst du riesige Pflüge sehen, die das Moor umgegraben haben.'],
   ['werft', 'Schiffe', '#ffdcd6', 'In Papenburg baut die Meyer Werft riesige Kreuzfahrtschiffe. Wenn eins fertig ist, fährt es ganz vorsichtig über die schmale Ems bis zur Nordsee. Dann stehen viele Menschen am Ufer und winken.'],
-], EMS_HALLO = ['Willkommen im Emsland!', 'Tippe auf ein Bild, dann erzähle ich dir etwas!'];
+], EMS_FILM = [7, 7, 9, 7, 7, 7, 7], EMS_HALLO = ['Willkommen im Emsland!', 'Tippe auf ein Bild, dann erzähle ich dir etwas!'];
 function emsMenue(aktiv) {
   tasten.className = 'bilder ems';
   tasten.innerHTML = [...EMS, ['zurueck', 'Zurück', '#eef0f5']].map(([b, t, f], i) => `<button data-e="${i}" class="${aktiv === i ? 'lauft ' : ''}${war.EMS?.[i] ? 'war' : ''}" style="--f:${f}"><img src="bilder/${b}.svg" alt="">${t}</button>`).join('');
   nochmal(aktiv !== undefined);
 }
 function emsland() {
-  zustand = 'ems'; kopf('Emsland', '🌲'); $('zu').hidden = false; emsMenue();
+  filmEnde(); zustand = 'ems'; kopf('Emsland', '🌲'); $('zu').hidden = false; emsMenue();
   erzaehl(EMS_HALLO); blattNeu(); requestAnimationFrame(() => { messen(); flug({ p: HEEDE, z: 26 }); });
 }
 function emsDrueck(i) {
   if (i === EMS.length) return zeigeLand(LAND.DE);
   (war.EMS ||= {})[i] = 1; kopf(EMS[i][1], '🌲'); emsMenue(i);
-  erzaehl([EMS[i][3]], () => { if (zustand === 'ems') emsMenue(); }); blattNeu();
+  filmStart(EMS_FILM[i], LAND.DE);
+  erzaehl([EMS[i][3]], () => { if (zustand === 'ems') { emsMenue(); filmEnde(3500); } }); letztes.film = [EMS_FILM[i], LAND.DE]; blattNeu();
 }
 
 /* ---------- Quiz zu einem Land ---------- */
@@ -300,6 +305,7 @@ function quizStart() {
 }
 function drueckQuizAQ() { menue(QUIZ); erzaehl(['In der Antarktis gibt es kein Quiz, die Pinguine schlafen gerade. Such dir ein anderes Land aus.'], () => land?.c === 'AQ' && menue()); }
 function quizFrage(vor = '') {
+  filmEnde();
   const s = spiel; s.i++;
   if (s.i >= s.fr.length) return quizEnde();
   const f = s.fr[s.i]; s.zeit = false; s.antw = misch([f.r, ...f.x]);
@@ -403,7 +409,7 @@ tasten.addEventListener('click', e => {
   if (d.a === 'tipp') { const z = spiel.ziele[spiel.i]; if (!spiel.zeit) erzaehl([geschichte(z, 1)[0], z.t[0]]); }
   if (d.a === 'zeig') sucheZeig();
   });
-$('nochmal').onclick = () => { if ($('nochmal').dataset.stopp) { still(); if (zustand === 'ems') emsMenue(); else if (land) menue(); } else if (letztes && !spiel?.zeit) erzaehl(letztes.teile, letztes.danach); };
+$('nochmal').onclick = () => { if ($('nochmal').dataset.stopp) { still(); filmEnde(); if (zustand === 'ems') emsMenue(); else if (land) menue(); } else if (letztes && !spiel?.zeit) { const f = letztes.film; if (f) filmStart(...f); erzaehl(letztes.teile, letztes.danach); letztes.film = f; } };
 $('zu').onclick = () => { if (zustand === 'quiz') { const l = spiel.l; spiel = null; zustand = 'land'; land = l; still(); kopf(l.n, flagge(l.c)); menue(); erzaehlStumm('Tippe auf ein Bild.'); blattNeu(); } else if (zustand === 'ems') zeigeLand(LAND.DE); else heim(); };
 addEventListener('keydown', e => {
   if (dlg.open || e.ctrlKey || e.metaKey || e.altKey) return; const n = +e.key;
