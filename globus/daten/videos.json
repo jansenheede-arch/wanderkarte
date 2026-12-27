@@ -1,58 +1,247 @@
 {
+"baer": {
+"liz": "Public domain",
+"lizurl": "",
+"seite": "https://commons.wikimedia.org/wiki/File:Brown_bears_%28Ursus_arctos%29.ogv",
+"titel": "Brown bears (Ursus arctos)",
+"von": "U.S. Fish and Wildlife Service National Conservation Training Center"
+},
+"ballon": {
+"liz": "CC BY 3.0",
+"lizurl": "https://creativecommons.org/licenses/by/3.0/",
+"seite": "https://commons.wikimedia.org/wiki/File:MYANMAR_-_Balloon_over_Bagan_Burma_Birma_Birmanie.webm",
+"titel": "MYANMAR - Balloon over Bagan Burma Birma Birmanie",
+"von": "handysheriff"
+},
+"biber": {
+"liz": "CC BY 3.0",
+"lizurl": "https://creativecommons.org/licenses/by/3.0/",
+"seite": "https://commons.wikimedia.org/wiki/File:Eurasian_beaver_%28Castor_fiber%29_in_the_wild.webm",
+"titel": "Eurasian beaver (Castor fiber) in the wild",
+"von": "Lubo Ondrasko"
+},
+"delfin": {
+"liz": "CC BY-SA 4.0",
+"lizurl": "https://creativecommons.org/licenses/by-sa/4.0/",
+"seite": "https://commons.wikimedia.org/wiki/File:053_Pod_of_Spinner_dolphins_swimming_in_the_Indian_ocean_Video_by_Giles_Laurent.webm",
+"titel": "053 Pod of Spinner dolphins swimming in the Indian ocean Video by Giles Laurent",
+"von": "Giles Laurent"
+},
 "eisbaer": {
 "liz": "CC BY 3.0",
-"lizurl": "https://creativecommons.org/licenses/by/3.0",
+"lizurl": "https://creativecommons.org/licenses/by/3.0/",
 "seite": "https://commons.wikimedia.org/wiki/File:Polar_bears_in_Alaska.webm",
 "titel": "Polar bears in Alaska",
 "von": "Kiliii Yuyan"
 },
+"elch": {
+"liz": "CC BY 3.0",
+"lizurl": "https://creativecommons.org/licenses/by/3.0/",
+"seite": "https://commons.wikimedia.org/wiki/File:2023-02-17_ZOO_LJUBLJANA_-_Alces_alces_5.webm",
+"titel": "2023-02-17 ZOO LJUBLJANA - Alces alces 5",
+"von": "NaIzletuSi ™"
+},
 "elefant": {
 "liz": "CC BY 2.0",
-"lizurl": "https://creativecommons.org/licenses/by/2.0",
+"lizurl": "https://creativecommons.org/licenses/by/2.0/",
 "seite": "https://commons.wikimedia.org/wiki/File:Elephants_at_Naibosho_Conservancy%2C_Kenya.webm",
 "titel": "Elephants at Naibosho Conservancy, Kenya",
 "von": "Regina Hart"
 },
+"flamingo": {
+"liz": "CC BY-SA 4.0",
+"lizurl": "https://creativecommons.org/licenses/by-sa/4.0/",
+"seite": "https://commons.wikimedia.org/wiki/File:Greater_flamingos.webm",
+"titel": "Greater flamingos",
+"von": "Altes"
+},
+"gepard": {
+"liz": "CC BY-SA 3.0",
+"lizurl": "https://creativecommons.org/licenses/by-sa/3.0/",
+"seite": "https://commons.wikimedia.org/wiki/File:Cheetahs_%28Acinonyx_jubatus%29.webm",
+"titel": "Cheetahs (Acinonyx jubatus)",
+"von": "The Nature Box"
+},
 "giraffe": {
 "liz": "CC BY 3.0",
-"lizurl": "https://creativecommons.org/licenses/by/3.0",
+"lizurl": "https://creativecommons.org/licenses/by/3.0/",
 "seite": "https://commons.wikimedia.org/wiki/File:Giraffe_eating_leaves.webm",
 "titel": "Giraffe eating leaves",
 "von": "Lennart Hessel"
 },
+"gorilla": {
+"liz": "CC BY 3.0",
+"lizurl": "https://creativecommons.org/licenses/by/3.0/",
+"seite": "https://commons.wikimedia.org/wiki/File:Mountain_gorilla_%28Gorilla_beringei_beringei%29_climbing_a_tree.webm",
+"titel": "Mountain gorilla (Gorilla beringei beringei) climbing a tree",
+"von": "Bettina May"
+},
+"jaguar": {
+"liz": "CC BY-SA 2.0",
+"lizurl": "https://creativecommons.org/licenses/by-sa/2.0/",
+"seite": "https://commons.wikimedia.org/wiki/File:Pantanal_Jaguar_%28Panthera_onca%29.webm",
+"titel": "Pantanal Jaguar (Panthera onca)",
+"von": "Gregory \"Slobirdr\" Smith"
+},
 "kaenguru": {
 "liz": "CC BY-SA 4.0",
-"lizurl": "https://creativecommons.org/licenses/by-sa/4.0",
+"lizurl": "https://creativecommons.org/licenses/by-sa/4.0/",
 "seite": "https://commons.wikimedia.org/wiki/File:Rotes_Riesenk%C3%A4nguru_%28Zoo_Dresden%29_%2823%29.webm",
 "titel": "Rotes Riesenkänguru (Zoo Dresden) (23)",
 "von": "Fiver, der Hellseher"
 },
+"kaffee": {
+"liz": "CC BY-SA 4.0",
+"lizurl": "https://creativecommons.org/licenses/by-sa/4.0/",
+"seite": "https://commons.wikimedia.org/wiki/File:A_man_pours_Arabic_coffee.ogv",
+"titel": "A man pours Arabic coffee",
+"von": "Sarah Canbel"
+},
+"kerze": {
+"liz": "CC BY-SA 4.0",
+"lizurl": "https://creativecommons.org/licenses/by-sa/4.0/",
+"seite": "https://commons.wikimedia.org/wiki/File:027_Lighting_And_Blowing_Of_A_Candle_%28Slow_Motion%29_Video_By_Giles_Laurent.webm",
+"titel": "027 Lighting And Blowing Of A Candle (Slow Motion) Video By Giles Laurent",
+"von": "Giles Laurent"
+},
 "koala": {
 "liz": "CC BY 3.0",
-"lizurl": "https://creativecommons.org/licenses/by/3.0",
+"lizurl": "https://creativecommons.org/licenses/by/3.0/",
 "seite": "https://commons.wikimedia.org/wiki/File:Koala_in_motion.webm",
 "titel": "Koala in motion",
 "von": "CharlieBarbarossa"
 },
+"komodo": {
+"liz": "CC BY-SA 3.0",
+"lizurl": "https://creativecommons.org/licenses/by-sa/3.0/",
+"seite": "https://commons.wikimedia.org/wiki/File:Komodo_Dragon.webm",
+"titel": "Komodo Dragon",
+"von": "Joseolgon"
+},
+"leopard": {
+"liz": "CC BY-SA 2.0",
+"lizurl": "https://creativecommons.org/licenses/by-sa/2.0/",
+"seite": "https://commons.wikimedia.org/wiki/File:Leopard_%28Panthera_pardus%29_female_resting_in_a_tree_....webm",
+"titel": "Leopard (Panthera pardus) female resting in a tree ...",
+"von": "Bernard DUPONT"
+},
 "loewe": {
 "liz": "CC BY-SA 2.0",
-"lizurl": "https://creativecommons.org/licenses/by-sa/2.0",
+"lizurl": "https://creativecommons.org/licenses/by-sa/2.0/",
 "seite": "https://commons.wikimedia.org/wiki/File:Lions_%28Panthera_leo%29_on_the_move_....webm",
 "titel": "Lions (Panthera leo) on the move ...",
 "von": "Bernard DUPONT"
 },
+"moor": {
+"liz": "CC0",
+"lizurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+"seite": "https://commons.wikimedia.org/wiki/File:Drone_video_of_Kakerdaja_bog_in_Estonia_%28september_2021%29.webm",
+"titel": "Drone video of Kakerdaja bog in Estonia (september 2021)",
+"von": "Sillerkiil"
+},
+"murmeltier": {
+"liz": "CC BY 4.0",
+"lizurl": "https://creativecommons.org/licenses/by/4.0/",
+"seite": "https://commons.wikimedia.org/wiki/File:Marmot_eating.webm",
+"titel": "Marmot eating",
+"von": "Marcel Zurreck"
+},
+"okapi": {
+"liz": "CC BY-SA 3.0",
+"lizurl": "https://creativecommons.org/licenses/by-sa/3.0/",
+"seite": "https://commons.wikimedia.org/wiki/File:Okapia_johnstoni_at_the_Bronx_Zoo_01.ogv",
+"titel": "Okapia johnstoni at the Bronx Zoo 01",
+"von": "Postdlf"
+},
+"panamakanal": {
+"liz": "CC BY-SA 3.0",
+"lizurl": "https://creativecommons.org/licenses/by-sa/3.0/",
+"seite": "https://commons.wikimedia.org/wiki/File:Miraflores_Locks_Panama_Canal_24h_time_lapse_-_small.webm",
+"titel": "Miraflores Locks Panama Canal 24h time lapse - small",
+"von": "Uwebart"
+},
 "panda": {
 "liz": "CC BY 2.0",
-"lizurl": "https://creativecommons.org/licenses/by/2.0",
+"lizurl": "https://creativecommons.org/licenses/by/2.0/",
 "seite": "https://commons.wikimedia.org/wiki/File:Giant_panda_%28Ailuropoda_melanoleuca%29_in_a_zoo.webm",
 "titel": "Giant panda (Ailuropoda melanoleuca) in a zoo",
 "von": "Brian Gratwicke"
 },
+"robbe": {
+"liz": "CC BY-SA 2.0",
+"lizurl": "https://creativecommons.org/licenses/by-sa/2.0/",
+"seite": "https://commons.wikimedia.org/wiki/File:Harbor_seals_%28Phoca_vitulina%29.webm",
+"titel": "Harbor seals (Phoca vitulina)",
+"von": "The Lamb Family"
+},
+"schimpanse": {
+"liz": "CC BY 3.0",
+"lizurl": "https://creativecommons.org/licenses/by/3.0/",
+"seite": "https://commons.wikimedia.org/wiki/File:2023-08-18_ZOO_LJUBLJANA_-_Pan_troglodytes_2.webm",
+"titel": "2023-08-18 ZOO LJUBLJANA - Pan troglodytes 2",
+"von": "NaIzletuSi ™"
+},
+"schmetterling": {
+"liz": "Public domain",
+"lizurl": "",
+"seite": "https://commons.wikimedia.org/wiki/File:Monarch_%28Danaus_plexippus%29.webm",
+"titel": "Monarch (Danaus plexippus)",
+"von": "U.S. Fish and Wildlife Service, National Conservation Training Center (USFWS/NCTC)"
+},
+"storch": {
+"liz": "CC BY 2.0",
+"lizurl": "https://creativecommons.org/licenses/by/2.0/",
+"seite": "https://commons.wikimedia.org/wiki/File:Storks_on_migration._Ciconia_ciconia_%281%29_video.webm",
+"titel": "Storks on migration. Ciconia ciconia (1) video",
+"von": "gails_pictures"
+},
+"tango": {
+"liz": "CC BY-SA 3.0",
+"lizurl": "https://creativecommons.org/licenses/by-sa/3.0/",
+"seite": "https://commons.wikimedia.org/wiki/File:Tango_in_Bruxelles_Vincent_Maryline.ogv",
+"titel": "Tango in Bruxelles Vincent Maryline",
+"von": "Photosbal"
+},
 "tiger": {
 "liz": "CC BY-SA 3.0",
-"lizurl": "https://creativecommons.org/licenses/by-sa/3.0",
+"lizurl": "https://creativecommons.org/licenses/by-sa/3.0/",
 "seite": "https://commons.wikimedia.org/wiki/File:Siberian_tiger_%28Panthera_tigris_altaica%29.webm",
 "titel": "Siberian tiger (Panthera tigris altaica)",
 "von": "The Nature Box"
+},
+"victoria": {
+"liz": "CC BY-SA 4.0",
+"lizurl": "https://creativecommons.org/licenses/by-sa/4.0/",
+"seite": "https://commons.wikimedia.org/wiki/File:Victoria_Falls_2019_8.webm",
+"titel": "Victoria Falls 2019 8",
+"von": "Nesnad"
+},
+"vulkan": {
+"liz": "CC BY-SA 4.0",
+"lizurl": "https://creativecommons.org/licenses/by-sa/4.0/",
+"seite": "https://commons.wikimedia.org/wiki/File:007_Volcano_eruption_of_Litli-Hr%C3%BAtur_in_Iceland_in_2023_Video_by_Giles_Laurent.webm",
+"titel": "007 Volcano eruption of Litli-Hrútur in Iceland in 2023 Video by Giles Laurent",
+"von": "Giles Laurent"
+},
+"wal": {
+"liz": "CC BY-SA 4.0",
+"lizurl": "https://creativecommons.org/licenses/by-sa/4.0/",
+"seite": "https://commons.wikimedia.org/wiki/File:032_Humpback_whale_lobtailing_in_slow_motion_Video_by_Giles_Laurent.webm",
+"titel": "032 Humpback whale lobtailing in slow motion Video by Giles Laurent",
+"von": "Giles Laurent"
+},
+"walhai": {
+"liz": "CC BY 3.0",
+"lizurl": "https://creativecommons.org/licenses/by/3.0/",
+"seite": "https://commons.wikimedia.org/wiki/File:Whale_shark_in_the_Maldives-lLbhHx5bZf0.webm",
+"titel": "Whale shark in the Maldives-lLbhHx5bZf0",
+"von": "rojdhib"
+},
+"yasur": {
+"liz": "CC BY 3.0",
+"lizurl": "https://creativecommons.org/licenses/by/3.0/",
+"seite": "https://commons.wikimedia.org/wiki/File:Morgengrauen_am_Yasur_Vulkan.webm",
+"titel": "Morgengrauen am Yasur Vulkan",
+"von": "roland lubiger"
 }
 }
