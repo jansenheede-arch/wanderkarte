@@ -1,4 +1,11 @@
 {
+"asienelefant": {
+"liz": "CC BY-SA 3.0",
+"lizurl": "https://creativecommons.org/licenses/by-sa/3.0/",
+"seite": "https://commons.wikimedia.org/wiki/File:Junge_asiatische_Elefantenbullen_im_Zoo_Heidelberg%2C_2018.webm",
+"titel": "Junge asiatische Elefantenbullen im Zoo Heidelberg, 2018",
+"von": "Corinna Müller"
+},
 "baer": {
 "liz": "Public domain",
 "lizurl": "",
@@ -19,6 +26,27 @@
 "seite": "https://commons.wikimedia.org/wiki/File:Eurasian_beaver_%28Castor_fiber%29_in_the_wild.webm",
 "titel": "Eurasian beaver (Castor fiber) in the wild",
 "von": "Lubo Ondrasko"
+},
+"bienenelfe": {
+"liz": "CC BY 2.0",
+"lizurl": "https://creativecommons.org/licenses/by/2.0/",
+"seite": "https://commons.wikimedia.org/wiki/File:Bee_Hummingbird_Mellisuga_helenae_._Preening_video.webm",
+"titel": "Bee Hummingbird Mellisuga helenae . Preening video",
+"von": "gails_pictures"
+},
+"bison": {
+"liz": "CC BY 3.0",
+"lizurl": "https://creativecommons.org/licenses/by/3.0/",
+"seite": "https://commons.wikimedia.org/wiki/File:Bison_crossing_Yellowstone_River.webm",
+"titel": "Bison crossing Yellowstone River",
+"von": "PapaJohn"
+},
+"brot": {
+"liz": "CC BY 3.0",
+"lizurl": "https://creativecommons.org/licenses/by/3.0/",
+"seite": "https://commons.wikimedia.org/wiki/File:Baking_the_Best_Persian_Bread_in_a_Traditional_Oven_-_Iranian_Bakeries.webm",
+"titel": "Baking the Best Persian Bread in a Traditional Oven - Iranian Bakeries",
+"von": "Street Food Tourists"
 },
 "delfin": {
 "liz": "CC BY-SA 4.0",
@@ -47,6 +75,20 @@
 "seite": "https://commons.wikimedia.org/wiki/File:Elephants_at_Naibosho_Conservancy%2C_Kenya.webm",
 "titel": "Elephants at Naibosho Conservancy, Kenya",
 "von": "Regina Hart"
+},
+"erde": {
+"liz": "Public domain",
+"lizurl": "",
+"seite": "https://commons.wikimedia.org/wiki/File:Earth_Views_from_the_International_Space_Station.webm",
+"titel": "Earth Views from the International Space Station",
+"von": "NASA"
+},
+"everest": {
+"liz": "CC BY 3.0",
+"lizurl": "https://creativecommons.org/licenses/by/3.0/",
+"seite": "https://commons.wikimedia.org/wiki/File:The_Himalayan_-_Mt.Everest_Base_Camp_trek_HD_Time_Lapse.webm",
+"titel": "The Himalayan - Mt.Everest Base Camp trek HD Time Lapse",
+"von": "Amit Haware"
 },
 "flamingo": {
 "liz": "CC BY-SA 4.0",
@@ -111,12 +153,33 @@
 "titel": "Koala in motion",
 "von": "CharlieBarbarossa"
 },
+"kolibri": {
+"liz": "CC BY-SA 2.0",
+"lizurl": "https://creativecommons.org/licenses/by-sa/2.0/",
+"seite": "https://commons.wikimedia.org/wiki/File:Ruby-throated_hummingbird_%28Archilochus_colubris%29_feeding.webm",
+"titel": "Ruby-throated hummingbird (Archilochus colubris) feeding",
+"von": "Eric Kilby"
+},
 "komodo": {
 "liz": "CC BY-SA 3.0",
 "lizurl": "https://creativecommons.org/licenses/by-sa/3.0/",
 "seite": "https://commons.wikimedia.org/wiki/File:Komodo_Dragon.webm",
 "titel": "Komodo Dragon",
 "von": "Joseolgon"
+},
+"landschildkroete": {
+"liz": "CC BY-SA 2.0",
+"lizurl": "https://creativecommons.org/licenses/by-sa/2.0/",
+"seite": "https://commons.wikimedia.org/wiki/File:Monster_tortoise_of_galapagos_video.webm",
+"titel": "Monster tortoise of galapagos video",
+"von": "pantxorama"
+},
+"lemur": {
+"liz": "CC BY-SA 4.0",
+"lizurl": "https://creativecommons.org/licenses/by-sa/4.0/",
+"seite": "https://commons.wikimedia.org/wiki/File:Katta_%28Tierpark_Hellabrunn%29.webm",
+"titel": "Katta (Tierpark Hellabrunn)",
+"von": "Fiver, der Hellseher"
 },
 "leopard": {
 "liz": "CC BY-SA 2.0",
@@ -131,6 +194,13 @@
 "seite": "https://commons.wikimedia.org/wiki/File:Lions_%28Panthera_leo%29_on_the_move_....webm",
 "titel": "Lions (Panthera leo) on the move ...",
 "von": "Bernard DUPONT"
+},
+"luchs": {
+"liz": "CC BY 2.0",
+"lizurl": "https://creativecommons.org/licenses/by/2.0/",
+"seite": "https://commons.wikimedia.org/wiki/File:Eurasian_lynx_in_Lincoln_Park_Zoo%2C_Chicago.webm",
+"titel": "Eurasian lynx in Lincoln Park Zoo, Chicago",
+"von": "6034694810"
 },
 "moor": {
 "liz": "CC0",
@@ -153,6 +223,13 @@
 "titel": "Okapia johnstoni at the Bronx Zoo 01",
 "von": "Postdlf"
 },
+"oldfaithful": {
+"liz": "CC BY-SA 3.0",
+"lizurl": "https://creativecommons.org/licenses/by-sa/3.0/",
+"seite": "https://commons.wikimedia.org/wiki/File:Old_Faithful.webm",
+"titel": "Old Faithful",
+"von": "Dschwen"
+},
 "panamakanal": {
 "liz": "CC BY-SA 3.0",
 "lizurl": "https://creativecommons.org/licenses/by-sa/3.0/",
@@ -167,12 +244,26 @@
 "titel": "Giant panda (Ailuropoda melanoleuca) in a zoo",
 "von": "Brian Gratwicke"
 },
+"rentier": {
+"liz": "Public domain",
+"lizurl": "",
+"seite": "https://commons.wikimedia.org/wiki/File:Porcupine_caribou_%28Rangifer_tarandus_granti%29_in_Alaska.ogv",
+"titel": "Porcupine caribou (Rangifer tarandus granti) in Alaska",
+"von": "U.S. Fish and Wildlife Service National Conservation Training Center"
+},
 "robbe": {
 "liz": "CC BY-SA 2.0",
 "lizurl": "https://creativecommons.org/licenses/by-sa/2.0/",
 "seite": "https://commons.wikimedia.org/wiki/File:Harbor_seals_%28Phoca_vitulina%29.webm",
 "titel": "Harbor seals (Phoca vitulina)",
 "von": "The Lamb Family"
+},
+"schildkroete": {
+"liz": "CC BY-SA 3.0",
+"lizurl": "https://creativecommons.org/licenses/by-sa/3.0/",
+"seite": "https://commons.wikimedia.org/wiki/File:Sea_Turtle.ogv",
+"titel": "Sea Turtle",
+"von": "Roger Balestra"
 },
 "schimpanse": {
 "liz": "CC BY 3.0",
@@ -243,5 +334,12 @@
 "seite": "https://commons.wikimedia.org/wiki/File:Morgengrauen_am_Yasur_Vulkan.webm",
 "titel": "Morgengrauen am Yasur Vulkan",
 "von": "roland lubiger"
+},
+"zebra": {
+"liz": "CC BY-SA 2.0",
+"lizurl": "https://creativecommons.org/licenses/by-sa/2.0/",
+"seite": "https://commons.wikimedia.org/wiki/File:Plains_Zebra_%28Equus_quagga_burchellii%29_coming_to_drink_....webm",
+"titel": "Plains Zebra (Equus quagga burchellii) coming to drink ...",
+"von": "Bernard DUPONT"
 }
 }
