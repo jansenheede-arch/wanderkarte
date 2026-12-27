@@ -108,3 +108,9 @@ footer a{padding:.5rem 0}
   .liste .gross h3{font-size:2.5rem}
 }
 @media(prefers-reduced-motion:reduce){#neu.dreht svg{animation:none;opacity:.4}}
+.gesperrt #reiter,.gesperrt #neu{display:none}
+#tuer{max-width:24rem;margin:3rem auto;display:grid;gap:.6rem}
+#tuer input{font:inherit;color:inherit;background:var(--blatt);border:1px solid var(--leise);border-radius:.4rem;padding:.7rem;min-height:3rem}
+#tuer input[hidden]{display:none}
+#tuer p{margin:0;min-height:1.45em;font-weight:600}
+#tuer .taste{border:0}

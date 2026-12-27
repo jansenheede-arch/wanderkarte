@@ -26,11 +26,11 @@ Quellen: Natural Earth / world-atlas, world-countries (ODbL), Unicode CLDR; Bibl
 
 ## Nachrichten
 
-Eigenständige Web-App im Ordner `nachrichten/`: https://jansenheede-arch.github.io/wanderkarte/nachrichten/
+Private Web-App mit Passwort im Ordner `nachrichten/`: https://jansenheede-arch.github.io/wanderkarte/nachrichten/
 
 Das Wichtigste der letzten 24 Stunden aus Emsland, Deutschland, Russland, Indien, Südkorea, China und Amerika: gemischt oder je Land, als Sendung mit höchstens 15 Minuten, dazu TV-Videos, Zeitungen und Zeitschriften nach Land und Rubrik sowie Sport.
 
-`.github/workflows/nachrichten.yml` sammelt stündlich (`nachrichten/build/sammeln.mjs`), übersetzt Englisches mit Opus-MT ins Deutsche und legt das Ergebnis im Zweig `nachrichten-daten` ab. Das läuft erst, wenn die Datei auf `main` liegt. Quellen ändern: `nachrichten/build/quellen.mjs`. Nach Änderungen an der App `V` in `nachrichten/sw.js` erhöhen.
+`.github/workflows/nachrichten.yml` sammelt stündlich (`nachrichten/build/sammeln.mjs`), übersetzt Englisches mit Opus-MT ins Deutsche und legt das Ergebnis verschlüsselt im Zweig `nachrichten-daten` ab. Das Passwort (mindestens 12 Zeichen) steht nur im Actions-Secret `NACHRICHTEN_PASSWORT`; ohne das Secret wird nichts abgelegt. Das läuft erst, wenn die Datei auf `main` liegt. Quellen ändern: `nachrichten/build/quellen.mjs`. Nach Änderungen an der App `V` in `nachrichten/sw.js` erhöhen.
 
 Daten Paddsööker: © OpenStreetMap-Mitwirkende, waymarkedtrails.org, BRouter, FOSSGIS-OSRM, Nominatim, Wikipedia.
 

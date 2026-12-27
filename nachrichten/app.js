@@ -1,5 +1,5 @@
 'use strict';
-const DATEN = 'https://raw.githubusercontent.com/jansenheede-arch/wanderkarte/nachrichten-daten/nachrichten.json';
+const DATEN = 'https://raw.githubusercontent.com/jansenheede-arch/wanderkarte/nachrichten-daten/nachrichten.enc.json';
 const LAENDER = { emsland: 'Emsland', deutschland: 'Deutschland', russland: 'Russland', indien: 'Indien', suedkorea: 'Südkorea', china: 'China', usa: 'Amerika' };
 const LNAMEN = { ...LAENDER, welt: 'Welt', sport: 'Sport', '': 'Überblick' };
 const RUBRIKEN = ['Politik', 'Wirtschaft', 'Panorama', 'Kultur', 'Wissen', 'Sport'];
@@ -10,7 +10,8 @@ const uhr = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2,
 const SVG = p => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>`;
 const I = { play: SVG('M8 5v14l11-7z'), pause: SVG('M8 5v14M16 5v14'), weiter: SVG('M6 5l9 7-9 7zM18 5v14'), zurueck: SVG('M18 5l-9 7 9 7zM6 5v14'), zu: SVG('M6 6l12 12M18 6 6 18'), ton: SVG('M4 9v6h4l5 4V5L8 9zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11') };
 
-let daten = null, ladefehler = false;
+let daten = null, ladefehler = false, passwort = '', gesperrt = '';
+try { passwort = localStorage.getItem('nachrichten-passwort') || ''; } catch {}
 let z = { b: 'heute', land: '', rubrik: '', art: 'zeitung' };
 try { z = { ...z, ...JSON.parse(localStorage.getItem('nachrichten-ansicht') || '{}') }; } catch {}
 
@@ -82,6 +83,8 @@ function baueSendung() {
 }
 function zeichne() {
   document.querySelectorAll('#reiter button').forEach(b => b.dataset.b === z.b ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+  document.body.classList.toggle('gesperrt', !!gesperrt);
+  if (gesperrt) { $('#stand').textContent = 'Privat'; inhalt.innerHTML = `<form id="tuer"><h2>Diese App ist privat</h2><label for="pw">Passwort</label><input type="text" name="username" value="Nachrichten" autocomplete="username" hidden><input id="pw" type="password" autocomplete="current-password" required><p role="alert">${esc(gesperrt === 'falsch' ? 'Das Passwort stimmt nicht.' : '')}</p><button class="taste haupt">Öffnen</button></form>`; return; }
   if (!daten) { inhalt.innerHTML = ladefehler ? leer('Die Nachrichten konnten nicht geladen werden. Prüfe die Internetverbindung und tippe oben rechts auf „Neu laden“.') : ''; $('#stand').textContent = ladefehler ? 'Keine Verbindung' : 'Lädt …'; return; }
   const alt = Date.now() - daten.stand > 4 * 36e5;
   $('#stand').textContent = `Letzte 24 Stunden · aktualisiert ${vor(daten.stand)}${alt ? ' (älter als üblich)' : ''}`;
@@ -89,8 +92,12 @@ function zeichne() {
   try { localStorage.setItem('nachrichten-ansicht', JSON.stringify(z)); } catch {}
 }
 async function lade() {
+  if (!passwort) { gesperrt = 'offen'; zeichne(); return; }
   $('#neu').classList.add('dreht');
-  try { const r = await fetch(DATEN, { cache: 'no-cache' }); if (!r.ok) throw 0; daten = await r.json(); ladefehler = false; } catch { ladefehler = true; }
+  let paket = null;
+  try { const r = await fetch(DATEN, { cache: 'no-cache' }); if (!r.ok) throw 0; paket = await r.json(); ladefehler = false; } catch { ladefehler = true; }
+  if (paket) try { daten = await Tresor.auf(paket, passwort); gesperrt = ''; try { localStorage.setItem('nachrichten-passwort', passwort); } catch {} }
+    catch { passwort = ''; daten = null; gesperrt = 'falsch'; try { localStorage.removeItem('nachrichten-passwort'); } catch {} }
   $('#neu').classList.remove('dreht'); zeichne();
 }
 
@@ -165,6 +172,7 @@ function schliesse() { spieler.close(); }
 spieler.addEventListener('close', () => { stille(); clearInterval(P?.takt); const f = $('#film'); if (f) { f.onerror = null; f.pause(); f.removeAttribute('src'); f.load(); } spieler.innerHTML = ''; });
 
 // ---------- Bedienung ----------
+document.addEventListener('submit', e => { e.preventDefault(); passwort = $('#pw').value; gesperrt = ''; zeichne(); lade(); });
 document.addEventListener('click', e => {
   const k = e.target.closest('button'); if (e.target === lesen) lesen.close(); if (!k) return;
   const d = k.dataset;
@@ -191,7 +199,7 @@ document.addEventListener('keydown', e => {
   }
   if (best) { e.preventDefault(); best.focus(); best.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
 });
-document.addEventListener('visibilitychange', () => { if (!document.hidden && !spieler.open && !lesen.open && (!daten || Date.now() - daten.stand > 36e5)) lade(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && passwort && !spieler.open && !lesen.open && (!daten || Date.now() - daten.stand > 36e5)) lade(); });
 if ('speechSynthesis' in window) speechSynthesis.getVoices();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 zeichne(); lade();

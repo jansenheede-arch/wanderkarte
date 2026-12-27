@@ -1,10 +1,15 @@
-// Holt Meldungen und Videos, übersetzt Englisches ins Deutsche und schreibt aus/nachrichten.json
+// Holt Meldungen und Videos, übersetzt Englisches ins Deutsche und schreibt aus/nachrichten.enc.json,
+// verschlüsselt mit NACHRICHTEN_PASSWORT. Ohne Passwort wird nichts gespeichert.
 // Aufruf: node sammeln.mjs [--ohne-uebersetzung]
 import { mkdir, writeFile } from 'node:fs/promises';
 import { XMLParser } from 'fast-xml-parser';
 import { QUELLEN, VIDEO_THEMEN, VIDEO_SPORT, VIDEO_SUCHE } from './quellen.mjs';
+import '../tresor.js';
 import { TAG, landAus, rubrikAus, klartext, kurz, saetze, zeit, kennung, gewichten, videoPasst } from './logik.mjs';
 
+const PASSWORT = process.env.NACHRICHTEN_PASSWORT || '';
+if (PASSWORT && PASSWORT.length < 12) { console.error('NACHRICHTEN_PASSWORT muss mindestens 12 Zeichen haben.'); process.exit(1); }
+if (!PASSWORT && process.env.PFLICHT === 'true') { console.error('Das Secret NACHRICHTEN_PASSWORT fehlt. Unverschlüsselt wird nichts abgelegt.'); process.exit(1); }
 const JETZT = Date.now(), JE_FEED = 12, KOPF = { 'User-Agent': 'Mozilla/5.0 (compatible; RSS-Leser)' };
 const xml = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: '@', processEntities: false, parseTagValue: false });
 const liste = x => x == null ? [] : Array.isArray(x) ? x : [x];
@@ -25,7 +30,7 @@ async function parallel(aufgaben, n) {
 
 // Vorige Ausgabe: spart Übersetzungen und überbrückt Ausfälle einzelner Quellen
 let alt = { artikel: [], videos: [] };
-if (process.env.ALTE_DATEN) try { alt = await (await holen(process.env.ALTE_DATEN)).json(); } catch (e) { console.log('Keine vorige Ausgabe:', e.message); }
+if (PASSWORT && process.env.ALTE_DATEN) try { alt = await Tresor.auf(await (await holen(process.env.ALTE_DATEN)).json(), PASSWORT); } catch (e) { console.log('Keine vorige Ausgabe:', e.message); }
 const altNachId = new Map(alt.artikel.map(a => [a.id, a]));
 
 const artikel = new Map(), status = [];
@@ -119,7 +124,7 @@ if (!process.argv.includes('--ohne-uebersetzung') && fremd.length) {
       const t = await deutsch(a.t), x = a.x ? await deutsch(a.x) : '';
       if (!t) throw new Error('leer');
       Object.assign(a, { ot: a.t, ox: a.x, t, x }); neu++;
-    } catch (e) { a.weg = 1; console.log('Übersetzung fehlgeschlagen:', a.t, e.message); }
+    } catch (e) { a.weg = 1; console.log('Übersetzung fehlgeschlagen:', a.q, e.message); }
   }
 }
 
@@ -134,5 +139,7 @@ console.log('Meldungen je Land:', Object.fromEntries(Object.entries(Object.group
 console.log('Videos je Land:', Object.fromEntries(Object.entries(Object.groupBy(aus.videos, a => a.l)).map(([k, v]) => [k, v.length])));
 console.log('Neu übersetzt:', neu, 'Dauer s:', Math.round((Date.now() - JETZT) / 1000));
 if (fertig.length < 20) { console.error('Zu wenige Meldungen, Ausgabe wird nicht ersetzt.'); process.exit(1); }
-await mkdir('aus', { recursive: true });
-await writeFile('aus/nachrichten.json', JSON.stringify(aus));
+if (PASSWORT) {
+  await mkdir('aus', { recursive: true });
+  await writeFile('aus/nachrichten.enc.json', JSON.stringify(await Tresor.zu(aus, PASSWORT)));
+} else console.log('Kein Passwort gesetzt: nichts gespeichert.');
