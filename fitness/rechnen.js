@@ -7,7 +7,7 @@ const grundumsatz = (g, kg, cm, alter) => 10 * kg + 6.25 * cm - 5 * alter + (g =
 
 /* Aus Profil und aktuellem Gewicht wird der Tagesplan. */
 function tagesplan(p, kg, jahr) {
-  const alter = jahr - p.jahrgang, bmr = grundumsatz(p.geschlecht, kg, p.groesse, alter), bedarf = bmr * p.alltag;
+  const alter = jahr - p.jahrgang, bmr = grundumsatz(p.geschlecht, kg, p.groesse, alter), bedarf = bmr * p.alltag + (p.bedarfPlus || 0);
   const b = bmi(kg, p.groesse), hinweise = [];
   let ziel = p.ziel, delta = 0;
   if (ziel === 'ab' && alter < 18) { ziel = 'halt'; hinweise.push('Unter 18 rechnet Flott kein Kaloriendefizit. Sprich beim Abnehmen bitte mit deiner Kinder- oder Hausarztpraxis.'); }
@@ -48,24 +48,30 @@ function sportKcal(akt, stufe, min, kg, km, hm) {
   return Math.round(k);
 }
 
-/* Trainingsplan aus Ort, Tagen, Erfahrung und Ziel. */
-function trainingsplan(p, uebungen) {
+/* Trainingsplan aus Ort, Tagen, Erfahrung, Zeit und Schwerpunkten. H = Funktionen aus coach.js */
+function trainingsplan(p, uebungen, H) {
   const T = {
     'Ganzkörper A': 'knie druckH zugH huefte2 seit rumpf', 'Ganzkörper B': 'huefte druckV zugV knie2 druckH2 rumpf2', 'Ganzkörper C': 'knie2 druckH zugH2 huefte hinten rumpf3',
     'Oberkörper A': 'druckH zugH druckV zugV bizeps trizeps', 'Oberkörper B': 'druckH2 zugV2 zugH2 seit hinten trizeps', 'Unterkörper A': 'knie huefte2 knie2 waden rumpf kondi', 'Unterkörper B': 'huefte knie2 huefte2 waden rumpf2 rumpf3',
     'Drücken': 'druckH druckV druckH2 seit brust trizeps', 'Ziehen': 'zugV zugH hinten zugH2 bizeps rumpf', 'Beine': 'knie huefte knie2 huefte2 waden rumpf2'
   };
-  const G = 'Ganzkörper ', O = 'Oberkörper ', U = 'Unterkörper ';
+  const G = 'Ganzkörper ', O = 'Oberkörper ', U = 'Unterkörper ', fokus = p.fokus || [], aus = p.auslassen || [], ohne = p.ohne || [], min = p.dauer || 60;
   const tage = { 1: [G + 'A'], 2: [G + 'A', G + 'B'], 3: [G + 'A', G + 'B', G + 'C'], 4: [O + 'A', U + 'A', O + 'B', U + 'B'], 5: [O + 'A', U + 'A', 'Drücken', 'Ziehen', 'Beine'], 6: ['Drücken', 'Ziehen', 'Beine', 'Drücken', 'Ziehen', 'Beine'] }[p.tage];
   const zuhause = p.geraete === 'hantel' ? 'K' : 'H';
   return tage.map((name, i) => {
-    const ort = p.ort === 'studio' ? 'S' : p.ort === 'zuhause' ? zuhause : i % 2 ? zuhause : 'S';
-    const u = [];
+    const ort = p.ort === 'studio' ? 'S' : p.ort === 'zuhause' ? zuhause : i % 2 ? zuhause : 'S', u = [];
+    const frei = uebungen.filter(x => x.ort.includes(ort) && !ohne.includes(x.id) && !aus.includes(H.gruppeVon(x.m)));
     for (const m of T[name].split(' ')) {
-      const e = uebungen.find(x => x.muster === m && x.ort.includes(ort)) || uebungen.find(x => x.muster === m.replace(/\d$/, '') && x.ort.includes(ort));
-      if (e && !u.some(x => x.id === e.id)) u.push({ id: e.id, s: p.erfahrung === 'neu' ? 2 : p.erfahrung === 'fit' ? 4 : 3, r: e.e === 's' ? (p.erfahrung === 'neu' ? 25 : 40) : e.kg ? (p.ziel === 'zu' ? 8 : 10) : 12 });
+      const e = frei.find(x => x.muster === m) || frei.find(x => H.HALB(x.muster) === H.HALB(m) && !u.some(y => y.id === x.id));
+      if (!e || u.some(x => x.id === e.id)) continue;
+      const kraft = p.schwerpunkt === 'kraft' && /^(knie|huefte|druck|zug)/.test(m) && p.erfahrung !== 'neu', f = fokus.includes(H.gruppeVon(e.m)) ? 1 : 0;
+      u.push({ id: e.id, s: (p.erfahrung === 'neu' ? 2 : p.erfahrung === 'fit' ? 4 : 3) + f, r: e.e === 's' ? (p.erfahrung === 'neu' ? 25 : 40) : e.kg ? (kraft ? 5 : p.ziel === 'zu' ? 8 : 10) : 12, f });
     }
-    return { n: name, ort: ort === 'S' ? 'Studio' : 'Zu Hause', u };
+    // Auf die gewünschte Zeit kürzen: erst Sätze bei kleinen Übungen, dann ganze Übungen, betonte Muskeln zuletzt
+    const x = id => uebungen.find(y => y.id === id);
+    while (u.length > 2 && minuten({ u }, x, H) > min + 3) { const j = u.findLastIndex(y => !y.f && y.s > 2), k = u.findLastIndex(y => !y.f); if (j > 0) u[j].s--; else u.splice(k > 0 ? k : u.length - 1, 1); }
+    return { n: name, ort: ort === 'S' ? 'Studio' : 'Zu Hause', u: u.map(({ id, s, r }) => ({ id, s, r })) };
   });
 }
-if (typeof module !== 'undefined') module.exports = { bmi, kgBeiBmi, mindestKcal, grundumsatz, tagesplan, sportKcal, trainingsplan };
+const minuten = (e, x, H) => 4 + e.u.reduce((s, u) => { const y = x(u.id); return y ? s + 1.5 + u.s * .7 + (u.s - 1) * H.pauseFuer(y, u.r, u.s) / 60 : s; }, 0);
+if (typeof module !== 'undefined') module.exports = { bmi, kgBeiBmi, mindestKcal, grundumsatz, tagesplan, sportKcal, trainingsplan, minuten };

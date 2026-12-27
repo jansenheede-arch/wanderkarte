@@ -1,6 +1,6 @@
 // Flott offline: Netz zuerst, sonst Zwischenspeicher. Räumt nur eigene Speicher auf. Nach Änderungen V hochzählen.
-const V = 'flott-v1';
-const DATEIEN = ['./', 'index.html', 'impressum.html', 'style.css', 'daten.js', 'rechnen.js', 'app.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'vendor/zxing-reader.js', 'vendor/zxing_reader.wasm', ...['400', '500', '700', 'condensed-600', 'condensed-700'].map(s => `vendor/barlow-${s}.woff2`)];
+const V = 'flott-v2';
+const DATEIEN = ['./', 'index.html', 'impressum.html', 'style.css', 'daten.js', 'rechnen.js', 'coach.js', 'app.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'vendor/zxing-reader.js', 'vendor/zxing_reader.wasm', ...['400', '500', '700', 'condensed-600', 'condensed-700'].map(s => `vendor/barlow-${s}.woff2`)];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(DATEIEN)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('flott-') && k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

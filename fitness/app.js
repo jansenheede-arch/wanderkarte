@@ -40,6 +40,7 @@ const gewichtAm = d => { const ds = Object.keys(Z.gewicht).sort(); let g = Z.gew
 const planAm = d => tagesplan(Z.profil, gewichtAm(d), vonYmd(d).getFullYear());
 const sportAm = d => lese(d).a.reduce((s, a) => s + a.k, 0);
 const zielAm = d => planAm(d).kcal + (Z.profil.sportZaehlt ? sportAm(d) : 0);
+const PLANHILFE = { gruppeVon, HALB, pauseFuer };
 const uebung = id => UEBUNGEN.find(u => u.id === id);
 const letzteSaetze = id => { for (const d of Object.keys(Z.tage).sort().reverse()) for (const a of [...lese(d).a].reverse()) { const x = (a.u || []).find(u => u.id === id); if (x && x.s.length) return { d, s: x.s }; } };
 
@@ -440,7 +441,7 @@ function startSeite() {
   $('#leiste').hidden = true; const f = folge(), s = f[schritt];
   let inhalt, titel = { ziel: 'Kalorien, Gewicht und Training an einem Ort', koerper: 'Ein paar Angaben zu dir', tempo: 'Dein Zielgewicht', alltag: 'Alltag und Essen', training: 'Dein Training', ergebnis: 'Dein Tagesziel' }[s], kopf = '';
   if (s === 'ergebnis') {
-    const p = tagesplan(neu, neu.gewicht, new Date().getFullYear()), pl = trainingsplan(neu, UEBUNGEN);
+    const p = tagesplan(neu, neu.gewicht, new Date().getFullYear()), pl = trainingsplan(neu, UEBUNGEN, PLANHILFE);
     kopf = `<p class="ergebnis zahl">${nf(p.kcal)} <small>kcal am Tag</small></p><p>${nf(p.c)} g Kohlenhydrate, ${nf(p.p)} g Eiweiß, ${nf(p.f)} g Fett</p>`;
     inhalt = `${p.wochen ? `<p style="margin-top:18px">Dein Körper braucht etwa ${nf(p.bedarf)} kcal am Tag. Mit diesem Ziel ${neu.ziel === 'ab' ? 'nimmst du ungefähr' : 'nimmst du ungefähr'} ${nf(Math.abs(p.jeWoche), 2)} kg je Woche ${neu.ziel === 'ab' ? 'ab' : 'zu'} und erreichst ${nf(neu.zielGewicht, 1)} kg in rund ${nf(Math.ceil(p.wochen))} Wochen.</p>` : `<p style="margin-top:18px">Damit hältst du dein Gewicht. Sport kommt oben drauf.</p>`}${p.hinweise.map(h => `<p class="hinweis">${h}</p>`).join('')}
     <h2 style="margin-top:26px">Dein Trainingsplan</h2><ul class="liste">${pl.map(e => `<li class="zeile"><span><b>${e.n}</b><small>${e.ort}, ${e.u.length} Übungen</small></span></li>`).join('')}</ul>
@@ -546,7 +547,7 @@ const F = {
   start: f => {
     if (folge()[schritt] === 'ergebnis') {
       const g = neu.gewicht, p = { ...neu, startGewicht: g, sportZaehlt: true, wasser: 2000, pause: 90 }; delete p.gewicht;
-      Z = LEER(); Z.profil = p; Z.gewicht[heute()] = g; Z.plan = trainingsplan(p, UEBUNGEN); tab = 'tagebuch'; tag = heute(); fertig(); scrollTo(0, 0); navigator.storage?.persist?.(); return;
+      Z = LEER(); Z.profil = p; Z.gewicht[heute()] = g; Z.plan = trainingsplan(p, UEBUNGEN, PLANHILFE); tab = 'tagebuch'; tag = heute(); fertig(); scrollTo(0, 0); navigator.storage?.persist?.(); return;
     }
     const s = folge()[schritt], d = daten(f), offen = { ziel: ['ziel'], koerper: ['geschlecht'], tempo: ['tempo'], alltag: ['alltag', 'makro'], training: ['ort', 'geraete', 'tage', 'erfahrung'] }[s].some(k => !d[k]);
     if (offen) return fehler(f, 'Bitte wähle überall eine Möglichkeit aus.');
@@ -561,7 +562,7 @@ const F = {
       if (s === 'ziel' && (P.ziel !== Z.profil.ziel || P.zielGewicht !== Z.profil.zielGewicht)) P.startGewicht = P.gewicht;
       if (s === 'koerper' && P.gewicht !== gewichtAm(heute())) Z.gewicht[heute()] = P.gewicht;
       if (s === 'koerper' && P.ziel === 'ab' && P.zielGewicht < kgBeiBmi(18.5, P.groesse)) P.zielGewicht = Math.ceil(kgBeiBmi(18.5, P.groesse) * 10) / 10;
-      if (s === 'training' && ['ort', 'geraete', 'tage', 'erfahrung'].some(k => P[k] !== Z.profil[k])) { Z.plan = trainingsplan(P, UEBUNGEN); Z.naechstes = 0; }
+      if (s === 'training' && ['ort', 'geraete', 'tage', 'erfahrung'].some(k => P[k] !== Z.profil[k])) { Z.plan = trainingsplan(P, UEBUNGEN, PLANHILFE); Z.naechstes = 0; }
     }
     delete P.gewicht; Z.profil = P; dlg.close(); fertig(); toast('Gespeichert');
   },

@@ -386,5 +386,5 @@ seitstuetz|Seitstütz|Bauch seitlich|SHK|s|0|rumpf2|Körper seitlich in einer Li
 deadbug|Dead Bug|Bauch|SHK|w|0|rumpf3|Rückenlage, gegengleich Arm und Bein strecken, unterer Rücken bleibt am Boden.
 climber|Bergsteiger|Bauch und Ausdauer|HK|s|0|kondi|In der Liegestützposition die Knie abwechselnd zügig zur Brust ziehen.
 burpee|Burpees|Ganzer Körper|H|w|0|kondi2|Hocke, Liegestützposition, zurück, Strecksprung. Leichter: ohne Sprung.
-`.trim().split('\n').map(z => { const [id, n, m, ort, e, kg, muster, tipp] = z.split('|'); return { id, n, m, ort, e, kg: kg === '1', muster, tipp }; });
+`.trim().split('\n').map(z => { const [id, n, m, ort, e, kg, muster, tipp] = z.split('|'); return { id, n, m, ort, e, kg: kg === '1', muster, tipp, ...(id === 'klimmzugmaschine' ? { hilfe: true } : {}) }; });
 if (typeof module !== 'undefined') module.exports = { LEBENSMITTEL, AKTIVITAETEN, UEBUNGEN };
