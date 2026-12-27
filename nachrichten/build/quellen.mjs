@@ -6,6 +6,10 @@
 // Nicht aufgenommen: russische Staatsmedien (RT, Sputnik, RIA, Iswestija, Rossijskaja Gaseta …),
 // deren Verbreitung in der EU verboten ist. Russland läuft über unabhängige Medien.
 
+import { readFileSync } from 'node:fs';
+// Alle 59 Tage kommt hier automatisch eine Quelle dazu (neue-quelle.mjs)
+const ZUSATZ = JSON.parse(readFileSync(new URL('./zusatz.json', import.meta.url), 'utf8')).aktiv;
+
 const google = suche => `https://news.google.com/rss/search?q=${encodeURIComponent(suche + ' when:1d')}&hl=de&gl=DE&ceid=DE:de`;
 
 export const QUELLEN = [
@@ -65,7 +69,7 @@ export const QUELLEN = [
   ['The Atlantic', 'usa', 'zeitschrift', 'en', { auto: 'https://www.theatlantic.com/feed/all/' }],
   ['The New Yorker', 'usa', 'zeitschrift', 'en', { auto: 'https://www.newyorker.com/feed/news' }],
   ['Presseschau USA', 'usa', 'zeitung', 'de', { auto: google('USA OR Washington OR "Weißes Haus"'), Sport: google('NBA OR NFL OR NHL') }],
-].map(([name, land, art, sprache, feeds, hinweis]) => ({ name, land, art, sprache, feeds, hinweis }));
+].map(([name, land, art, sprache, feeds, hinweis]) => ({ name, land, art, sprache, feeds, hinweis })).concat(ZUSATZ);
 
 // Videos: öffentlich-rechtliche Mediatheken über MediathekViewWeb (Titel, Dauer und Videodatei, alles deutsch)
 export const VIDEO_THEMEN = ['tagesschau', 'tagesschau in 100 Sekunden', 'tagesschau24', 'tagesthemen', 'heute', 'heute journal', 'ZDFheute', 'heute Xpress', 'Hallo Niedersachsen', 'NDR Info', 'Niedersachsen 18.00', 'Morgenmagazin', 'Mittagsmagazin', 'DW Nachrichten', 'ARTE Journal', 'Weltspiegel', 'Europamagazin', 'Brisant'];
