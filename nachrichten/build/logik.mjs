@@ -103,5 +103,5 @@ const UNPASSEND = /Audiodeskription|Gebärdensprache|Originalversion|\(OV\)|\(Om
 export function videoPasst(v, jetzt) {
   const z = v.timestamp * 1000;
   return v.duration > 15 && v.duration <= MAX_VIDEO && z > jetzt - TAG && z <= jetzt + 6e5
-    && /^https:\/\//.test(v.url_video || '') && !UNPASSEND.test(`${v.topic} ${v.title}`);
+    && /^https:\/\/.+\.mp4(?:\?|$)/.test(v.url_video || '') && !UNPASSEND.test(`${v.topic} ${v.title}`);
 }

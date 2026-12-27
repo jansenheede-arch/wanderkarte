@@ -24,6 +24,14 @@ Globus mit dem Finger drehen und zoomen, Land antippen, auf eines von zwölf Bil
 Texte ändern: `globus/build/laender.txt`, `laender2.txt` oder `laender3.txt` bearbeiten, dann in `globus/build` `npm install --ignore-scripts && npm run build`, `node saetze.mjs` und `ton.py` ausführen (Anleitung oben in der Datei; nur neue Sätze werden gesprochen). Danach beide Versionsnummern in `globus/sw.js` erhöhen.
 Quellen: Natural Earth / world-atlas, world-countries (ODbL), Unicode CLDR; Bibliotheken siehe `globus/vendor/LIZENZEN.txt`.
 
+## Nachrichten
+
+Eigenständige Web-App im Ordner `nachrichten/`: https://jansenheede-arch.github.io/wanderkarte/nachrichten/
+
+Das Wichtigste der letzten 24 Stunden aus Emsland, Deutschland, Russland, Indien, Südkorea, China und Amerika: gemischt oder je Land, als Sendung mit höchstens 15 Minuten, dazu TV-Videos, Zeitungen und Zeitschriften nach Land und Rubrik sowie Sport.
+
+`.github/workflows/nachrichten.yml` sammelt stündlich (`nachrichten/build/sammeln.mjs`), übersetzt Englisches mit Opus-MT ins Deutsche und legt das Ergebnis im Zweig `nachrichten-daten` ab. Das läuft erst, wenn die Datei auf `main` liegt. Quellen ändern: `nachrichten/build/quellen.mjs`. Nach Änderungen an der App `V` in `nachrichten/sw.js` erhöhen.
+
 Daten Paddsööker: © OpenStreetMap-Mitwirkende, waymarkedtrails.org, BRouter, FOSSGIS-OSRM, Nominatim, Wikipedia.
 
 [Impressum, Datenschutz, Quellen & Lizenzen](https://jansenheede-arch.github.io/wanderkarte/impressum.html)

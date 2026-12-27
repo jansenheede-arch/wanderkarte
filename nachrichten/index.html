@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Nachrichten</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e2233">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Nachrichten">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="kopf">
+  <div><h1>Nachrichten</h1><p id="stand" role="status">Lädt …</p></div>
+  <button id="neu" aria-label="Neu laden"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 4v7h-7"/></svg></button>
+</header>
+<nav id="reiter" aria-label="Bereiche">
+  <button data-b="heute"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 10h16M4 15h9M4 20h9M17 15h3v5h-3z"/></svg>Heute</button>
+  <button data-b="tv"><svg viewBox="0 0 24 24"><path d="M3 5h18v12H3zM8 21h8M10 8.5v5l4.5-2.5z"/></svg>TV</button>
+  <button data-b="zeitungen"><svg viewBox="0 0 24 24"><path d="M4 4h13v16H6a2 2 0 0 1-2-2zM17 9h3v9a2 2 0 0 1-2 2M7.500 8h6M7.500 12h6M7.500 16h6"/></svg>Zeitungen</button>
+  <button data-b="sport"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 8l4 3-1.500 4.500h-5L8 11zM12 3v5M16 11l4.500-1.500M14.500 15.500l2.5 4M9.500 15.500l-2.5 4M8 11 3.500 9.500"/></svg>Sport</button>
+</nav>
+<main id="inhalt" tabindex="-1"></main>
+<footer><a href="impressum.html#impressum">Impressum</a><a href="impressum.html#datenschutz">Datenschutz</a><a href="impressum.html#quellen">Quellen</a></footer>
+<dialog id="lesen" aria-labelledby="lesenT"></dialog>
+<dialog id="spieler" aria-label="Wiedergabe"></dialog>
+<script src="sendung.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
