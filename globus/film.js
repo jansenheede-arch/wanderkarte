@@ -36,6 +36,13 @@ const FIGUREN = [
   [/Olympi|Medaille|Weltmeister/, 'sports-medal', 'steh', 'buehne'], [/Bogensch/, 'bow-and-arrow', 'steh', 'wiese'], [/Krawatte|Anzüge/, 'necktie', 'steh'], [/baden\b|Quellen|Sauna|Geysir/, 'hot-springs', 'steh', 'berge'], [/Dicht(er|ung)|Gedicht|Sage\b|Märchen|Geschichten/, 'open-book', 'steh'], [/heiß\b(?!t)/, 'sun-with-face', 'steh', 'wueste'], [/Nuss|nuss|Nüsse|Pistazie|Mandel/, 'chestnut', 'steh'], [/Fußball/, 'soccer-ball', 'huepf', 'wiese'], [/Rugby/, 'rugby-football', 'huepf', 'wiese'], [/Cricket/, 'cricket-game', 'steh', 'wiese'], [/Baseball/, 'baseball', 'huepf', 'wiese'], [/Ski\b|Skifahr|Skispring/, 'skis', 'steh', 'eis'], [/Surf|Wasserski/, 'person-surfing', 'springen', 'meer'], [/Ringen|Ringkampf|Sumo/, 'person-wrestling', 'steh'], [/Fahrrad|Radrennen|Tour de/, 'bicycle', 'fahr', 'wiese'], [/Autos?\b|Rennwagen|Formel/, 'racing-car', 'fahr', 'stadt'], [/Bahn\b|Zug\b|Züge|Lokomotiv/, 'locomotive', 'fahr', 'wiese'], [/Bus\b|Busse/, 'bus', 'fahr', 'stadt'], [/Flugzeug|fliegen/, 'airplane', 'flieg', 'himmel'], [/Rakete|Weltraum|Raumfahrt/, 'rocket', 'flieg', 'nacht'], [/Kreuzfahrt/, 'passenger-ship', 'schwimm', 'meer'], [/Schiff|Seefahrer/, 'ship', 'schwimm', 'meer'], [/Boote?n?\b|Kanu|Gondel|Wikinger/, 'canoe', 'schwimm', 'meer'], [/Windmühle|Wind\b/, 'wind-face', 'steh', 'wiese'],
   [/Kinder|Mädchen|Junge\b|Jungen\b/, 'child', 'steh'], [/Hallo|begrüß|sprechen|spricht|Sprache/, 'waving-hand', 'steh', 'buehne'], [/Menschen|leben rund|Familie|Leute/, 'person-walking', 'lauf'], [/Geld|Euro|Dollar/, 'money-bag', 'steh', 'stadt'], [/Hut\b|Hüte/, 'top-hat', 'steh'], [/Tracht|Kleid|Kimono|Kilt/, 'dress', 'steh'], [/groß wie|Quadratkilometer|liegt|grenzt|Nachbar/, 'world-map', 'steh', 'himmel'], [/beten|Mutter Gottes/, 'candle', 'steh', 'nacht'],
 ];
+// Echte Videos (Wikimedia Commons): [Suchmuster, Video, nur Länder?, nicht Länder?]. Urheber und Lizenz stehen in daten/videos.json.
+const VIDEOS = [
+  [/Mount Everest/, 'everest'], [/Monarchfalter/, 'schmetterling'], [/Leopard/, 'leopard', 'KE LK'], [/Löwen(?!felsen|höhle)/, 'loewe', 'KE TD BJ'], [/Elefant/, 'asienelefant', 'LK MM TH IN'], [/(?<!Zwerg)[Ee]lefanten(?!herde)/, 'elefant', 'ML TD KE CF GA NG BJ LY EH CG'], [/Tiger(?!nest)/, 'tiger', 'RU IN NP BD MM'], [/Panda/, 'panda'], [/Känguru/, 'kaenguru'], [/Koala/, 'koala'], [/[Pp]inguin/, 'pinguin'], [/Eisbär/, 'eisbaer'],
+  [/Giraffe/, 'giraffe', 'NE TD LY EH'], [/Zebra/, 'zebra', 'TZ BW'], [/Lamas|Alpaka/, 'lama', 'PE BO'], [/[Kk]amel|Dromedar/, 'kamel', 'JO SA AE UZ LY TN SO'], [/Lemuren/, 'lemur'], [/[Gg]orilla/, 'gorilla'], [/Schimpanse/, 'schimpanse'], [/Komodo/, 'komodo'], [/Rentier/, 'rentier'], [/Elche/, 'elch'], [/Bison|Wisent/, 'bison', 'US'], [/(Braun|Grizzly)bär|leben Bären|Luchse und Bären|gibt es Bären/, 'baer'], [/hirsch/, 'hirsch', 'GB'],
+  [/kleinste Vogel/, 'bienenelfe', 'CU'], [/Kolibri/, 'kolibri', 'JM'], [/Riesenschildkröte/, 'landschildkroete'], [/[Ss]childkröte/, 'schildkroete', 'GR TR CY OM GQ CV SV BB TV'], [/Delfine/, 'delfin', 'PT EG'], [/Buckelwal|Pottwal|Wale beobachten|Robben und Wale/, 'wal'], [/Seehund/, 'robbe'], [/Biber/, 'biber'], [/Murmeltier/, 'murmeltier'], [/wilde Affen/, 'affe'], [/Okapi/, 'okapi'], [/Gepard/, 'gepard'], [/Flamingo/, 'flamingo'], [/leben Jaguare|für Jaguare|Riesenotter, Jaguare/, 'jaguar'], [/Störche/, 'storch', 'LV BY'], [/Storch/, 'storch', 'BG'], [/Walhai/, 'walhai'], [/Luchse/, 'luchs'], 
+  [/steht der Eiffelturm|am Eiffelturm/, 'eiffelturm'], [/Niagara/, 'niagara'], [/Iguazú/, 'iguazu'], [/Viktoria|Victoria/, 'victoria', 'ZM ZW'], [/Geysir/, 'geysir', 'IS'], [/Yellowstone/, 'oldfaithful', 'US'], [/Shinkansen|schnellsten? Züge/, 'shinkansen'], [/Ätna|Etna/, 'etna'], [/Yasur/, 'yasur'], [/aktive[rs]? Vulkan|Vulkane|Vulkan Nyi|Lavasee/, 'vulkan', 'IS ID SV NI'], [/Panamakanal|Panama-Kanal/, 'panamakanal'], [/Windmühlen/, 'windmuehle', 'NL'], [/Heißluftballon/, 'ballon'], [/Capoeira/, 'capoeira'], [/Tango/, 'tango', 'AR UY'], [/Eisberg/, 'eisberg'], [/Polarlicht/, 'polarlicht'], [/Moore?\b/, 'moor', 'EE DE'], [/Kerze/, 'kerze'], [/Kaffee/, 'kaffee'], [/[Bb]rot\b/, 'brot', 'PK IN TJ PS'], [/Nudel|Pasta/, 'nudeln', 'IT VA'], [/Kekse/, 'plaetzchen'], [/ liegt | grenzt | Nachbar/, 'erde'],
+];
 const GRUND = ['', ['airplane', 'himmel'], ['cityscape', 'stadt'], ['waving-hand', 'buehne'], ['bird', ''], ['sauropod', 'urzeit'], ['fork-and-knife-with-plate', 'tisch'], ['camera', ''], ['star-struck', 'nacht'], ['gem-stone', 'hoehle'], ['', 'himmel'], ['party-popper', 'buehne']];
 const HEIMAT = { savanne: 'KE TZ UG ZA BW NA ZM ZW MZ AO MW RW BI SS CF CM NG GH TG BJ BF CI SN GM GN GW SL LR ML AU SZ LS', wueste: 'EG LY TN DZ MA EH MR NE TD SD ER DJ SO SA YE OM AE QA BH KW JO IQ SY IR AF TM UZ MN', eis: 'AQ GL IS', dschungel: 'BR GY SR CO EC PE VE CD CG GA GQ ST ID MY BN TH LA KH VN MM PH SG TL PG CR PA NI HN GT BZ SV LK BD MG IN', berge: 'CH AT LI AD NP BT KG TJ BO CL GE AM', meer: 'MV MU SC KM CV BS BB AG DM KN LC VC GD TT JM CU HT DO PR FJ SB VU NC WS TO KI TV NR MH FM PW NZ FO FK MT CY IE' };
 // Landschaften: Himmel oben/unten, Boden hinten/vorne und Umrisse
@@ -48,6 +55,8 @@ const ORTE = {
   nacht: ['#1d2b64', '#4a5fa8', [[HUEGEL, '#2c3a72'], [FLACH, '#1f2a57']]], tisch: ['#ffe2c4', '#fff4e6', [['M0 68H100V100H0Z', '#e2725b'], ['M0 68H100V72H0Z', '#fff']]], buehne: ['#7b3fa0', '#c86fc9', [['M0 0H100V9Q87 18 75 9Q62 18 50 9Q37 18 25 9Q12 18 0 9Z', '#d8344a'], ['M0 74H100V100H0Z', '#b9793f']]],
 };
 const heimat = c => Object.keys(HEIMAT).find(k => HEIMAT[k].split(' ').includes(c)) || 'wiese';
+let videoDaten = null, fVid = '', fVidSeit = 0, fVidNr = 0;
+const videoListe = fetch('daten/videos.json').then(r => r.ok ? r.json() : {}).catch(() => ({})).then(d => videoDaten = d);
 const film = document.getElementById('film'), fBuehne = film.querySelector('.szene'), fText = film.querySelector('p');
 let fLand = null, fThema = 0, fOrt = '', fDa = [], fUhr = 0;
 const URZEIT = ['t-rex', 'sauropod', 'flugsaurier', 'mammoth'];
@@ -83,7 +92,31 @@ function filmZeig(figuren) {
     }
   });
 }
+// Echte Videos zum Satz, in der Reihenfolge der Wörter. Der Zeichentrick läuft darunter weiter und bleibt sichtbar, falls ein Video nicht lädt.
+function videosFuer(t) {
+  if (!videoDaten || [3, 5, 9, 10].includes(fThema)) return [];
+  const r = [];
+  for (const [m, v, nur, ohne] of VIDEOS) { const x = t.match(m); if (x && videoDaten[v] && (v !== 'erde' || fThema === 1) && (!nur || nur.split(' ').includes(fLand.c)) && !ohne?.split(' ').includes(fLand.c)) r.push({ v, i: x.index }); }
+  return r.sort((a, b) => a.i - b.i).map(x => x.v);
+}
+function videoRaus(e) { const v = e.querySelector('video'); v.onplaying = v.ontimeupdate = null; v.pause(); URL.revokeObjectURL(v.src); e.remove(); }
+function videoWeg() { fVid = ''; fVidNr++; film.querySelectorAll('.video').forEach(videoRaus); }
+function videoReihe(liste) { const k = liste.join(); if (k === fVid) return; fVid = k; fVidSeit = Date.now(); videoZeig(liste, 0, ++fVidNr); }
+const videoHol = k => fetch(`video/${k}.mp4`).then(r => { if (!r.ok) throw 0; return r.blob(); });
+async function videoZeig(liste, i, nr) {
+  const k = liste[i % liste.length], d = videoDaten[k];
+  try {
+    const b = await videoHol(k); if (nr !== fVidNr || film.hidden) return;
+    const e = document.createElement('div'), v = document.createElement('video'), q = document.createElement('small'); e.className = 'video';
+    v.muted = v.playsInline = true; v.loop = liste.length < 2; v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); v.src = URL.createObjectURL(b);
+    q.textContent = `Video: ${d.von} · ${d.liz}`; e.append(v, q); e.style.opacity = 0; film.insertBefore(e, fText);
+    v.onplaying = () => { e.style.opacity = 1; if (i === 0) fVidSeit = Date.now(); setTimeout(() => film.querySelectorAll('.video').forEach(x => { if (x !== e && e.isConnected && !(x.compareDocumentPosition(e) & 2)) videoRaus(x); }), 450); };
+    if (liste.length > 1) { videoHol(liste[(i + 1) % liste.length]).catch(() => {}); let weiter = false; v.ontimeupdate = () => { if (!weiter && (v.currentTime > 3.6 || v.ended) && nr === fVidNr) { weiter = true; videoZeig(liste, i + 1, nr); } }; }
+    await v.play();
+  } catch { if (nr === fVidNr && !film.querySelector('.video')) videoWeg(); }
+}
 function filmStart(thema, l) {
+  videoWeg();
   clearTimeout(fUhr); fThema = thema; fLand = l; fOrt = ''; fDa = []; fBuehne.textContent = ''; fText.textContent = '';
   film.querySelectorAll('.ort').forEach(e => e.remove());
   film.hidden = false; filmLage(); requestAnimationFrame(filmLage); filmGrund();
@@ -97,11 +130,13 @@ function filmSatz(t, e) {
   if (film.hidden) return; fText.textContent = e?.textContent || t;
   if (/^Tippe |^Jetzt weißt du/.test(t)) return;
   if (t.startsWith('gruss:')) { filmOrt('buehne'); if (fDa[0] !== t) { filmZeig([{ b: 'waving-hand', art: 'steh' }, { text: `<q>${e.firstChild.textContent}</q>`, art: 'blase' }]); fDa[0] = t; } return; }
+  const vi = videosFuer(t).length; if (vi) videoReihe(videosFuer(t));
   if (fThema === 10) { if (/Flagge an/.test(t) || !fDa.length) return; const f = filmFiguren(t.replace(/Flagge|Streifen/g, '')).filter(f => !['snow-capped-mountain', 'globe-showing-europe-africa'].includes(f.b)).slice(0, 1); filmZeig([{ text: flagge(fLand.c), art: 'fahne' }, ...f.map(f => ({ ...f, art: 'steh' }))]); return; }
   let f = filmFiguren(t);
   if (fThema === 6) f = f.filter(x => !['lauf', 'fall', 'gross', 'huepf'].includes(x.art)).map(x => ({ ...x, art: 'steh', o: 'tisch' })); // beim Essen läuft nichts über den Tisch
   if (fThema === 5 && !f.some(x => URZEIT.includes(x.b))) { const d = fDa.find(b => URZEIT.includes(b)); f = d ? [{ b: d, art: d === 'flugsaurier' ? 'flieg' : 'lauf', o: 'urzeit' }, ...f.slice(0, 1).map(x => ({ ...x, o: '' }))] : f; } // der Dino bleibt im Bild
   if (!f.length) return;
+  if (!vi && fVid && Date.now() - fVidSeit > 6000) videoWeg(); // neuer Satz ohne Video: zurück zum Zeichentrick
   const o = f.find(x => x.o)?.o; if (o) filmOrt(o); else if (fThema === 4 || fThema === 7) filmOrt(heimat(fLand.c));
   if (f.map(x => x.b).join() !== fDa.join()) filmZeig(f);
 }
@@ -109,6 +144,6 @@ function filmLage() {
   if (film.hidden) return; const b = document.getElementById('blatt').getBoundingClientRect(), quer = b.left > innerWidth * .3 && b.width < innerWidth * .75;
   film.style.width = film.classList.contains('voll') ? '' : quer ? b.left + 'px' : ''; film.style.height = film.classList.contains('voll') ? '' : quer ? '100%' : b.top + 24 + 'px';
 }
-function filmEnde(warte = 0) { clearTimeout(fUhr); const zu = () => { film.hidden = true; film.classList.remove('voll'); fBuehne.textContent = ''; }; if (warte) fUhr = setTimeout(zu, warte); else zu(); }
+function filmEnde(warte = 0) { clearTimeout(fUhr); const zu = () => { film.hidden = true; videoWeg(); film.classList.remove('voll'); fBuehne.textContent = ''; }; if (warte) fUhr = setTimeout(zu, warte); else zu(); }
 film.addEventListener('click', e => { if (e.target.closest('button')) { if (film.classList.contains('voll')) { film.classList.remove('voll'); filmLage(); } else filmEnde(); return; } film.classList.toggle('voll'); filmLage(); });
 new ResizeObserver(filmLage).observe(document.getElementById('blatt')); addEventListener('resize', filmLage);

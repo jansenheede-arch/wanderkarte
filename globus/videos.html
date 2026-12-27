@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Videoquellen – Die Urlauber auf Tour</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@font-face{font-family:Fredoka;src:url(vendor/fredoka.woff2) format("woff2");font-weight:300 700}
+:root{color-scheme:light}
+body{margin:0;font:17px/1.55 system-ui,sans-serif;background:#fff;color:#17264a}
+header{background:#ffc933;padding:24px 16px 20px}header>*,main{max-width:720px;margin-inline:auto}
+main{padding:0 16px 48px}
+h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;line-height:1.15}
+h1{font-size:36px;margin-top:0;margin-bottom:12px}h2{font-size:27px;margin:36px 0 8px}h3{font-size:20px;margin:22px 0 4px}
+a{color:#1a5cb0;overflow-wrap:anywhere}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px}nav a{color:#17264a;padding:10px 0}
+</style>
+</head>
+<body>
+<main>
+<p><a href="impressum.html">← Impressum</a></p>
+<h1>Urheber und Lizenzen der Videos</h1>
+<p>Alle Videos stammen von Wikimedia Commons. Sie wurden gekürzt, verkleinert und ohne Ton übernommen. Die Bearbeitungen stehen unter derselben Lizenz wie das jeweilige Original.</p>
+<ul id="liste"></ul>
+</main>
+<script>
+fetch('daten/videos.json').then(r => r.json()).then(d => { for (const v of Object.values(d).sort((a, b) => a.titel.localeCompare(b.titel, 'de'))) {
+  const li = document.createElement('li'), a = document.createElement('a'), l = document.createElement(v.lizurl ? 'a' : 'span'); a.href = v.seite; a.textContent = v.titel; if (v.lizurl) l.href = v.lizurl; l.textContent = v.liz;
+  li.append(a, ' von ' + v.von + ', ', l); document.getElementById('liste').append(li); } });
+</script>
+</body>
+</html>

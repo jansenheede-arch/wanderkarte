@@ -15,7 +15,7 @@ Auf dem iPhone in Chrome oder Safari öffnen → Teilen → „Zum Home-Bildschi
 
 ## Die Urlauber auf Tour – der sprechende Globus
 
-Zu jedem Beitrag läuft ein Zeichentrickfilm (`globus/film.js`). Welche Figur zu welchem Wort erscheint, steht dort in `FIGUREN`; neue Figuren holt `node build/film.mjs`.
+Zu jedem Beitrag läuft ein Zeichentrickfilm (`globus/film.js`). Welche Figur zu welchem Wort erscheint, steht dort in `FIGUREN`; neue Figuren holt `node build/film.mjs`. Dazu passen echte Videos von Wikimedia Commons (`VIDEOS` in `film.js`, Dateien in `globus/video/`, Urheber und Lizenzen in `globus/daten/videos.json`), zugeschnitten mit `build/videos.py`. Wird ein Video ausgetauscht, `VIDEO` in `sw.js` hochzählen.
 
 Eigenständige Web-App im Ordner `globus/`: https://jansenheede-arch.github.io/wanderkarte/globus/
 

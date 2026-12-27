@@ -61,7 +61,7 @@ dialog h2{margin:0;font-size:25px;font-weight:600}
 .recht{display:flex;justify-content:center;gap:24px}.recht a{color:inherit;padding:10px 0;font-size:16px}#start .recht{margin:4px auto 0}
 @media(max-width:350px){#tasten button{font-size:12.5px}}
 /* Zeichentrickfilm */
-#film{position:absolute;left:0;right:0;top:0;overflow:hidden;background:#17264a;cursor:pointer;animation:auf .35s ease-out}
+#film{z-index:1;position:absolute;left:0;right:0;top:0;overflow:hidden;background:#17264a;cursor:pointer;animation:auf .35s ease-out}
 #film.voll{inset:0;width:auto;z-index:5}
 #blatt{z-index:2}#start{z-index:6}
 #film button{position:absolute;z-index:9;right:12px;top:calc(12px + env(safe-area-inset-top,0px));width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center}
@@ -100,4 +100,7 @@ dialog h2{margin:0;font-size:25px;font-weight:600}
 @keyframes sprung{0%,100%{transform:translateY(30%) rotate(-24deg)}50%{transform:translateY(-34%) rotate(16deg)}}
 @keyframes fall{to{transform:translateY(130cqh) rotate(300deg)}}
 @keyframes wehen{0%,100%{transform:skewY(-5deg) scaleX(1)}50%{transform:skewY(5deg) scaleX(.94)}}
+#film .video{position:absolute;inset:0;z-index:4;background:#17264a;transition:opacity .4s}#film .video video{width:100%;height:100%;object-fit:cover;display:block}
+#film .video small{position:absolute;left:10px;top:calc(10px + env(safe-area-inset-top,0px));max-width:calc(100% - 84px);background:#17264acc;color:#fff;font-size:11px;line-height:1.3;padding:3px 8px;border-radius:9px}
+#film.voll .video video{object-fit:contain}
 @media(prefers-reduced-motion:reduce){#film *{animation:none!important}.fig.fall{top:8%}}
