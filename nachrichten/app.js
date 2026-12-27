@@ -2,7 +2,8 @@
 const DATEN = 'https://raw.githubusercontent.com/jansenheede-arch/wanderkarte/nachrichten-daten/nachrichten.enc.json';
 const LAENDER = { emsland: 'Emsland', deutschland: 'Deutschland', russland: 'Russland', indien: 'Indien', suedkorea: 'Südkorea', china: 'China', usa: 'Amerika' };
 const LNAMEN = { ...LAENDER, welt: 'Welt', sport: 'Sport', '': 'Überblick' };
-const RUBRIKEN = ['Politik', 'Wirtschaft', 'Panorama', 'Kultur', 'Wissen', 'Sport'];
+const RUBRIKEN = ['Politik', 'Wirtschaft', 'Panorama', 'Kultur', 'Wissen', 'KI & Technik', 'Sport'];
+const THEMEN = [['', 'Alles'], ['KI', 'KI'], ['Autos', 'Autos'], ['Roboter', 'Roboter'], ['Technik', 'Chips & Technik']];
 const SPRACHEN = { en: 'Englischen', ru: 'Russischen', hi: 'Hindi', ko: 'Koreanischen', zh: 'Chinesischen' };
 const TAG = 864e5, $ = s => document.querySelector(s), inhalt = $('#inhalt');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -13,7 +14,7 @@ const I = { play: SVG('M8 5v14l11-7z'), pause: SVG('M8 5v14M16 5v14'), weiter: S
 
 let daten = null, ladefehler = false, passwort = '', gesperrt = '';
 try { passwort = localStorage.getItem('nachrichten-passwort') || ''; } catch {}
-let z = { b: 'heute', land: '', rubrik: '', art: 'zeitung' };
+let z = { b: 'heute', land: '', rubrik: '', art: 'zeitung', kiland: '', thema: '' };
 try { z = { ...z, ...JSON.parse(localStorage.getItem('nachrichten-ansicht') || '{}') }; } catch {}
 
 function vor(t) {
@@ -23,6 +24,8 @@ function vor(t) {
 // Auch bei älterer Ausgabe nie Meldungen über 24 Stunden zeigen
 const frisch = o => o.z > Date.now() - TAG;
 const news = () => daten.artikel.filter(frisch);
+// Reine Technikmeldungen stehen im Bereich KI; in „Heute“ nur, wenn mehrere Medien berichten
+const allgemein = () => news().filter(a => a.r !== 'KI & Technik' || a.auch?.length);
 const videos = () => daten.videos.filter(v => frisch(v) && v.d <= 900);
 
 // ---------- Bausteine ----------
@@ -45,7 +48,7 @@ const auswahl = (liste, n) => z.land ? liste.filter(a => a.l === z.land && !a.do
 // ---------- Ansichten ----------
 const ansicht = {
   heute() {
-    const l = auswahl(news(), z.land ? 25 : 28), s = baueSendung();
+    const l = auswahl(allgemein(), z.land ? 25 : 28), s = baueSendung();
     const v = videos().filter(v => !v.sport && (!z.land || v.l === z.land)).slice(0, 3);
     return laenderwahl()
       + (s.teile.length ? `<button class="sendung" id="sendung"><i class="los">${I.play}</i><span><b>${z.land ? esc(LAENDER[z.land]) + ' in' : 'Die Welt in'} ${Math.max(1, Math.ceil(s.dauer / 60))} Minuten</b><span>${s.teile.length} Beiträge, Videos und vorgelesene Meldungen</span></span></button>` : '')
@@ -73,15 +76,27 @@ const ansicht = {
         return `<section><div class="zk"><h2>${esc(name)}</h2><small>${esc(LNAMEN[a.l])}${hin ? ', ' + esc(hin) : ''}</small></div><div class="liste">${l.slice(0, z.land ? 12 : 5).map(x => meldung(x)).join('')}</div></section>`;
       }).join('')}</div>` : leer('Für diese Auswahl gibt es gerade nichts. Wähle ein anderes Land oder eine andere Rubrik.'));
   },
+  ki() {
+    const alle = kiMeldungen(), s = baueSendung(), l = [];
+    const je = ['china', 'usa'].map(x => alle.filter(a => a.l === x)); // abwechselnd China und Amerika
+    for (let i = 0; l.length < 60 && je.some(x => x[i]); i++) l.push(...je.map(x => x[i]).filter(Boolean));
+    const v = videos().filter(v => v.k && (z.kiland ? v.l === z.kiland : v.l === 'china' || v.l === 'usa') && (!z.thema || v.k.includes(z.thema)));
+    return wahl('kiland', [['', 'China und Amerika'], ['china', 'China'], ['usa', 'Amerika']]) + wahl('thema', THEMEN, true)
+      + (s.teile.length > 1 ? `<button class="sendung" id="sendung"><i class="los">${I.play}</i><span><b>${esc(THEMEN.find(t => t[0] === z.thema && t[0])?.[1] || 'KI und Technik')} in ${Math.max(1, Math.ceil(s.dauer / 60))} Minuten</b><span>${s.teile.length} Beiträge zum Anhören</span></span></button>` : '')
+      + (l.length ? `<div class="liste">${l.map((a, i) => meldung(a, !i)).join('')}</div>` : leer('Dazu gibt es aus den letzten 24 Stunden nichts. Wähle ein anderes Thema.'))
+      + (v.length ? `<section><h2>Im Fernsehen</h2><div class="videos">${v.map(film).join('')}</div></section>` : '');
+  },
   sport() {
     const l = auswahl(news().filter(a => a.r === 'Sport'), 40), v = videos().filter(v => v.sport && (!z.land || v.l === z.land));
     return laenderwahl() + (l.length ? `<div class="liste">${l.map((a, i) => meldung(a, !i)).join('')}</div>` : leer('Aus den letzten 24 Stunden liegt hier kein Sport vor.'))
       + (v.length ? `<section><h2>Sport im Fernsehen</h2><div class="videos">${v.map(film).join('')}</div></section>` : '');
   },
 };
+const kiMeldungen = () => news().filter(a => a.k?.length && !a.doppelt && (z.kiland ? a.l === z.kiland : a.l === 'china' || a.l === 'usa') && (!z.thema || a.k.includes(z.thema)));
 function baueSendung() {
+  if (z.b === 'ki') return Sendung.sendung(kiMeldungen(), videos().filter(v => v.k && (!z.thema || v.k.includes(z.thema))), z.kiland ? [z.kiland] : ['china', 'usa']);
   const l = z.land ? [z.land] : Object.keys(LAENDER);
-  return Sendung.sendung(news().filter(a => l.includes(a.l)), videos().filter(v => !z.land || v.l === z.land), l);
+  return Sendung.sendung(allgemein().filter(a => l.includes(a.l)), videos().filter(v => !z.land || v.l === z.land), l);
 }
 function zeichne() {
   document.querySelectorAll('#reiter button').forEach(b => b.dataset.b === z.b ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { landAus, rubrikAus, klartext, kurz, zeit, gewichten, videoPasst, entgleist } from './logik.mjs';
+import { landAus, rubrikAus, klartext, kurz, zeit, gewichten, videoPasst, entgleist, themenAus, WERBUNG } from './logik.mjs';
 
 test('Land erkennen', () => {
   assert.equal(landAus('Unfall in Lingen'), 'emsland');
@@ -49,4 +49,11 @@ test('Missratene Übersetzungen fallen auf', () => {
 test('Im Ausland Geschriebenes steht vor deutscher Presseschau', () => {
   const z = Date.now(), r = gewichten([{ t: 'Erste Sache hier', q: 'A', l: 'china', sp: 'de', z, platz: 0 }, { t: 'Ganz anderes Thema', q: 'B', l: 'china', sp: 'zh', z, platz: 3 }], z);
   assert.equal(r[0].q, 'B');
+});
+test('Themen für den Bereich KI', () => {
+  assert.deepEqual(themenAus('China zeigt KI-Modell von DeepSeek'), ['KI']);
+  assert.deepEqual(themenAus('Tesla baut humanoide Roboter'), ['Autos', 'Roboter']);
+  assert.deepEqual(themenAus('Autounfall auf der Autobahn, Kind verletzt'), []);
+  assert.deepEqual(themenAus('He said Kim paid; ein kleiner Kinofilm'), []);
+  assert.ok(WERBUNG.test('Best EV deals this week')); assert.ok(!WERBUNG.test('Trump deutet Einigung an'));
 });
