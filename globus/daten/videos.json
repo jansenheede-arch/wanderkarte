@@ -1,4 +1,11 @@
 {
+"affe": {
+"liz": "CC BY-SA 3.0",
+"lizurl": "https://creativecommons.org/licenses/by-sa/3.0/",
+"seite": "https://commons.wikimedia.org/wiki/File:Jigokudani_Monkey_Park_-_hotsprings.ogv",
+"titel": "Jigokudani Monkey Park - hotsprings",
+"von": "Nesnad"
+},
 "asienelefant": {
 "liz": "CC BY-SA 3.0",
 "lizurl": "https://creativecommons.org/licenses/by-sa/3.0/",
@@ -55,12 +62,26 @@
 "titel": "053 Pod of Spinner dolphins swimming in the Indian ocean Video by Giles Laurent",
 "von": "Giles Laurent"
 },
+"eiffelturm": {
+"liz": "CC BY-SA 2.0",
+"lizurl": "https://creativecommons.org/licenses/by-sa/2.0/",
+"seite": "https://commons.wikimedia.org/wiki/File:Timelapse_Tour_Eiffel_%C3%A0_Paris.webm",
+"titel": "Timelapse Tour Eiffel à Paris",
+"von": "Yann Caradec"
+},
 "eisbaer": {
 "liz": "CC BY 3.0",
 "lizurl": "https://creativecommons.org/licenses/by/3.0/",
 "seite": "https://commons.wikimedia.org/wiki/File:Polar_bears_in_Alaska.webm",
 "titel": "Polar bears in Alaska",
 "von": "Kiliii Yuyan"
+},
+"eisberg": {
+"liz": "CC BY-SA 4.0",
+"lizurl": "https://creativecommons.org/licenses/by-sa/4.0/",
+"seite": "https://commons.wikimedia.org/wiki/File:Ilulissat_Oqaatsut_boat_ride.webm",
+"titel": "Ilulissat Oqaatsut boat ride",
+"von": "Ekrem Canli"
 },
 "elch": {
 "liz": "CC BY 3.0",
@@ -83,6 +104,13 @@
 "titel": "Earth Views from the International Space Station",
 "von": "NASA"
 },
+"etna": {
+"liz": "CC BY 3.0",
+"lizurl": "https://creativecommons.org/licenses/by/3.0/",
+"seite": "https://commons.wikimedia.org/wiki/File:Paroxysm_at_Etna%2C_16-17_November_2013.webm",
+"titel": "Paroxysm at Etna, 16-17 November 2013",
+"von": "Boris Behncke"
+},
 "everest": {
 "liz": "CC BY 3.0",
 "lizurl": "https://creativecommons.org/licenses/by/3.0/",
@@ -104,6 +132,13 @@
 "titel": "Cheetahs (Acinonyx jubatus)",
 "von": "The Nature Box"
 },
+"geysir": {
+"liz": "CC BY-SA 4.0",
+"lizurl": "https://creativecommons.org/licenses/by-sa/4.0/",
+"seite": "https://commons.wikimedia.org/wiki/File:Strokkur_Geysir%2C_Iceland.webm",
+"titel": "Strokkur Geysir, Iceland",
+"von": "Free To Use Sounds"
+},
 "giraffe": {
 "liz": "CC BY 3.0",
 "lizurl": "https://creativecommons.org/licenses/by/3.0/",
@@ -117,6 +152,20 @@
 "seite": "https://commons.wikimedia.org/wiki/File:Mountain_gorilla_%28Gorilla_beringei_beringei%29_climbing_a_tree.webm",
 "titel": "Mountain gorilla (Gorilla beringei beringei) climbing a tree",
 "von": "Bettina May"
+},
+"hirsch": {
+"liz": "CC BY 3.0",
+"lizurl": "https://creativecommons.org/licenses/by/3.0/",
+"seite": "https://commons.wikimedia.org/wiki/File:Red_deer_rut_in_Slovenian_Alps.webm",
+"titel": "Red deer rut in Slovenian Alps",
+"von": "Tišler F."
+},
+"iguazu": {
+"liz": "CC BY 2.0",
+"lizurl": "https://creativecommons.org/licenses/by/2.0/",
+"seite": "https://commons.wikimedia.org/wiki/File:Iguazu_Falls%2C_Garganta_del_Diablo.webm",
+"titel": "Iguazu Falls, Garganta del Diablo",
+"von": "Arian Zwegers"
 },
 "jaguar": {
 "liz": "CC BY-SA 2.0",
@@ -138,6 +187,13 @@
 "seite": "https://commons.wikimedia.org/wiki/File:A_man_pours_Arabic_coffee.ogv",
 "titel": "A man pours Arabic coffee",
 "von": "Sarah Canbel"
+},
+"kamel": {
+"liz": "CC BY-SA 3.0",
+"lizurl": "https://creativecommons.org/licenses/by-sa/3.0/",
+"seite": "https://commons.wikimedia.org/wiki/File:Camelus_dromedarius_in_Skopje_Zoo_2015.webmhd.webm",
+"titel": "Camelus dromedarius in Skopje Zoo 2015.webmhd",
+"von": "Спасимир"
 },
 "kerze": {
 "liz": "CC BY-SA 4.0",
@@ -166,6 +222,13 @@
 "seite": "https://commons.wikimedia.org/wiki/File:Komodo_Dragon.webm",
 "titel": "Komodo Dragon",
 "von": "Joseolgon"
+},
+"lama": {
+"liz": "CC BY 3.0",
+"lizurl": "https://creativecommons.org/licenses/by/3.0/",
+"seite": "https://commons.wikimedia.org/wiki/File:2023-08-18_ZOO_LJUBLJANA_-_Vicugna_pacos.webm",
+"titel": "2023-08-18 ZOO LJUBLJANA - Vicugna pacos",
+"von": "NaIzletuSi ™"
 },
 "landschildkroete": {
 "liz": "CC BY-SA 2.0",
@@ -216,6 +279,20 @@
 "titel": "Marmot eating",
 "von": "Marcel Zurreck"
 },
+"niagara": {
+"liz": "CC BY 2.0",
+"lizurl": "https://creativecommons.org/licenses/by/2.0/",
+"seite": "https://commons.wikimedia.org/wiki/File:Rainbow_over_Niagara_Falls_in_Canada.webm",
+"titel": "Rainbow over Niagara Falls in Canada",
+"von": "Alexis Lewis"
+},
+"nudeln": {
+"liz": "CC BY 3.0",
+"lizurl": "https://creativecommons.org/licenses/by/3.0/",
+"seite": "https://commons.wikimedia.org/wiki/File:Cooking_with_Laura_Homemade_Pasta.webm",
+"titel": "Cooking with Laura Homemade Pasta",
+"von": "Northampton Community Television"
+},
 "okapi": {
 "liz": "CC BY-SA 3.0",
 "lizurl": "https://creativecommons.org/licenses/by-sa/3.0/",
@@ -243,6 +320,27 @@
 "seite": "https://commons.wikimedia.org/wiki/File:Giant_panda_%28Ailuropoda_melanoleuca%29_in_a_zoo.webm",
 "titel": "Giant panda (Ailuropoda melanoleuca) in a zoo",
 "von": "Brian Gratwicke"
+},
+"pinguin": {
+"liz": "CC BY-SA 4.0",
+"lizurl": "https://creativecommons.org/licenses/by-sa/4.0/",
+"seite": "https://commons.wikimedia.org/wiki/File:Penguin_at_Boulders_01.webm",
+"titel": "Penguin at Boulders 01",
+"von": "Islahaddow"
+},
+"plaetzchen": {
+"liz": "CC0",
+"lizurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+"seite": "https://commons.wikimedia.org/wiki/File:Baking_cookies.ogv",
+"titel": "Baking cookies",
+"von": "Robert Cole"
+},
+"polarlicht": {
+"liz": "Public domain",
+"lizurl": "",
+"seite": "https://commons.wikimedia.org/wiki/File:Aurora_Borealis_from_Expedition_6.ogv",
+"titel": "Aurora Borealis from Expedition 6",
+"von": "NASA"
 },
 "rentier": {
 "liz": "Public domain",
@@ -278,6 +376,13 @@
 "seite": "https://commons.wikimedia.org/wiki/File:Monarch_%28Danaus_plexippus%29.webm",
 "titel": "Monarch (Danaus plexippus)",
 "von": "U.S. Fish and Wildlife Service, National Conservation Training Center (USFWS/NCTC)"
+},
+"shinkansen": {
+"liz": "CC BY 3.0",
+"lizurl": "https://creativecommons.org/licenses/by/3.0/",
+"seite": "https://commons.wikimedia.org/wiki/File:Shinkansen_E2%2C_E3%2C_E4%2C_E5%2C_E6_and_H5.webm",
+"titel": "Shinkansen E2, E3, E4, E5, E6 and H5",
+"von": "仙台撮り鉄 / Tohoku Railway Movies"
 },
 "storch": {
 "liz": "CC BY 2.0",
@@ -327,6 +432,13 @@
 "seite": "https://commons.wikimedia.org/wiki/File:Whale_shark_in_the_Maldives-lLbhHx5bZf0.webm",
 "titel": "Whale shark in the Maldives-lLbhHx5bZf0",
 "von": "rojdhib"
+},
+"windmuehle": {
+"liz": "CC BY-SA 4.0",
+"lizurl": "https://creativecommons.org/licenses/by-sa/4.0/",
+"seite": "https://commons.wikimedia.org/wiki/File:2020-09-12_%E2%80%94_Braakmolen_in_Goor_draait_snel.webm",
+"titel": "2020-09-12 — Braakmolen in Goor draait snel",
+"von": "Eissink"
 },
 "yasur": {
 "liz": "CC BY 3.0",
