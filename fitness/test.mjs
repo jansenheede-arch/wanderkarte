@@ -39,6 +39,13 @@ const K = lade('bewegung.js'), da = f => fs.existsSync(new URL('clips/' + f, imp
 for (const p of K.PROGRAMME) { assert(D.AKTIVITAETEN.some(a => a.id === p.t), p.id); assert(K.KURSARTEN[p.art], p.art); for (const [id, s] of p.p) assert(K.bewegung(id) && s >= 15, p.id + id); const l = K.ablauf(p); for (let i = 1; i < l.length; i++) assert.equal(l[i].ab, l[i - 1].bis); }
 assert.equal(new Set(K.BEWEGUNGEN.map(b => b.id)).size, K.BEWEGUNGEN.length);
 for (const x of [...D.UEBUNGEN, ...K.BEWEGUNGEN]) for (const e of ['.mp4', '.jpg']) if (!da(K.clipName(x.id) + e)) fehlt.add(K.clipName(x.id)); assert(!fehlt.size, 'Clips fehlen: ' + [...fehlt].join(' '));
+// 3D-Trainerin: jede Übung ohne echtes Video hat eine Bewegungsdatei mit stimmiger Länge
+for (const x of [...D.UEBUNGEN, ...K.BEWEGUNGEN].map(x => K.clipName(x.id)).filter(c => !K.ECHT.has(c)).concat('wischen')) {
+  const b = fs.readFileSync(new URL(`3d/b/${x}.bin`, import.meta.url)), n = b.readUInt32LE(0), k = JSON.parse(b.subarray(4, 4 + n)); assert(k.id === x && k.ort.length === k.n && b.length === 4 + n + k.n * k.va.length * 8, '3D-Bewegung ' + x);
+}
+// Anleitungen: vollständig für alles, was es gibt
+const N = lade('anleitung.js'); for (const x of [...D.UEBUNGEN, ...K.BEWEGUNGEN]) { const a = N.anleitung(x.id); assert(a && a.start && a.schritte.length >= 3 && a.atem.length > 5 && a.muskeln && a.fehler.length, 'Anleitung ' + x.id); }
+for (const i of Object.keys(K.TAKT)) assert(K.bewegung(i), 'Takt ' + i);
 const T = lade('klang.js').wav(12, [[2, 'vor'], [9, 'gong']]), ab = new Int16Array(await T.arrayBuffer(), 44), laut = (a, b) => ab.slice(a * 11025, b * 11025).reduce((m, x) => Math.max(m, Math.abs(x)), 0); assert.equal(laut(3, 8.9), 0); assert(laut(9, 10) > 8000, 'Gong hörbar'); assert(laut(2, 2.3) > 2000);
 const ids = new Set(D.LEBENSMITTEL.map(l => l.id)); assert.equal(ids.size, D.LEBENSMITTEL.length); assert.equal(new Set(D.UEBUNGEN.map(u => u.id)).size, D.UEBUNGEN.length);
 for (const l of D.LEBENSMITTEL) { const k = l.p * 4 + l.c * 4 + l.f * 9; assert([l.k, l.p, l.c, l.f].every(Number.isFinite), l.n); assert(l.po.length && l.po.every(x => x[0] && x[1] > 0), l.n); if (Math.abs(k - l.k) > Math.max(18, l.k * .13)) console.log('Prüfen:', l.n, l.k, 'gerechnet', Math.round(k)); }

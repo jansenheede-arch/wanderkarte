@@ -1,5 +1,5 @@
 /* Flott: Kurse. Jede Bewegung: [Kennung, Name, Ziel, Anleitung, 1 = beide Seiten]. Der Clip liegt unter clips/<Kennung>.mp4, Ausnahmen in CLIP. */
-const CLIP = { ausfall_y: 'ausfall_t', rueckfall: 'ausfall', bb_bruecke: 'bruecke_y', butterfly: 'butterfly_kabel', rumheben_kh: 'rumheben' };
+const CLIP = { ausfall_y: 'ausfall_t', rueckfall: 'ausfall', bb_bruecke: 'bruecke_y', bb_schnell: 'bb_sitz', bb_aufzug: 'bb_liegen', bb_hocke: 'squat', butterfly: 'butterfly_kabel', rumheben_kh: 'rumheben' };
 /* Echte Aufnahmen von wger.de. Alle anderen Clips zeigen die computererzeugte Trainerin. */
 const ECHT = new Set('kniebeuge beinpresse rumheben beinbeuger hipthrust waden bankdruecken brustpresse schraegbank schulterdruecken seitheben latzug klimmzugmaschine rudern_kabel rudern_lh facepull bizeps_kabel trizeps_kabel ausfall_kh schulter_kh rudern_kh pullover_kh reverse_kh curls_kh trizeps_kh kreuzheben bulgarisch hammercurls hackenschmidt abduktion dips_barren butterfly_kabel'.split(' '));
 const clipName = id => CLIP[id] || id;
@@ -21,6 +21,9 @@ const BEWEGUNGEN = [
   ['boot', 'Boot', 'Bauch', 'Lehne dich mit geradem Rücken zurück und hebe die Beine. Leichter: Knie gebeugt lassen.'],
   ['ruhe', 'Schlussentspannung', 'Entspannung', 'Leg dich bequem auf den Rücken, Arme neben dem Körper. Schließ die Augen und lass den Atem fließen.'],
   ['sitzbeuge', 'Vorbeuge im Sitzen', 'Beine hinten, Rücken', 'Beine lang, aus der Hüfte nach vorn beugen, bis es hinten zieht. Nicht federn, Rücken möglichst lang.'],
+  ['halbspagat', 'Halbspagat', 'Beine hinten', 'Hinteres Knie am Boden, vorderes Bein lang auf der Ferse. Hüfte bleibt über dem hinteren Knie, mit langem Rücken nach vorn neigen.', 1],
+  ['spagat', 'Längsspagat', 'Beine hinten, Hüftbeuger', 'Vorderes Bein lang nach vorn, hinteres lang nach hinten. Nur so tief sinken, wie du ruhig atmen kannst. Hände oder feste Kissen tragen das Gewicht.', 1],
+  ['spagat_q', 'Querspagat im Sitzen', 'Oberschenkel innen', 'Aufrecht sitzen und die Beine weit öffnen, Knie und Zehen zeigen nach oben. Aus der Hüfte nach vorn neigen.'],
   ['oberschenkel', 'Oberschenkel vorn', 'Oberschenkel vorn', 'Auf einem Bein stehen, Ferse zum Gesäß ziehen, Knie nebeneinander. Halt dich bei Bedarf an der Wand fest.', 1],
   ['beinhinten', 'Oberschenkel hinten', 'Oberschenkel hinten', 'Ein Bein gestreckt nach vorn auf die Ferse, das andere beugen. Mit geradem Rücken nach vorn lehnen.', 1],
   ['wade', 'Wade an der Wand', 'Waden', 'Hände an die Wand, ein Bein weit nach hinten. Hintere Ferse am Boden lassen und die Hüfte nach vorn schieben.', 1],
@@ -65,14 +68,17 @@ const BEWEGUNGEN = [
   ['bb_sitz', 'Beckenboden im Sitzen', 'Beckenboden', 'Aufrecht sitzen. Stell dir vor, du hältst Wasser und Winde zurück. Beim Ausatmen anspannen, beim Einatmen vollständig lösen.'],
   ['bb_stand', 'Beckenboden im Stehen', 'Beckenboden im Alltag', 'Hüftbreit stehen, Knie locker. Kurz anspannen, zwei Sekunden halten, lösen. Hilft vor dem Heben, Husten oder Niesen.'],
   ['bb_vier', 'Beckenboden im Vierfüßler', 'Beckenboden, tiefer Bauch', 'Rücken lang. Beim Ausatmen Beckenboden und Unterbauch sanft nach innen ziehen, beim Einatmen loslassen. Weiteratmen, nicht pressen.'],
-  ['bb_bruecke', 'Beckenboden mit Beckenheben', 'Beckenboden, Gesäß', 'Erst Beckenboden anspannen, dann das Becken heben. Oben weiteratmen, unten vollständig lösen.']
+  ['bb_bruecke', 'Beckenboden mit Beckenheben', 'Beckenboden, Gesäß', 'Erst Beckenboden anspannen, dann das Becken heben. Oben weiteratmen, unten vollständig lösen.'],
+  ['bb_schnell', 'Schnelle Kegel', 'Beckenboden, Reaktion', 'Aufrecht sitzen. Beckenboden kurz und kräftig anspannen und sofort wieder ganz lösen. Nicht die Luft anhalten.'],
+  ['bb_aufzug', 'Aufzug', 'Beckenboden, Kontrolle', 'Stell dir einen Aufzug vor: in drei Stufen immer etwas stärker anspannen, kurz oben bleiben, in drei Stufen wieder lösen.'],
+  ['bb_hocke', 'Kegel mit Kniebeuge', 'Beckenboden, Beine', 'Vor dem Hochkommen Beckenboden anspannen und ausatmen, beim Absenken lösen und einatmen.']
 ].map(([id, n, ziel, tipp, wechsel]) => ({ id, n, ziel, tipp, wechsel: !!wechsel }));
 const bewegung = id => BEWEGUNGEN.find(b => b.id === id);
 const KURSARTEN = {
   Yoga: 'Beweglichkeit, Kraft und ruhiger Atem.',
   Pilates: 'Langsame, genaue Übungen für die Körpermitte.',
   'Bauch, Beine, Po': 'Kräftigt genau diese Bereiche. Fett an einer bestimmten Stelle lässt sich damit nicht wegtrainieren, das gelingt nur über das Körpergewicht insgesamt. Die Muskeln darunter werden aber fester.',
-  Beckenboden: 'Für Männer und Frauen: gegen Harnverlust, nach Geburt oder Prostata-Operation und als Vorbeugung. Nach einer Geburt oder Operation und bei Schmerzen erst ärztlich oder physiotherapeutisch abklären.',
+  'Kegelübungen': 'Beckenbodentraining für Männer, umgangssprachlich auch Potenzmuskel-Training. Die Übungen eignen sich genauso für Frauen. Nach einer Operation oder Geburt und bei Schmerzen erst ärztlich oder physiotherapeutisch abklären.',
   Dehnen: 'Bis es zieht, nie bis es schmerzt.',
   Tanz: 'Einfache Latin-Schritte für die Ausdauer, ähnlich wie Zumba.'
 };
@@ -93,9 +99,12 @@ const PROGRAMME = [
   { id: 'b1', art: 'Bauch, Beine, Po', t: 'homeworkout', stufe: 0, n: 'Sanft formen', k: 'Alles am Boden, gelenkschonend', p: [['bruecke', 45], ['muschel', 35], ['beinheben', 30], ['kickback', 30], ['crunch', 40], ['deadbug', 40], ['knie', 25]] },
   { id: 'b2', art: 'Bauch, Beine, Po', t: 'homeworkout', stufe: 1, n: 'Po und Oberschenkel', k: 'Für Gesäß, Innen- und Außenseite', p: [['marsch', 60], ['squat', 45], ['sumo', 45], ['rueckfall', 45], ['standkick', 30], ['kickback', 35], ['hydrant', 35], ['bruecke_ein', 30], ['beinheben', 35], ['oberschenkel', 25], ['ausfall_y', 25]] },
   { id: 'b3', art: 'Bauch, Beine, Po', t: 'homeworkout', stufe: 2, n: 'Rundum fordernd', k: 'Zwei Runden mit Tempo', p: [['marsch', 60], ...Array(2).fill([['squat', 50], ['sumo', 45], ['rueckfall', 50], ['kickback', 35], ['hydrant', 30], ['bruecke_ein', 30], ['crisscross', 40], ['beinsenken', 35], ['climber', 30], ['planke', 40]]).flat(), ['kind', 45]] },
-  { id: 'k1', art: 'Beckenboden', t: 'pilates', stufe: 0, n: 'Beckenboden spüren', k: 'Grundkurs, gut für den Anfang', p: [['bb_liegen', 90], ['bb_sitz', 60], ['bb_vier', 60], ['bb_liegen', 60], ['kind', 40]] },
-  { id: 'k2', art: 'Beckenboden', t: 'pilates', stufe: 1, n: 'Beckenboden kräftigen', k: 'Drei- bis viermal in der Woche', p: [['bb_liegen', 60], ['bb_bruecke', 60], ['bb_vier', 60], ['deadbug', 45], ['bb_sitz', 60], ['bb_stand', 60], ['bb_bruecke', 45], ['kind', 40]] },
-  { id: 'k3', art: 'Beckenboden', t: 'pilates', stufe: 0, n: 'Kurz für zwischendurch', k: 'Im Sitzen und Stehen, überall möglich', p: [['bb_sitz', 75], ['bb_stand', 75], ['bb_sitz', 45]] }
+  { id: 's4', art: 'Dehnen', t: 'dehnen', stufe: 0, n: 'Der Weg zum Spagat', k: 'Vorstufen für Einsteiger, drei- bis viermal in der Woche', p: [['marsch', 90], ['squat', 40], ['beinhinten', 30], ['ausfall_y', 40], ['halbspagat', 45], ['sitzbeuge', 45], ['spagat_q', 60], ['kind', 40]] },
+  { id: 's5', art: 'Dehnen', t: 'dehnen', stufe: 2, n: 'Spagat vertiefen', k: 'Längs und quer, erst nach einigen Wochen mit den Vorstufen', p: [['marsch', 90], ['sprung', 30], ['squat', 40], ['rueckfall', 40], ['hund', 40], ['ausfall_y', 45], ['halbspagat', 45], ['spagat', 45], ['oberschenkel', 25], ['spagat', 60], ['spagat_q', 90], ['knie', 30], ['kind', 45]] },
+  { id: 'k1', art: 'Kegelübungen', t: 'pilates', stufe: 0, n: 'Kegel 1: Muskel finden', k: 'Woche 1 bis 2, täglich. Anspannen und vor allem loslassen lernen', p: [['bb_liegen', 90], ['bb_sitz', 60], ['bb_vier', 60], ['bb_liegen', 60], ['kind', 40]] },
+  { id: 'k2', art: 'Kegelübungen', t: 'pilates', stufe: 1, n: 'Kegel 2: Kraft aufbauen', k: 'Ab Woche 3, drei- bis viermal in der Woche', p: [['katze', 40], ['bb_liegen', 60], ['bb_schnell', 40], ['bb_bruecke', 60], ['bb_vier', 60], ['deadbug', 45], ['bb_aufzug', 60], ['bb_stand', 60], ['kind', 40]] },
+  { id: 'k4', art: 'Kegelübungen', t: 'pilates', stufe: 2, n: 'Kegel 3: Komplettprogramm', k: 'Ab Woche 7. Beckenboden mit Gesäß, Rumpf, Hüfte und Beinen', p: [['marsch', 60], ['katze', 40], ['bb_aufzug', 60], ['bb_schnell', 45], ['bb_bruecke', 60], ['bruecke_ein', 25], ['muschel', 30], ['deadbug', 45], ['bb_hocke', 60], ['bb_stand', 60], ['bb_schnell', 45], ['ausfall_y', 30], ['kind', 45]] },
+  { id: 'k3', art: 'Kegelübungen', t: 'pilates', stufe: 0, n: 'Kegel für zwischendurch', k: 'Im Sitzen und Stehen, unauffällig und überall möglich', p: [['bb_sitz', 60], ['bb_schnell', 40], ['bb_stand', 60], ['bb_sitz', 40]] }
 ];
 /* Ablauf mit Zeiten; vor jeder Bewegung ein paar Sekunden zum Einnehmen der Haltung */
 function ablauf(p) {
@@ -103,5 +112,7 @@ function ablauf(p) {
   p.p.forEach(([id, s]) => { const b = bewegung(id); for (const seite of b.wechsel ? ['rechts', 'links'] : ['']) { l.push({ id, seite, ab: z, start: z + uebergang, bis: z + uebergang + s }); z += uebergang + s; } });
   return l;
 }
+/* Beckenboden im Takt: Sekunden anspannen, Sekunden loslassen */
+const TAKT = { bb_liegen: [5, 5], bb_sitz: [5, 5], bb_vier: [5, 5], bb_bruecke: [6, 6], bb_stand: [2, 4], bb_schnell: [1, 2], bb_aufzug: [9, 9], bb_hocke: [3, 3] };
 const kursDauer = p => ablauf(p).at(-1).bis;
-if (typeof module !== 'undefined') module.exports = { BEWEGUNGEN, PROGRAMME, KURSARTEN, CLIP, ECHT, clipName, ablauf, kursDauer, bewegung };
+if (typeof module !== 'undefined') module.exports = { BEWEGUNGEN, PROGRAMME, KURSARTEN, CLIP, ECHT, clipName, ablauf, kursDauer, bewegung, TAKT };
