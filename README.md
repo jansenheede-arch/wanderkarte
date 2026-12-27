@@ -28,6 +28,8 @@ Eigenständige Web-App im Ordner `fitness/`: https://jansenheede-arch.github.io/
 
 Kalorientagebuch mit rund 300 Lebensmitteln, Barcode-Scanner und Markensuche (Open Food Facts), Abnehmziel mit Tagesbedarf, Gewichtsverlauf, Trainingspläne für Studio und zu Hause mit Satzprotokoll und Pausenuhr, Joggen, Wandern und 36 weitere Aktivitäten, Wasser und Intervallfasten. Alle Angaben bleiben auf dem Gerät.
 
+Der Coach (`fitness/coach.js`) berechnet Gewichte, Sätze und Pausen aus den gespeicherten Trainings, ohne Server. Geführte Kurse (Yoga, Pilates, Dehnen, Latin-Tanz, Bauch-Beine-Po, Beckenboden) stehen in `fitness/bewegung.js`, die Clips in `fitness/clips/`. Der Pausen-Gong (`fitness/klang.js`) ist eine Tonspur und läuft deshalb auch im Hintergrund. Apple Health ist über Kurzbefehle angebunden (`fitness/kurse.js`).
+
 Lebensmittel, Aktivitäten und Übungen ändern: `fitness/daten.js`. Formeln: `fitness/rechnen.js`. Prüfen mit `node fitness/test.mjs`. Danach die Versionsnummer in `fitness/sw.js` erhöhen.
 
 Daten Paddsööker: © OpenStreetMap-Mitwirkende, waymarkedtrails.org, BRouter, FOSSGIS-OSRM, Nominatim, Wikipedia.

@@ -144,28 +144,57 @@ fieldset{border:0;margin:20px 0 0;padding:0}
 .naehr span{font-size:14px;color:var(--leise)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .chips button{min-height:44px;padding:6px 14px;border-radius:22px;background:var(--flaeche);font-weight:500}
-video{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:#000}
+#kamera{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:#000}
+.clip{margin:6px 0 0}
+.clip video{display:block;width:100%;height:min(46vh,420px);object-fit:contain;background:var(--flaeche);border-radius:12px}
+.clip figcaption{font-size:14px;color:var(--leise);margin-top:6px}
+.bildchen{width:72px;height:72px;border-radius:10px;object-fit:cover;background:var(--flaeche);flex:none;display:grid;place-items:center}
+.links{justify-content:flex-start;text-align:start}.links small{display:block;font-weight:400;color:var(--leise);font-size:15px}
+.wahl input[type=checkbox]:checked+span{border-color:var(--bahn);background:var(--bahn);color:#fff}
+.punkte,.schrittliste{margin:12px 0 0;padding-inline-start:22px}.punkte li,.schrittliste li{margin-top:8px}
+
+/* Kurse */
+.kursarten{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.kursarten button{text-align:start;font-weight:600}
+.kursarten img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:var(--flaeche);display:block;margin-bottom:6px}
+.filter [aria-pressed=true]{background:var(--bahn);color:#fff}
+.kurs{padding-top:14px}
+.kurs .clip video{height:min(42vh,480px)}
+.kurs .reihe>.taste{flex:1 1 0;padding-inline:8px}
+.spiegel video{transform:scaleX(-1)}
+.kurskopf{display:flex;align-items:start;justify-content:space-between;gap:14px;margin-top:14px}
+.kurszeit{font:700 54px/1 var(--kopf);font-variant-numeric:tabular-nums}
+.kurszeit.bereit{color:var(--leise)}
+.kursleiste{gap:3px;margin-bottom:0}.kursleiste i{overflow:hidden}.kursleiste b{display:block;height:100%;width:0;background:#fff}
+@media(min-width:700px) and (max-height:900px){.kurs{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}}
 
 /* Training */
 .naechste{margin-top:10px;padding-bottom:4px}
-.naechste ul{margin:10px 0 18px;padding:0;list-style:none;columns:2 200px;column-gap:24px}
-.naechste li{padding-block:3px;break-inside:avoid}
+.naechste ul{margin:10px 0 18px;padding:0;list-style:none}
+.naechste li{display:flex;justify-content:space-between;gap:14px;padding-block:6px;border-top:1px solid #ffffff40}
+.naechste li b{white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
+.text.weiss{color:#fff;text-decoration:underline;text-underline-offset:3px}
 .woche{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:14px;text-align:center;font-size:14px}
 .woche i{display:grid;place-items:center;width:36px;height:36px;margin:4px auto 0;border-radius:50%;border:1.5px solid #ffffff80;font-style:normal;font-weight:600}
 .woche .an{background:#fff;color:#7d2516;border-color:#fff}
 .uebung{padding-block:18px;border-top:1px solid var(--linie)}
 .uebung:first-of-type{border-top:0}
-.uebung>header{display:flex;gap:8px;align-items:start}
+.uebung>header{display:flex;gap:12px;align-items:center}
+.uebung.verbunden{border-top:0;padding-top:0}
+.ssband{border-left:4px solid var(--bahn);padding:4px 10px;font-weight:600}
+.grund{margin-top:8px}.grund:empty{display:none}
 .uebung>header>div{flex:1}
-.satz{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,1fr) 52px;gap:10px;align-items:center;margin-top:8px}
-.satz.ohne{grid-template-columns:28px minmax(0,1fr) 52px}
+.satz{display:grid;grid-template-columns:20px minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr) 52px;gap:8px;align-items:center;margin-top:8px}
+.satz.ohne{grid-template-columns:20px minmax(0,1fr) minmax(0,1fr) 52px}
 .satz.kopf{font-size:14px;color:var(--leise);margin-top:12px}
-.satz input{text-align:center;padding:0 4px!important}
+.satz input{text-align:center;padding:0 4px!important}.satz select{padding:0 2px;text-align:center;text-align-last:center}
 .satz .ok{height:50px;border-radius:10px;border:1.5px solid var(--linie);display:grid;place-items:center;color:var(--leise)}
 .satz.fertig .ok{background:var(--gut);border-color:var(--gut);color:var(--bg)}
-.satz.fertig input{background:var(--flaeche)}
-#pause{position:fixed;z-index:6;left:50%;translate:-50% 0;bottom:calc(16px + env(safe-area-inset-bottom));width:min(420px,calc(100% - 32px));background:var(--rasen);color:#fff;border-radius:14px;padding:10px 12px 10px 18px;display:flex;align-items:center;gap:10px}
-#pause b{font:700 32px var(--kopf);flex:1;font-variant-numeric:tabular-nums}
+.satz.fertig :is(input,select){background:var(--flaeche)}
+#pause{position:fixed;z-index:6;left:50%;translate:-50% 0;bottom:calc(16px + env(safe-area-inset-bottom));width:min(420px,calc(100% - 32px));background:var(--rasen);color:#fff;border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:8px}
+#pause.gleich{background:var(--bahn)}
+#pause .weiter{background:#fff;color:#143f2c;border-radius:10px}
+#pause b{font:700 34px var(--kopf);flex:1;text-align:center;font-variant-numeric:tabular-nums}
 #pause button{min-height:44px;padding-inline:12px;font-weight:600}
 .mitleiste #pause{bottom:calc(96px + env(safe-area-inset-bottom))}
 

@@ -386,5 +386,11 @@ seitstuetz|Seitstütz|Bauch seitlich|SHK|s|0|rumpf2|Körper seitlich in einer Li
 deadbug|Dead Bug|Bauch|SHK|w|0|rumpf3|Rückenlage, gegengleich Arm und Bein strecken, unterer Rücken bleibt am Boden.
 climber|Bergsteiger|Bauch und Ausdauer|HK|s|0|kondi|In der Liegestützposition die Knie abwechselnd zügig zur Brust ziehen.
 burpee|Burpees|Ganzer Körper|H|w|0|kondi2|Hocke, Liegestützposition, zurück, Strecksprung. Leichter: ohne Sprung.
+kreuzheben|Kreuzheben mit Langhantel|Beine hinten|S|w|1|huefte|Stange dicht am Schienbein, Rücken gerade, aus den Beinen hochdrücken. Lass dir die Technik zeigen.
+bulgarisch|Bulgarische Kniebeuge|Beine|SK|w|1|knie2|Hinterer Fuß auf einer Bank, vorderes Knie bleibt über dem Fuß. Zahl gilt je Bein.
+hackenschmidt|Hackenschmidt-Kniebeuge|Beine|S|w|1|knie|Rücken fest am Polster, langsam senken, Fersen bleiben auf der Platte.
+abduktion|Abduktoren am Gerät|Gesäß|S|w|1|huefte2|Aufrecht sitzen, Knie nach außen drücken, langsam zurück.
+dips_barren|Dips am Barren|Trizeps|S|w|0|trizeps|Oberkörper leicht vor, Ellenbogen nach hinten beugen, Schultern tief halten.
+hammercurls|Hammercurls|Bizeps|SK|w|1|bizeps|Daumen zeigen nach oben, Ellenbogen bleiben am Körper, ohne Schwung.
 `.trim().split('\n').map(z => { const [id, n, m, ort, e, kg, muster, tipp] = z.split('|'); return { id, n, m, ort, e, kg: kg === '1', muster, tipp, ...(id === 'klimmzugmaschine' ? { hilfe: true } : {}) }; });
 if (typeof module !== 'undefined') module.exports = { LEBENSMITTEL, AKTIVITAETEN, UEBUNGEN };
