@@ -88,7 +88,6 @@ export const QUELLEN = [
   ['TechNode', 'china', 'technik', 'en', { Technik: 'https://technode.com/feed/' }],
   ['Pandaily', 'china', 'technik', 'en', { Technik: 'https://pandaily.com/feed' }],
   ['SCMP Tech', 'china', 'technik', 'en', { Technik: 'https://www.scmp.com/rss/36/feed' }],
-  ['36Kr', 'china', 'technik', 'zh', { Technik: 'https://36kr.com/feed' }],
   ['ITHome', 'china', 'technik', 'zh', { Technik: 'https://www.ithome.com/rss/' }],
   ['Presseschau China Technik', 'china', 'technik', 'de', { KI: google('China "Künstliche Intelligenz" OR "China KI"'), Autos: google('China Elektroauto OR BYD OR Xpeng'), Roboter: google('China Roboter') }],
   // KI, Autos, Roboter, Technik – Amerika
@@ -98,7 +97,6 @@ export const QUELLEN = [
   ['MIT Technology Review', 'usa', 'technik', 'en', { Technik: 'https://www.technologyreview.com/feed/' }],
   ['Electrek', 'usa', 'technik', 'en', { Autos: 'https://electrek.co/feed/' }],
   ['InsideEVs', 'usa', 'technik', 'en', { Autos: 'https://insideevs.com/rss/articles/all/' }],
-  ['The Robot Report', 'usa', 'technik', 'en', { Roboter: 'https://www.therobotreport.com/feed/' }],
   ['Presseschau USA Technik', 'usa', 'technik', 'de', { KI: google('OpenAI OR Anthropic OR "Google Gemini" OR Nvidia'), Autos: google('Tesla OR Waymo OR Robotaxi'), Roboter: google('USA Roboter OR "Boston Dynamics" OR "Tesla Optimus"') }],
 ].map(([name, land, art, sprache, feeds, hinweis]) => ({ name, land, art, sprache, feeds, hinweis })).concat(ZUSATZ);
 
