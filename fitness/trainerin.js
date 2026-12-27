@@ -53,15 +53,13 @@ function umgebung(r) {                 // weiches Licht aus Fenstern und Deckenl
 
 /* ---------- Figur ---------- */
 const NASS_KOPF = 'uniform float uNass,uStirn;uniform sampler2D tNass;varying vec3 vRuhe;\n';
-/* Die zweite Trainerin entsteht aus demselben Grundnetz mit eigenen Maßen: schlankere Beine, kleinere Oberweite, anderes Gesicht */
-function zweiteForm(p, bein, lid) {
+/* Die zweite Trainerin entsteht aus demselben Grundnetz mit eigenen Maßen: schlankere Beine, kleinere Oberweite. Kopfform, Gesichtshaut und Haare liegen in zwei.bin und gesicht2.jpg */
+function zweiteForm(p, bein) {
   const [hx, hy, hz, kx, ky, kz, fx, fy, fz] = bein;
   for (let i = 0; i < p.length; i += 3) {
     let x = p[i], y = p[i + 1], z = p[i + 2]; const s = x < 0 ? -1 : 1;
     if (z > .1 && z < 1.02 && Math.abs(x) < .32) { const o = z > kz, f = o ? (z - kz) / (hz - kz) : (z - fz) / (kz - fz), ax = s * (o ? kx + (hx - kx) * f : fx + (kx - fx) * f), ay = o ? ky + (hy - ky) * f : fy + (ky - fy) * f, w = o ? .115 * glatt(kz, kz + .16, z) * (1 - glatt(.80, 1.0, z)) : .05 * glatt(.16, .26, z) * (1 - glatt(kz - .12, kz, z)); x = ax + (x - ax) * (1 - w); y = ay + (y - ay) * (1 - w); }
     if (y < -.075 && z > 1.17 && z < 1.46 && Math.abs(x) < .2) { const w = .30 * glatt(1.17, 1.25, z) * (1 - glatt(1.37, 1.46, z)) * (1 - glatt(.15, .2, Math.abs(x))); y = -.075 + (y + .075) * (1 - w); }
-    if (z > 1.5) { const u = (1 - glatt(1.555, 1.625, z)) * glatt(1.5, 1.54, z) * (y < -.02 ? 1 : .4); x *= 1 - .055 * u; z -= .005 * u; const n = Math.exp(-((z - 1.585) ** 2 / .0002 + x * x / .0002)) * (y < -.1 ? 1 : 0); y += .0035 * n; }
-    if (lid && y < -.095) z -= .0014 * glatt(1.6515, 1.6575, z) * (1 - glatt(1.664, 1.676, z)) * (1 - glatt(.012, .024, Math.abs(Math.abs(x) - .032)));
     p[i] = x; p[i + 1] = y; p[i + 2] = z;
   }
 }
@@ -71,22 +69,22 @@ function figur([k, buf, ab], tex, zwei) {
   const skelett = new T.Skeleton(kno, rest.map(m => m.clone().invert())), uni = { uNass: { value: 0 }, uStirn: { value: 0 }, tNass: { value: tex.nass }, uGrund: { value: V(.0185, .050, .064) } }, netze = {}, wo = n => rest[k.knochen.indexOf(n)].elements, bein = ['upperleg01.L', 'lowerleg01.L', 'foot.L'].flatMap(n => { const e = wo(n); return [Math.abs(e[12]), e[13], e[14]]; });
   for (const t of k.teile) {
     const G = new T.BufferGeometry(), P = feld(Uint16Array, t.P, t.n * 3), p = new Float32Array(t.n * 3); for (let i = 0; i < p.length; i++) p[i] = t.min[i % 3] + P[i] / 65535 * (t.max[i % 3] - t.min[i % 3]);
-    if (zwei) zweiteForm(p, bein, !t.name.includes('poly'));
+    { if (zwei[0].haar) zweiteForm(p, bein); const o = zwei[0].teile[t.name]; if (o != null) { const d = new Int16Array(zwei[1].slice(zwei[2] + o, zwei[2] + o + t.n * 6)); for (let i = 0; i < d.length; i++) p[i] += d[i] / 1e6; } }
     G.setAttribute('position', new T.BufferAttribute(p, 3)); G.setAttribute('normal', new T.BufferAttribute(feld(Int8Array, t.N, t.n * 3), 3, true)); G.setAttribute('skinIndex', new T.BufferAttribute(feld(Uint8Array, t.J, t.n * 4), 4)); G.setAttribute('skinWeight', new T.BufferAttribute(feld(Uint8Array, t.W, t.n * 4), 4, true)); G.setIndex(new T.BufferAttribute(feld(Uint16Array, t.X, t.m), 1));
     if (t.U != null) G.setAttribute('uv', new T.BufferAttribute(feld(Uint16Array, t.U, t.n * 2), 2, true));
     if (t.C != null) G.setAttribute('color', new T.BufferAttribute(Float32Array.from(feld(Uint8Array, t.C, t.n * 3), v => (v / 255) ** 2.2), 3));
     if (t.S != null) for (const [n, k] of [['saum', 'S'], ['nahtA', 'D1'], ['nahtB', 'D2'], ['nahtK', 'K']]) G.setAttribute(n, new T.BufferAttribute(t[k] != null ? feld(Int8Array, t[k], t.n) : new Int8Array(t.n).fill(127), 1, true));
     let m;
     if (t.name === 'Human') {
-      m = new T.MeshPhysicalMaterial({ name: zwei ? 'Haut2' : 'Haut', map: tex.haut, normalMap: tex.relief, normalScale: new T.Vector2(1.1, 1.1), roughness: .55, clearcoat: 1, clearcoatRoughness: .22, specularIntensity: .75, color: zwei ? '#f3e6dd' : '#ffffff' });
-      m.onBeforeCompile = s => { Object.assign(s.uniforms, uni); s.vertexShader = 'varying vec3 vRuhe;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvRuhe=position;');
-        s.fragmentShader = NASS_KOPF + s.fragmentShader.replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nif(vRuhe.z>1.62&&vRuhe.y<-.05)diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.16,.07,.05),smoothstep(5.,8.,diffuseColor.r/max(diffuseColor.g,.004)));' + (zwei ? 'if(vRuhe.z>1.535&&vRuhe.z<1.585){float ro=smoothstep(2.6,5.,diffuseColor.r/max(diffuseColor.g,.01));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.40,.125,.095),ro*.75);}' : '') + 'float nassHier=mix(uNass,uStirn,smoothstep(1.52,1.60,vRuhe.z));float nassBild=texture2D(tNass,vMapUv).r;roughnessFactor=mix(.60,clamp(nassBild*.95+.06,.16,.6),nassHier);diffuseColor.rgb=pow(diffuseColor.rgb,vec3(.90,.92,.92))*mix(1.,.94,nassHier);').replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.clearcoat*=nassHier*(1.-smoothstep(.2,.5,nassBild))*.55;')
+      m = new T.MeshPhysicalMaterial({ name: 'Haut', map: tex.haut, normalMap: tex.relief, normalScale: new T.Vector2(1.1, 1.1), roughness: .55, clearcoat: 1, clearcoatRoughness: .22, specularIntensity: .75, color: '#ffffff' });
+      m.onBeforeCompile = s => { Object.assign(s.uniforms, uni, { tGes: { value: tex.gesicht }, uTon2: { value: V(...zwei[0].ton) }, uEck: { value: zwei[0].rechteck } }); s.vertexShader = 'varying vec3 vRuhe;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvRuhe=position;');
+        s.fragmentShader = 'uniform sampler2D tGes;uniform vec3 uTon2;uniform vec4 uEck;' + NASS_KOPF + s.fragmentShader.replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nif(vRuhe.z>1.62&&vRuhe.y<-.05)diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.16,.07,.05),smoothstep(5.,8.,diffuseColor.r/max(diffuseColor.g,.004)));' + ('diffuseColor.rgb*=uTon2;{vec2 g=(vMapUv-uEck.xy)/(uEck.zw-uEck.xy);if(vRuhe.z>1.45&&g.x>.004&&g.y>.004&&g.x<.996&&g.y<.996)diffuseColor.rgb=texture2D(tGes,g).rgb;}') + 'float nassHier=mix(uNass,uStirn,smoothstep(1.52,1.60,vRuhe.z));float nassBild=texture2D(tNass,vMapUv).r;roughnessFactor=mix(.60,clamp(nassBild*.95+.06,.16,.6),nassHier);diffuseColor.rgb=pow(diffuseColor.rgb,vec3(.90,.92,.92))*mix(1.,.94,nassHier);').replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.clearcoat*=nassHier*(1.-smoothstep(.2,.5,nassBild))*.55;')
           .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n{float r_=1.-saturate(dot(geometryNormal,geometryViewDir));reflectedLight.indirectDiffuse+=diffuseColor.rgb*vec3(.20,.055,.025)*r_*r_;}'); };
-      m.customProgramCacheKey = () => zwei ? 'haut2' : 'haut1';
+      m.customProgramCacheKey = () => 'haut';
     } else if (t.name === 'Top' || t.name === 'Leggings') {
       m = new T.MeshStandardMaterial({ roughness: .66, side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 });
       // Abstände zu Saum und Nähten in Schritten von 0,05 mm: so bleiben die Kanten auch aus der Nähe scharf
-      const grund = { value: zwei && t.name === 'Top' ? V(.70, .70, .69) : V(.0185, .050, .064) };
+      const grund = { value: zwei[0].haar && t.name === 'Top' ? V(.70, .70, .69) : V(.0185, .050, .064) };
       m.onBeforeCompile = s => { s.uniforms.uGrund = grund; s.uniforms.uNass = uni.uNass; s.vertexShader = 'attribute float saum,nahtA,nahtB,nahtK;varying vec4 vNaht;varying vec3 vRuhe;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvNaht=vec4(saum,nahtA,nahtB,nahtK)*6.35;vRuhe=position;');
         s.fragmentShader = 'varying vec4 vNaht;varying vec3 vRuhe;uniform vec3 uGrund;uniform float uNass;\nfloat naht(float d,float b){float w=fwidth(d)*.7+.05;return 1.-smoothstep(b-w,b+w,abs(d));}\n' + s.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\nif(vNaht.x<0.)discard;vec3 st=uGrund;{float w=smoothstep(1.34,1.44,vRuhe.z)+smoothstep(1.20,1.14,vRuhe.z)*.8+.25*sin(vRuhe.x*41.+3.*sin(vRuhe.z*33.))*sin(vRuhe.z*47.);st*=1.-.20*uNass*smoothstep(.1,.9,w);}st=mix(st,st*.6,naht(vNaht.x-5.,.9)*.7);st=mix(st,st*.4,max(naht(vNaht.y,1.),naht(vNaht.z,.8))*.75);st=mix(st,vec3(.745,.117,.102),naht(vNaht.w,2.6));diffuseColor.rgb=st;'); };
       m.customProgramCacheKey = () => 'stoff';
@@ -177,13 +175,13 @@ async function bauen() {
   const c = document.createElement('canvas'), r = new T.WebGLRenderer({ canvas: c, antialias: true, powerPreference: 'high-performance' }); r.toneMapping = T.NeutralToneMapping; r.shadowMap.enabled = true; r.shadowMap.type = T.PCFShadowMap;
   c.tabIndex = 0; c.setAttribute('role', 'img');
   const lade = (u, s = true, dreh = false) => new T.TextureLoader().loadAsync('3d/' + u).then(t => { if (s) t.colorSpace = T.SRGBColorSpace; t.flipY = dreh; t.anisotropy = 4; return t; });
-  const [f, haut, relief, nass, auge, wimpern] = await Promise.all([holen('3d/figur.bin'), lade('haut.jpg'), lade('relief.jpg', false), lade('nass.jpg', false), lade('auge.jpg', true, true), lade('wimpern.png', true, true)]);
+  const [f, f1, f2, gesicht1, gesicht2, haut, relief, nass, auge, wimpern] = await Promise.all([holen('3d/figur.bin'), holen('3d/eins.bin'), holen('3d/zwei.bin'), lade('gesicht1.jpg'), lade('gesicht2.jpg'), lade('haut.jpg'), lade('relief.jpg', false), lade('nass.jpg', false), lade('auge.jpg', true, true), lade('wimpern.png', true, true)]);
   const S = new T.Scene(), welt = new T.Group(); welt.rotation.x = -PI / 2; S.add(welt); S.environment = umgebung(r); S.environmentIntensity = .8; S.environmentRotation.x = 0; const zimmer = raum(); welt.add(zimmer);
-  const F = figur(f, { haut, relief, nass, auge, wimpern }), dreh = new T.Group(); dreh.add(F.g); welt.add(dreh); perlen(F);
+  const F = figur(f, { haut, relief, nass, auge, wimpern, gesicht: gesicht1 }, f1), dreh = new T.Group(); dreh.add(F.g); welt.add(dreh); perlen(F);
   const L1 = new T.DirectionalLight('#fff6ea', 2.7), L2 = new T.DirectionalLight('#dfeaff', 1.1); L1.position.set(-2.2, 4.2, 3.2); L2.position.set(2.5, 3, -3.2); L1.castShadow = true; L1.shadow.mapSize.set(2048, 2048); Object.assign(L1.shadow.camera, { left: -2.4, right: 2.4, top: 2.4, bottom: -2.2, near: .5, far: 10 }); L1.shadow.bias = -.0004; L1.shadow.normalBias = .012; L1.shadow.radius = 5; S.add(L1, L1.target, L2); S.add(new T.HemisphereLight('#ffffff', '#cbb9a8', .75));
   const uL = { uL1: { value: V() }, uL2: { value: V() }, uF1: { value: new T.Color('#fff3e2').multiplyScalar(1.15) }, uF2: { value: new T.Color('#dfeaff').multiplyScalar(.7) }, uHim: { value: new T.Color(.42, .42, .45) } }, H = haare(f[0].haar, f[1], f[2], uL); dreh.add(H);
-  const F2 = figur(f, { haut, relief, nass, auge, wimpern }, true), zwei = new T.Group(); zwei.rotation.z = PI; zwei.add(F2.g); dreh.add(zwei); perlen(F2, 1100); creolen(F2);
-  const h2 = H.material.clone(); h2.uniforms = { ...Object.fromEntries(Object.entries(H.material.uniforms).map(([n, u]) => [n, { value: u.value?.clone ? u.value.clone() : u.value }])), ...uL, uVoll: { value: .84 }, uTon: { value: V(.62, .55, .56) } }; const H2 = new T.Mesh(H.geometry.clone(), h2); H2.frustumCulled = false; H2.userData = { ...H.userData, u: h2.uniforms }; H2.geometry.setDrawRange(0, Math.floor(H.userData.voll * .75 / 6) * 6); zwei.add(H2);
+  const F2 = figur(f, { haut, relief, nass, auge, wimpern, gesicht: gesicht2 }, f2), zwei = new T.Group(); zwei.rotation.z = PI; zwei.add(F2.g); dreh.add(zwei); perlen(F2, 1100); creolen(F2);
+  const H2 = haare(f2[0].haar, f2[1], f2[2], uL); H2.userData.u.uTon.value.set(.86, .93, 1.22); H2.userData.u.uBreit.value = .0019; zwei.add(H2);
   const matte = new T.Mesh(new T.BoxGeometry(.68, 1.95, .008), new T.MeshStandardMaterial({ color: '#2a2a2d', roughness: .85 })); matte.position.z = .004; matte.receiveShadow = true; dreh.add(matte);
   const st = Object.fromEntries(Object.entries(STOFF).map(([n, [f, r, m = 0]]) => [n, new T.MeshStandardMaterial({ color: f, roughness: r, metalness: m })])), geraet = new T.Group(), geraet2 = new T.Group(), matte2 = matte.clone(); dreh.add(geraet); zwei.add(geraet2, matte2);
   const cam = new T.PerspectiveCamera(34.5, 1, .08, 40);
@@ -212,7 +210,7 @@ class Buehne {
   }
   /* Die zweite steht um 180 Grad gedreht daneben: von einer sieht man links, von der anderen rechts, von einer hinten, von der anderen vorn */
   aufstellen(b) {
-    const breit = Math.max(0, ...[...b.fest, ...(b.geh?.[0] || [])].map(t => t[0] === 'k' ? t[2][0] : 0)), boden = b.ziel[2] < .62, a = b.cam[0] * PI / 180, r = boden ? (b.matte?.[2] ? [0, 1] : [1, 0]) : breit > .8 ? [1, 0] : [Math.cos(a), -Math.sin(a)];
+    const breit = Math.max(0, ...[...b.fest, ...(b.geh?.[0] || [])].map(t => t[0] === 'k' ? t[2][0] : 0)), boden = !!b.matte && b.ziel[2] < .62, a = b.cam[0] * PI / 180, r = boden ? (b.matte?.[2] ? [0, 1] : [1, 0]) : breit > .8 ? [1, 0] : [Math.cos(a), -Math.sin(a)];
     if (!b.platz) {                       // Platzbedarf über den ganzen Ablauf messen, damit sich beide nie berühren
       const { t, misch, paar } = this, p = V(); let lo = 9, hi = -9; this.teile = []; this.misch = 1; this.paar = false; const w = (x, y) => { const d = x * r[0] + y * r[1]; lo = Math.min(lo, d); hi = Math.max(hi, d); };
       for (let i = 0; i < 9; i++) { this.t = (b.art === 'zy' ? i / 9 * b.n : this.v + i / 8 * (b.n - 1)) / b.fps; this.pose(0); for (const k of this.F.kno) { this.dreh.worldToLocal(k.getWorldPosition(p)); w(p.x, p.y); } }
@@ -224,7 +222,7 @@ class Buehne {
   }
   zuZweit(an) { this.paar = an; this.zwei.visible = an; if (this.b) this.ansicht('start'); }
   teil(t) { const k = t[0] === 'k', g = k ? new T.BoxGeometry(1, 1, 1) : new T.CylinderGeometry(t[3], t[3], 1, t[4]), m = new T.Mesh(t[4] === 6 && !k ? g.toNonIndexed() : g, this.st[t.at(-1)] || this.st.Weiss); if (t[4] === 6 && !k) m.geometry.computeVertexNormals(); m.castShadow = m.receiveShadow = true; this.geraet.add(m); this.legen(m, t); m.userData.z = m.clone(); this.geraet2.add(m.userData.z); return m; }
-  legen(m, t, u = t, f = 0) { const x = i => t[i].map((v, k) => v + (u[i][k] - v) * f); if (t[0] === 'k') { m.position.fromArray(x(1)); m.scale.fromArray(x(2)); } else { const a = V(...x(1)), b = V(...x(2)), d = b.clone().sub(a); m.position.copy(a).add(b).multiplyScalar(.5); m.scale.set(1, d.length(), 1); m.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize()); } }
+  legen(m, t, u = t, f = 0) { const x = i => t[i].map((v, k) => v + (u[i][k] - v) * f); if (t[0] === 'k') { m.position.fromArray(x(1)); m.scale.fromArray(x(2)); if (t.length > 4) m.rotation.x = t[3] + (u[3] - t[3]) * f; } else { const a = V(...x(1)), b = V(...x(2)), d = b.clone().sub(a); m.position.copy(a).add(b).multiplyScalar(.5); m.scale.set(1, d.length(), 1); m.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize()); } }
   stelle() {                            // Stelle im Ablauf als Bildnummer mit Nachkommastellen
     const b = this.b, n = b.n; let x = this.t * b.fps % this.dauer; if (b.art === 'zy') return x; if (x < this.v) return 0; x -= this.v; if (x < n - 1) return x; x -= n - 1; if (x < this.h) return n - 1; x -= this.h; return n - 1 - x;
   }

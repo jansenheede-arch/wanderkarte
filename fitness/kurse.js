@@ -2,9 +2,9 @@
 'use strict';
 const RUHIG = matchMedia('(prefers-reduced-motion:reduce)');
 const videoHtml = c => `<video src="clips/${c}.mp4" poster="clips/${c}.jpg" muted loop playsinline ${RUHIG.matches ? 'controls' : 'autoplay'} preload="metadata" aria-label="Video der Ausführung"></video>`;
-/* Echte Videos bleiben Videos. Alles andere zeigt die Trainerin in 3D, zum Drehen und Heranholen; ohne WebGL läuft der fertige Clip. */
+/* Jede Übung zeigen die beiden Trainerinnen in 3D, zum Drehen und Heranholen; ohne WebGL läuft der fertige Clip. */
 const clipHtml = (id, spiegel) => {
-  const c = clipName(id); if (ECHT.has(c)) return `<figure class="clip">${videoHtml(c)}<figcaption>Video: Goulart, <a href="https://wger.de">wger.de</a>, CC BY-SA 4.0, gekürzt und zugeschnitten</figcaption></figure>`;
+  const c = clipName(id);
   if (Dreh.ohne) return `<figure class="clip">${videoHtml(c)}<figcaption>Vorgeführt von unseren computererzeugten Trainerinnen</figcaption></figure>`;
   const k = (n, t, d, an) => `<button type="button" data-a="dreh" data-n="${n}" aria-label="${t}"${an == null ? '' : ` aria-pressed="${an}"`}>${d}</button>`;
   return `<figure class="clip dreh" data-clip="${c}" ${spiegel ? 'data-spiegel="1"' : ''}><div class="flaeche"><img src="clips/${c}.jpg" alt=""><span class="laedt">3D-Ansicht lädt</span>

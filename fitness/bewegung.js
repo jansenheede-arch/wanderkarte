@@ -1,7 +1,5 @@
 /* Flott: Kurse. Jede Bewegung: [Kennung, Name, Ziel, Anleitung, 1 = beide Seiten]. Der Clip liegt unter clips/<Kennung>.mp4, Ausnahmen in CLIP. */
-const CLIP = { ausfall_y: 'ausfall_t', rueckfall: 'ausfall', bb_bruecke: 'bruecke_y', bb_schnell: 'bb_sitz', bb_aufzug: 'bb_liegen', bb_hocke: 'squat', butterfly: 'butterfly_kabel', rumheben_kh: 'rumheben' };
-/* Echte Aufnahmen von wger.de. Alle anderen Clips zeigen die computererzeugte Trainerin. */
-const ECHT = new Set('kniebeuge beinpresse rumheben beinbeuger hipthrust waden bankdruecken brustpresse schraegbank schulterdruecken seitheben latzug klimmzugmaschine rudern_kabel rudern_lh facepull bizeps_kabel trizeps_kabel ausfall_kh schulter_kh rudern_kh pullover_kh reverse_kh curls_kh trizeps_kh kreuzheben bulgarisch hammercurls hackenschmidt abduktion dips_barren butterfly_kabel'.split(' '));
+const CLIP = { ausfall_y: 'ausfall_t', rueckfall: 'ausfall', bb_bruecke: 'bruecke_y', bb_schnell: 'bb_sitz', bb_aufzug: 'bb_liegen', bb_hocke: 'squat' };
 const clipName = id => CLIP[id] || id;
 const BEWEGUNGEN = [
   ['berg', 'Berghaltung', 'Haltung', 'Steh aufrecht, Füße hüftbreit. Hebe beim Einatmen die Arme, senke sie beim Ausatmen. Schultern bleiben tief.'],
@@ -115,4 +113,4 @@ function ablauf(p) {
 /* Beckenboden im Takt: Sekunden anspannen, Sekunden loslassen */
 const TAKT = { bb_liegen: [5, 5], bb_sitz: [5, 5], bb_vier: [5, 5], bb_bruecke: [6, 6], bb_stand: [2, 4], bb_schnell: [1, 2], bb_aufzug: [9, 9], bb_hocke: [3, 3] };
 const kursDauer = p => ablauf(p).at(-1).bis;
-if (typeof module !== 'undefined') module.exports = { BEWEGUNGEN, PROGRAMME, KURSARTEN, CLIP, ECHT, clipName, ablauf, kursDauer, bewegung, TAKT };
+if (typeof module !== 'undefined') module.exports = { BEWEGUNGEN, PROGRAMME, KURSARTEN, CLIP, clipName, ablauf, kursDauer, bewegung, TAKT };

@@ -125,7 +125,7 @@ const ANLEITUNG = {
   bb_hocke: ['Füße schulterbreit, Arme nach vorn.', 'Mit dem Einatmen in die Hocke, Beckenboden löst sich.|Unten den Beckenboden anspannen.|Mit dem Ausatmen aufrichten, oben kurz halten.', 'Beim Absenken einatmen, beim Hochkommen ausatmen.', 'Beckenboden, Oberschenkel, Gesäß', 'Luft anhalten und pressen.|Knie fallen nach innen.'],
   bb_bruecke: ['Rückenlage, Füße hüftbreit aufgestellt.', 'Zuerst den Beckenboden anspannen.|Dann das Becken heben und kurz halten.|Ablegen und erst danach lösen.', 'Beim Heben ausatmen, oben weiteratmen.', 'Beckenboden, Gesäß', 'Hohlkreuz.|Beckenboden löst sich schon oben.']
 };
-ANLEITUNG.butterfly_kabel = ANLEITUNG.butterfly; ANLEITUNG.rueckfall = ANLEITUNG.ausfall;
+ANLEITUNG.rueckfall = ANLEITUNG.ausfall;
 /* Fertige Anleitung oder null (eigene Übungen) */
 function anleitung(id) {
   const a = ANLEITUNG[id]; if (!a) return null; const L = s => (s || '').split('|').filter(Boolean);

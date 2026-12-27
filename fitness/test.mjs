@@ -39,8 +39,8 @@ const K = lade('bewegung.js'), da = f => fs.existsSync(new URL('clips/' + f, imp
 for (const p of K.PROGRAMME) { assert(D.AKTIVITAETEN.some(a => a.id === p.t), p.id); assert(K.KURSARTEN[p.art], p.art); for (const [id, s] of p.p) assert(K.bewegung(id) && s >= 15, p.id + id); const l = K.ablauf(p); for (let i = 1; i < l.length; i++) assert.equal(l[i].ab, l[i - 1].bis); }
 assert.equal(new Set(K.BEWEGUNGEN.map(b => b.id)).size, K.BEWEGUNGEN.length);
 for (const x of [...D.UEBUNGEN, ...K.BEWEGUNGEN]) for (const e of ['.mp4', '.jpg']) if (!da(K.clipName(x.id) + e)) fehlt.add(K.clipName(x.id)); assert(!fehlt.size, 'Clips fehlen: ' + [...fehlt].join(' '));
-// 3D-Trainerin: jede Übung ohne echtes Video hat eine Bewegungsdatei mit stimmiger Länge
-for (const x of [...D.UEBUNGEN, ...K.BEWEGUNGEN].map(x => K.clipName(x.id)).filter(c => !K.ECHT.has(c)).concat('wischen')) {
+// 3D-Trainerin: jede Übung hat eine Bewegungsdatei mit stimmiger Länge
+for (const x of [...D.UEBUNGEN, ...K.BEWEGUNGEN].map(x => K.clipName(x.id)).concat('wischen')) {
   const b = fs.readFileSync(new URL(`3d/b/${x}.bin`, import.meta.url)), n = b.readUInt32LE(0), k = JSON.parse(b.subarray(4, 4 + n)); assert(k.id === x && k.ort.length === k.n && b.length === 4 + n + k.n * k.va.length * 8, '3D-Bewegung ' + x);
 }
 // Anleitungen: vollständig für alles, was es gibt
