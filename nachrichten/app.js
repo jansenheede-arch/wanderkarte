@@ -3,6 +3,7 @@ const DATEN = 'https://raw.githubusercontent.com/jansenheede-arch/wanderkarte/na
 const LAENDER = { emsland: 'Emsland', deutschland: 'Deutschland', russland: 'Russland', indien: 'Indien', suedkorea: 'Südkorea', china: 'China', usa: 'Amerika' };
 const LNAMEN = { ...LAENDER, welt: 'Welt', sport: 'Sport', '': 'Überblick' };
 const RUBRIKEN = ['Politik', 'Wirtschaft', 'Panorama', 'Kultur', 'Wissen', 'Sport'];
+const SPRACHEN = { en: 'Englischen', ru: 'Russischen', hi: 'Hindi', ko: 'Koreanischen', zh: 'Chinesischen' };
 const TAG = 864e5, $ = s => document.querySelector(s), inhalt = $('#inhalt');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const webadresse = u => /^https?:\/\//i.test(u || '') ? u : '';
@@ -25,8 +26,9 @@ const news = () => daten.artikel.filter(frisch);
 const videos = () => daten.videos.filter(v => frisch(v) && v.d <= 900);
 
 // ---------- Bausteine ----------
+const herkunft = a => a.ot && SPRACHEN[a.sp] ? `aus dem ${SPRACHEN[a.sp]} übersetzt` : '';
 const meldung = (a, gross) => `<button class="m${gross ? ' gross' : ''}" data-a="${esc(a.id)}"><h3>${esc(a.t)}</h3>${a.x ? `<p>${esc(a.x)}</p>` : ''}
-  <span class="info"><b>${esc(LNAMEN[a.l])}</b> · ${esc(a.q)} · ${vor(a.z)}${a.auch?.length ? ` · auch in ${a.auch.length} ${a.auch.length > 1 ? 'weiteren Medien' : 'weiterem Medium'}` : ''}</span></button>`;
+  <span class="info"><b>${esc(LNAMEN[a.l])}</b> · ${esc(a.q)} · ${vor(a.z)}${herkunft(a) ? ' · ' + herkunft(a) : ''}${a.auch?.length ? ` · auch in ${a.auch.length} ${a.auch.length > 1 ? 'weiteren Medien' : 'weiterem Medium'}` : ''}</span></button>`;
 const film = v => `<button class="v" data-v="${esc(v.id)}"><span class="zeit">${I.play}${uhr(v.d)}</span><span><h3>${esc(v.t)}</h3><span class="info">${esc(v.th && v.th !== v.t ? v.th + ' · ' : '')}${esc(v.q)} · ${vor(v.z)}</span></span></button>`;
 const wahl = (feld, eintraege, klein) => `<div class="wahl${klein ? ' klein' : ''}" role="group">${eintraege.map(([w, n]) => `<button data-feld="${feld}" data-wert="${esc(w)}" aria-pressed="${z[feld] === w}">${esc(n)}</button>`).join('')}</div>`;
 const laenderwahl = () => wahl('land', [['', 'Alle gemischt'], ...Object.entries(LAENDER)]);
@@ -108,7 +110,7 @@ function oeffne(a) {
   lesen.innerHTML = `<button class="zu" data-zu aria-label="Schließen">${I.zu}</button><span class="info">${esc(LNAMEN[a.l])} · ${esc(a.r)}</span><h2 id="lesenT">${esc(a.t)}</h2>${a.x ? `<p>${esc(a.x)}</p>` : ''}
     <span class="info">${esc(a.q)}${daten.hinweise?.[a.q] ? ' (' + esc(daten.hinweise[a.q]) + ')' : ''} · ${vor(a.z)}</span>
     ${a.auch?.length ? `<span class="info">Auch bei: ${a.auch.map(esc).join(', ')}</span>` : ''}
-    ${a.ot ? `<details><summary>Automatisch übersetzt. Original anzeigen</summary><p lang="en"><b>${esc(a.ot)}</b></p><p lang="en">${esc(a.ox)}</p></details>` : ''}
+    ${a.ot ? `<details><summary>Automatisch ${herkunft(a) || 'übersetzt'}. Original anzeigen</summary><p lang="${esc(a.sp)}"><b>${esc(a.ot)}</b></p><p lang="${esc(a.sp)}">${esc(a.ox)}</p></details>` : ''}
     <div class="tasten">${u ? (fremd ? `<a class="taste haupt" target="_blank" rel="noopener" href="https://translate.google.com/translate?sl=auto&amp;tl=de&amp;u=${encodeURIComponent(u)}">Ganzen Artikel auf Deutsch lesen</a><a class="taste" target="_blank" rel="noopener" href="${esc(u)}">Original öffnen</a>` : `<a class="taste haupt" target="_blank" rel="noopener" href="${esc(u)}">Ganzen Artikel lesen</a>`) : ''}
     ${'speechSynthesis' in window ? `<button class="taste" id="vor">${I.ton}Vorlesen</button>` : ''}</div>`;
   lesen.showModal();

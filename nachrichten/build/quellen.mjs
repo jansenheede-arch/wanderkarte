@@ -1,6 +1,7 @@
 // Alle Quellen der Nachrichten-App. Neue Zeitung: eine Zeile ergänzen, fertig.
 // [Name, Land, Art, Sprache, { Rubrik: RSS-Adresse }]
 // Art: zeitung | zeitschrift | sender | sport     Rubrik "auto": wird aus dem Text erkannt
+// Sprache: de | en | ru | hi | ko | zh – alles außer de wird übersetzt
 // Land "auto": wird aus dem Text erkannt, Meldungen über andere Länder fallen weg
 //
 // Nicht aufgenommen: russische Staatsmedien (RT, Sputnik, RIA, Iswestija, Rossijskaja Gaseta …),
@@ -36,6 +37,8 @@ export const QUELLEN = [
   ['The Moscow Times', 'russland', 'zeitung', 'en', { auto: 'https://www.themoscowtimes.com/rss/news', Kultur: 'https://www.themoscowtimes.com/rss/arts-and-life' }],
   ['Nowaja Gaseta Europa', 'russland', 'zeitung', 'en', { auto: 'https://novayagazeta.eu/feed/rss/en' }],
   ['The Insider', 'russland', 'zeitschrift', 'en', { auto: 'https://theins.ru/en/feed' }],
+  ['Meduza (Russisch)', 'russland', 'zeitung', 'ru', { auto: 'https://meduza.io/rss/all' }],
+  ['Nowaja Gaseta Europa (Russisch)', 'russland', 'zeitung', 'ru', { auto: 'https://novayagazeta.eu/feed/rss' }],
   ['Presseschau Russland', 'russland', 'zeitung', 'de', { auto: google('Russland OR Moskau OR Kreml'), Sport: google('Russland Sport') }],
 
   // Indien
@@ -43,6 +46,8 @@ export const QUELLEN = [
   ['Times of India', 'indien', 'zeitung', 'en', { auto: 'https://timesofindia.indiatimes.com/rssfeedstopstories.cms', Sport: 'https://timesofindia.indiatimes.com/rssfeeds/4719148.cms' }],
   ['Frontline', 'indien', 'zeitschrift', 'en', { auto: 'https://frontline.thehindu.com/feeder/default.rss' }],
   ['India Today', 'indien', 'zeitschrift', 'en', { auto: 'https://www.indiatoday.in/rss/1206578' }],
+  ['Amar Ujala', 'indien', 'zeitung', 'hi', { auto: 'https://www.amarujala.com/rss/breaking-news.xml' }],
+  ['Hindustan (Hindi)', 'indien', 'zeitung', 'hi', { auto: 'https://api.livehindustan.com/feeds/rss/national/rssfeed.xml' }],
   ['Presseschau Indien', 'indien', 'zeitung', 'de', { auto: google('Indien'), Sport: google('Indien Cricket OR Hockey') }],
 
   // Südkorea
@@ -50,6 +55,9 @@ export const QUELLEN = [
   ['Korea Herald', 'suedkorea', 'zeitung', 'en', { Politik: 'https://www.koreaherald.com/rss/kh_National', Wirtschaft: 'https://www.koreaherald.com/rss/kh_Business', Kultur: 'https://www.koreaherald.com/rss/kh_LifenCulture', Sport: 'https://www.koreaherald.com/rss/kh_Sports' }],
   ['Korea Times', 'suedkorea', 'zeitung', 'en', { auto: 'https://www.koreatimes.co.kr/www/rss/rss.xml', Politik: 'https://www.koreatimes.co.kr/www/rss/nation.xml' }],
   ['Hankyoreh', 'suedkorea', 'zeitung', 'en', { auto: 'https://english.hani.co.kr/rss/' }],
+  ['Hankyoreh (Koreanisch)', 'suedkorea', 'zeitung', 'ko', { auto: 'https://www.hani.co.kr/rss/' }],
+  ['Kyunghyang Shinmun', 'suedkorea', 'zeitung', 'ko', { auto: 'https://www.khan.co.kr/rss/rssdata/total_news.xml' }],
+  ['Dong-A Ilbo', 'suedkorea', 'zeitung', 'ko', { auto: 'https://rss.donga.com/total.xml' }],
   ['Presseschau Südkorea', 'suedkorea', 'zeitung', 'de', { auto: google('Südkorea OR Seoul'), Sport: google('Südkorea Sport') }],
 
   // China
@@ -58,6 +66,9 @@ export const QUELLEN = [
   ['Hong Kong Free Press', 'china', 'zeitung', 'en', { auto: 'https://hongkongfp.com/feed/' }],
   ['Sixth Tone', 'china', 'zeitschrift', 'en', { auto: 'https://www.sixthtone.com/rss' }, 'staatlich'],
   ['The Diplomat', 'china', 'zeitschrift', 'en', { Politik: 'https://thediplomat.com/regions/east-asia/feed/' }],
+  ['Volkszeitung', 'china', 'zeitung', 'zh', { Politik: 'http://www.people.com.cn/rss/politics.xml' }, 'staatlich'],
+  ['China News Service', 'china', 'sender', 'zh', { auto: 'https://www.chinanews.com.cn/rss/scroll-news.xml' }, 'staatlich'],
+  ['RTHK Hongkong', 'china', 'sender', 'zh', { auto: 'https://rthk9.rthk.hk/rthk/news/rss/c_expressnews_clocal.xml' }, 'staatlich'],
   ['Presseschau China', 'china', 'zeitung', 'de', { auto: google('China OR Peking'), Sport: google('China Sport') }],
 
   // USA

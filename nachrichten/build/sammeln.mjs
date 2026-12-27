@@ -5,7 +5,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { XMLParser } from 'fast-xml-parser';
 import { QUELLEN, VIDEO_THEMEN, VIDEO_SPORT, VIDEO_SUCHE } from './quellen.mjs';
 import '../tresor.js';
-import { TAG, landAus, rubrikAus, klartext, kurz, saetze, zeit, kennung, gewichten, videoPasst } from './logik.mjs';
+import { TAG, landAus, rubrikAus, klartext, kurz, saetze, zeit, kennung, gewichten, videoPasst, entgleist } from './logik.mjs';
 
 const PASSWORT = process.env.NACHRICHTEN_PASSWORT || '';
 if (PASSWORT && PASSWORT.length < 12) { console.error('NACHRICHTEN_PASSWORT muss mindestens 12 Zeichen haben.'); process.exit(1); }
@@ -50,8 +50,9 @@ async function feed(q, rubrik, url) {
       if (s.frisch >= JE_FEED) break;
       const z = zeit(i.pubDate ?? i['dc:date'] ?? i.published ?? i.updated, q.land);
       if (!(z > JETZT - frist(q)) || z > JETZT + 36e5) continue;
+      const dicht = /^(?:zh|ko)$/.test(q.sprache); // kommt mit weniger Zeichen aus
       let titel = klartext(i.title), name = q.name;
-      let x = kurz(klartext(i.description ?? i.summary ?? ''));
+      let x = kurz(klartext(i.description ?? i.summary ?? ''), dicht ? 110 : 240);
       const link = klartext(liste(i.link).map(l => typeof l === 'string' ? l : l['@href'] || l['#text'])[0] || i.guid);
       if (q.name.startsWith('Presseschau')) { // Google News: "Titel - Medium", kein Anriss
         const medium = klartext(i.source); x = '';
@@ -59,7 +60,7 @@ async function feed(q, rubrik, url) {
         if (medium && titel.endsWith(' - ' + medium)) titel = titel.slice(0, -medium.length - 3);
         name = medium || name;
       }
-      if (!titel || titel.length < 12 || !/^https?:\/\//.test(link)) continue;
+      if (!titel || titel.length < (dicht ? 6 : 12) || !/^https?:\/\//.test(link)) continue;
       const land = q.land === 'auto' ? landAus(titel + ' ' + x) : q.land;
       if (!land) continue;
       if (x.toLowerCase().startsWith(titel.toLowerCase().slice(0, 60))) x = '';
@@ -67,7 +68,7 @@ async function feed(q, rubrik, url) {
       s.frisch++;
       if (artikel.has(id)) continue;
       artikel.set(id, { id, t: titel, x, u: link, q: name, ...(name !== q.name && { ps: 1 }), a: q.art, l: land, sp: q.sprache,
-        r: rubrik === 'auto' ? rubrikAus(titel + ' ' + x) : rubrik, z: Math.min(z, JETZT), platz: platz++ });
+        r: rubrik === 'auto' ? rubrikAus(titel + ' ' + x) : rubrik, ...(rubrik === 'auto' && { ra: 1 }), z: Math.min(z, JETZT), platz: platz++ });
     }
   } catch (e) { s.fehler = e.cause?.code || e.message; }
 }
@@ -105,28 +106,46 @@ await parallel([
 if (vfehler.length) for (const v of alt.videos) if (v.z > JETZT - TAG && !videos.has(v.id)) videos.set(v.id, v);
 
 // ---- Übersetzen (Opus-MT, läuft im Sammler selbst, kein fremder Dienst) ----
-const alle = [...artikel.values()], fremd = alle.filter(a => a.sp !== 'de');
-let neu = 0;
-if (!process.argv.includes('--ohne-uebersetzung') && fremd.length) {
-  const { pipeline } = await import('@huggingface/transformers');
-  const mt = await pipeline('translation', 'Xenova/opus-mt-en-de', { dtype: 'q8' });
-  const deutsch = async s => {
-    const aus = [];
-    for (const satz of saetze(s)) aus.push((await mt(satz, { max_new_tokens: 160 }))[0].translation_text);
-    return aus.join(' ');
-  };
-  const ende = JETZT + 25 * 6e4;
-  for (const a of fremd) {
-    const v = altNachId.get(a.id);
-    if (v?.ot === a.t && (v.ox || '') === a.x) { Object.assign(a, { ot: a.t, ox: a.x, t: v.t, x: v.x }); continue; }
-    if (Date.now() > ende) { a.weg = 1; continue; } // Rest beim nächsten Lauf
-    try {
-      const t = await deutsch(a.t), x = a.x ? await deutsch(a.x) : '';
-      if (!t) throw new Error('leer');
-      Object.assign(a, { ot: a.t, ox: a.x, t, x }); neu++;
-    } catch (e) { a.weg = 1; console.log('Übersetzung fehlgeschlagen:', a.q, e.message); }
-  }
+// Russisch, Hindi, Koreanisch und Chinesisch gehen über Englisch nach Deutsch.
+const alle = [...artikel.values()], zaehler = {};
+const offen = [];
+for (const a of alle) if (a.sp !== 'de') {
+  const v = altNachId.get(a.id);
+  if (v?.ot === a.t && (v.ox || '') === a.x) Object.assign(a, { ot: a.t, ox: a.x, t: v.t, x: v.x });
+  else { a.weg = 1; offen.push(a); } // bleibt draußen, bis die Übersetzung geklappt hat
 }
+if (!process.argv.includes('--ohne-uebersetzung') && offen.length) {
+  const { pipeline } = await import('@huggingface/transformers');
+  const ende = JETZT + 25 * 6e4;
+  // Übersetzt feld t/x aller Meldungen mit einem Modell; ruft bei Erfolg fertig(a, t, x)
+  async function lauf(modell, liste, bis, fertig) {
+    let mt;
+    try { mt = await pipeline('translation', 'Xenova/' + modell, { dtype: 'q8' }); }
+    catch (e) { console.log('Modell nicht verfügbar:', modell, e.message.slice(0, 120)); return; }
+    const wandle = async s => {
+      const aus = [];
+      for (const satz of saetze(s)) {
+        const w = (await mt(satz, { max_new_tokens: 160 }))[0].translation_text;
+        if (entgleist(w, satz)) return '';
+        aus.push(w);
+      }
+      return aus.join(' ');
+    };
+    for (const a of liste) {
+      if (Date.now() > bis) { console.log('Zeit um bei', modell); break; } // Rest beim nächsten Lauf
+      try { const [t, x] = a.en || [a.t, a.x], nt = await wandle(t); if (nt) fertig(a, nt, x ? await wandle(x) : ''); }
+      catch (e) { console.log('Übersetzung fehlgeschlagen:', a.q, e.message); }
+    }
+    await mt.dispose();
+  }
+  const sprachen = Object.keys(Object.groupBy(offen, a => a.sp)).filter(s => s !== 'en');
+  for (const [i, s] of sprachen.entries()) // höchstens 12 Minuten für alle Landessprachen zusammen
+    await lauf(`opus-mt-${s}-en`, offen.filter(a => a.sp === s), Date.now() + Math.max(0, JETZT + 13 * 6e4 - Date.now()) / (sprachen.length - i), (a, t, x) => { a.en = [t, x]; });
+  await lauf('opus-mt-en-de', offen.filter(a => a.en || a.sp === 'en').sort((a, b) => a.platz - b.platz), ende, (a, t, x) => {
+    Object.assign(a, { ot: a.t, ox: a.x, t, x }); delete a.weg; zaehler[a.sp] = (zaehler[a.sp] || 0) + 1;
+  });
+}
+for (const a of alle) { if (a.ra && a.sp !== 'de') a.r = rubrikAus(`${(a.en || [a.ot || ''])[0]} ${a.t} ${a.x}`); delete a.ra; delete a.en; }
 
 const fertig = gewichten(alle.filter(a => !a.weg), JETZT);
 const kaputt = [...new Set(status.map(s => s.quelle))].filter(q => status.filter(s => s.quelle === q).every(s => s.fehler));
@@ -137,7 +156,7 @@ console.table(status);
 console.log('Videofehler:', vfehler);
 console.log('Meldungen je Land:', Object.fromEntries(Object.entries(Object.groupBy(fertig, a => a.l)).map(([k, v]) => [k, v.length])));
 console.log('Videos je Land:', Object.fromEntries(Object.entries(Object.groupBy(aus.videos, a => a.l)).map(([k, v]) => [k, v.length])));
-console.log('Neu übersetzt:', neu, 'Dauer s:', Math.round((Date.now() - JETZT) / 1000));
+console.log('Neu übersetzt je Sprache:', JSON.stringify(zaehler), 'nicht geschafft:', alle.filter(a => a.weg).length, 'Dauer s:', Math.round((Date.now() - JETZT) / 1000));
 if (fertig.length < 20) { console.error('Zu wenige Meldungen, Ausgabe wird nicht ersetzt.'); process.exit(1); }
 if (PASSWORT) {
   await mkdir('aus', { recursive: true });

@@ -88,6 +88,7 @@ export function gewichten(artikel, jetzt) {
     for (const a of teil) {
       const alter = Math.max(0, Math.min(1, (jetzt - a.z) / TAG));
       a.s = +(3 * Math.min(4, medien.size - 1) + Math.max(0, 3 - a.platz * 0.3) + 2 * (1 - alter)).toFixed(2);
+      if (a.sp && a.sp !== 'de') a.s = +(a.s + 3).toFixed(2); // im Ausland geschrieben: nach vorn
       delete a.auch; delete a.doppelt;
     }
     teil.sort((x, y) => y.s - x.s);
@@ -97,6 +98,16 @@ export function gewichten(artikel, jetzt) {
     }
   }
   return artikel.sort((a, b) => b.s - a.s);
+}
+
+// Erkennt missratene Übersetzungen: leer, Endlosschleife, stehen gebliebene fremde Schrift
+export function entgleist(aus, ein) {
+  if (!aus || !/\p{L}/u.test(aus)) return true;
+  if (/[\p{Script=Cyrillic}\p{Script=Han}\p{Script=Hangul}\p{Script=Devanagari}]/u.test(aus)) return true;
+  if (aus.length > 60 + ein.length * 6) return true;
+  const w = aus.toLowerCase().match(/[\p{L}\d]+/gu) || [], paare = new Map();
+  for (let i = 1; i < w.length; i++) { const p = w[i - 1] + ' ' + w[i], n = (paare.get(p) || 0) + 1; if (n > 3) return true; paare.set(p, n); }
+  return /(.{1,12})\1{4,}/.test(aus.replace(/\s/g, ''));
 }
 
 const UNPASSEND = /Audiodeskription|Gebärdensprache|Originalversion|\(OV\)|\(OmU\)|klare Sprache|Leichte Sprache|Hörfassung|Trailer|vor 20 Jahren/i;

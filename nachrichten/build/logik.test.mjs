@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { landAus, rubrikAus, klartext, kurz, zeit, gewichten, videoPasst } from './logik.mjs';
+import { landAus, rubrikAus, klartext, kurz, zeit, gewichten, videoPasst, entgleist } from './logik.mjs';
 
 test('Land erkennen', () => {
   assert.equal(landAus('Unfall in Lingen'), 'emsland');
@@ -39,4 +39,14 @@ test('Videos: höchstens 15 Minuten und 24 Stunden', () => {
   assert.ok(!videoPasst({ ...v, duration: 901 }, j));
   assert.ok(!videoPasst({ ...v, timestamp: j / 1000 - 90000 }, j));
   assert.ok(!videoPasst({ ...v, title: 'x (Gebärdensprache)' }, j));
+});
+test('Missratene Übersetzungen fallen auf', () => {
+  assert.ok(!entgleist('Präsident besucht Seoul und spricht über Handel', '대통령 서울 방문 무역 논의'));
+  assert.ok(entgleist('', 'x')); assert.ok(entgleist('Der Mann и ушел', 'x'));
+  assert.ok(entgleist('das ist das ist das ist das ist das ist', 'Привет мир как дела'));
+  assert.ok(entgleist('nein, nein, nein, nein, nein, nein, nein', 'नमस्ते दुनिया कैसे हो'));
+});
+test('Im Ausland Geschriebenes steht vor deutscher Presseschau', () => {
+  const z = Date.now(), r = gewichten([{ t: 'Erste Sache hier', q: 'A', l: 'china', sp: 'de', z, platz: 0 }, { t: 'Ganz anderes Thema', q: 'B', l: 'china', sp: 'zh', z, platz: 3 }], z);
+  assert.equal(r[0].q, 'B');
 });
