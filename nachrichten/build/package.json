@@ -1,0 +1,3 @@
+{ "name": "nachrichten-sammler", "private": true, "type": "module",
+  "scripts": { "sammeln": "node sammeln.mjs", "test": "node --test" },
+  "dependencies": { "@huggingface/transformers": "4.3.2", "fast-xml-parser": "5.12.2" } }
