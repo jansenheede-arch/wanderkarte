@@ -13,6 +13,7 @@ fs.mkdirSync(out, { recursive: true });
 
 const rows = fs.readFileSync(new URL('laender.txt', import.meta.url), 'utf8').split('\n').filter(l => l && l[0] !== '#').map(l => l.split('|'));
 const zusatz = new Map(fs.readFileSync(new URL('laender2.txt', import.meta.url), 'utf8').split('\n').filter(l => l && l[0] !== '#').map(l => l.split('|')).map(r => [r[0], r.slice(1)]));
+for (const l of fs.readFileSync(new URL('laender3.txt', import.meta.url), 'utf8').split('\n')) { const r = l.split('|'); if (r.length === 3 && l[0] !== '#') zusatz.get(r[0]).push(r[1], r[2]); }
 const own = new Set(rows.map(r => r[0]));
 const byN = new Map(wc.map(c => [c.ccn3, c])), by3 = new Map(wc.map(c => [c.cca3, c])), by2 = new Map(wc.map(c => [c.cca2, c]));
 const nameFix = { Kosovo: 'XK', 'N. Cyprus': 'CY', Somaliland: 'SO' };

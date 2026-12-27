@@ -6,7 +6,7 @@ Bereits gesprochene Sätze liegen im Zwischenordner und werden wiederverwendet."
 import json, os, re, subprocess, sys
 import numpy as np
 HIER = os.path.dirname(os.path.abspath(__file__))
-STIMME, SCHRITTE, TEMPO, SR = 1, 8, 1.0, 44100
+STIMME, SCHRITTE, TEMPO, SR = 1, 8, .82, 44100
 KANN = set('en ko ja ar bg cs da de el es et fi fr hi hr hu id it lt lv nl pl pt ro ru sk sl sv tr uk vi'.split())
 E = ['null', 'ein', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn', 'elf', 'zwölf', 'dreizehn', 'vierzehn', 'fünfzehn', 'sechzehn', 'siebzehn', 'achtzehn', 'neunzehn']
 Z = ['', '', 'zwanzig', 'dreißig', 'vierzig', 'fünfzig', 'sechzig', 'siebzig', 'achtzig', 'neunzig']
@@ -20,7 +20,7 @@ def wort(n, hundert=False):
 def ordnung(n): return {1: 'ersten', 3: 'dritten', 7: 'siebten'}.get(n) or wort(n) + ('ten' if n < 20 else 'sten')
 MON = 'Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember'
 def sprechtext(t):
-    t = t.replace('St. ', 'Sankt ').replace('D.C.', 'D C').replace('K2', 'K zwei').replace('Formel-1-', 'Formel-eins-').replace('N\'Djamena', 'Ndschamena')
+    t = t.replace('St. ', 'Sankt ').replace('D.C.', 'D C').replace('K2', 'K zwei').replace('Formel-1-', 'Formel-eins-').replace('N\'Djamena', 'Ndschamena').replace('T. rex', 'T rex')
     t = re.sub(r'(\d{1,2})\. (?=' + MON + ')', lambda m: ordnung(int(m[1])) + ' ', t)
     t = re.sub(r'(\d{4})er-', lambda m: wort(int(m[1]), True) + 'er ', t)
     t = re.sub(r'\d{1,3}(?:\.\d{3})+', lambda m: wort(int(m[0].replace('.', ''))), t)
@@ -42,7 +42,7 @@ def modell(M):
 def sprechen(so, tts, t, lang):
     best = None
     for versuch in range(4):
-        g = so.GenerationConfig(); g.sid = STIMME; g.num_steps = SCHRITTE; g.speed = TEMPO * (.8 if len(t) <= 18 else 1);  # kurze Wörter ruhiger sprechen
+        g = so.GenerationConfig(); g.sid = STIMME; g.num_steps = SCHRITTE; g.speed = TEMPO - (.1 if len(t) <= 18 else .05 if len(t) <= 35 else 0)  # kurze Sätze noch ruhiger
         g.extra['lang'] = lang
         x = zuschneiden(np.array(tts.generate(t, g).samples, dtype=np.float32)); d = len(x) / SR; r = len(t) / max(d, .01)
         gut = .25 < d and (6.5 < r < 20 if len(t) > 25 else d < 1.2 + len(t) * .13)

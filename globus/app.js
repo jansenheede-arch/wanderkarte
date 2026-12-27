@@ -1,5 +1,5 @@
 'use strict';
-/* Weltkieker – sprechender Globus. Daten in daten/, Texte in build/laender.txt und laender2.txt */
+/* Die Urlauber auf Tour – sprechender Globus. Daten in daten/, Texte in build/laender*.txt */
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 const misch = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -123,25 +123,29 @@ function rund(n) {
 }
 const liste = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' und ' + a.at(-1);
 
-/* ---------- Die Funktionen 1 bis 10 ---------- */
+/* ---------- Die Funktionen ---------- */
 let L, LAND, GEBIET;
+// Bild, Beschriftung, Kachelfarbe, „für …“, „Tippe auf …“
 const FUNK = [
-  ['Land', '#e2402b', '#fff', 'etwas über das Land'], ['Stadt', '#1f6fd1', '#fff', 'die Hauptstadt und die Menschen'],
-  ['Sprache', '#7b3fb5', '#fff', 'die Sprache'], ['Tiere', '#16794a', '#fff', 'Tiere und Natur'],
-  ['Essen', '#ff9f2e', '#17264a', 'das Essen'], ['Orte', '#0c7f8c', '#fff', 'tolle Orte'],
-  ['Staunen', '#c42a78', '#fff', 'etwas zum Staunen'], ['Flagge', '#a35a00', '#fff', 'die Flagge'], ['Feste', '#4a4fc4', '#fff', 'Feste und Musik'], ['Quiz', '#17264a', '#fff', 'das Quiz'],
-], QUIZ = 10;
-const ZAHLWORT = ['', 'Eins', 'Zwei', 'Drei', 'Vier', 'Fünf', 'Sechs', 'Sieben', 'Acht', 'Neun', 'Zehn'];
+  ['land', 'Land', '#d9ecff', 'etwas über das Land', 'die Landkarte'], ['stadt', 'Stadt', '#e3e2fb', 'die Hauptstadt und die Menschen', 'die Hochhäuser'],
+  ['sprache', 'Sprache', '#fff0bd', 'die Sprache', 'die Hand'], ['tiere', 'Tiere', '#ffe3c2', 'Tiere und Natur', 'den Löwen'],
+  ['dinos', 'Dinos', '#d6f2cf', 'Dinosaurier', 'den Dinosaurier'], ['essen', 'Essen', '#ffdcd6', 'das Essen', 'die Pizza'],
+  ['orte', 'Orte', '#dcefef', 'tolle Orte', 'die Burg'], ['staunen', 'Staunen', '#ffeeb0', 'etwas zum Staunen', 'das Sternengesicht'],
+  ['schaetze', 'Schätze', '#fbe0ee', 'alte Schätze', 'die Krone'], ['flagge', 'Flagge', '#dfe9f7', 'die Flagge', 'die kleine Fahne'],
+  ['feste', 'Feste', '#eedffa', 'Feste und Musik', 'das Konfetti'], ['quiz', 'Quiz', '#ffd98a', 'das Quiz', 'den Pokal'],
+], QUIZ = 12;
+const FELD = { 4: 0, 6: 1, 7: 2, 8: 3, 10: 4, 11: 5, 5: 6, 9: 7 }; // Funktion → Stelle in den Ländertexten
+const ZAHLWORT = ['', 'Eins', 'Zwei', 'Drei'];
 // Feste Sätze: einzeln eingesprochen
 const SAG = {
-  wahl: ['Was möchtest du wissen?', 'Such dir eine Zahl aus!', 'Drück eine Zahl, dann erzähle ich dir etwas!', 'Was wollen wir entdecken?'],
-  vor: { 4: ['Schau mal, wer hier lebt!', 'Jetzt geht es zu den Tieren!'], 5: ['Mmh, jetzt wird es lecker!', 'Hast du Hunger? Dann hör mal zu!'], 6: ['Komm mit, ich zeige dir etwas!', 'Das würde ich gern mit dir besuchen!'],
-    7: ['Pass auf, jetzt kommt etwas zum Staunen!', 'Wusstest du das schon?'], 8: ['Schauen wir uns die Flagge an!'], 9: ['Jetzt wird gefeiert!', 'Musik an, es geht los!'] },
+  wahl: ['Was möchtest du wissen?', 'Such dir ein Bild aus!', 'Tippe auf ein Bild, dann erzähle ich dir etwas!', 'Was wollen wir entdecken?'],
+  vor: { 4: ['Schau mal, wer hier lebt!', 'Jetzt geht es zu den Tieren!'], 5: ['Komm, wir gehen auf Dinosuche!', 'Achtung, jetzt geht es um Dinosaurier!'], 6: ['Mmh, jetzt wird es lecker!', 'Hast du Hunger? Dann hör mal zu!'], 7: ['Komm mit, ich zeige dir etwas!', 'Das würde ich gern mit dir besuchen!'],
+    8: ['Pass auf, jetzt kommt etwas zum Staunen!', 'Wusstest du das schon?'], 9: ['Komm, wir gehen auf Schatzsuche!', 'Was haben die Forscher hier wohl entdeckt?'], 10: ['Schauen wir uns die Flagge an!'], 11: ['Jetzt wird gefeiert!', 'Musik an, es geht los!'] },
   gut: ['Richtig! Super gemacht!', 'Ja, genau! Ein Stern für dich!', 'Stimmt! Du kennst dich aus!', 'Klasse! Das ist richtig!'],
   gefunden: ['Gefunden! Bravo!', 'Ja, da ist es! Prima!', 'Volltreffer!'],
 };
-const nummer = (f, i) => `Nummer ${i + 1}: ${['das Land', 'die Hauptstadt', 'die Sprache', 'die Tiere', 'das Essen', 'tolle Orte', 'etwas zum Staunen', 'die Flagge', 'die Feste', 'das Quiz'][i]}.`;
-const tippZu = n => `Drück die ${n} für ${FUNK[n - 1][3]}.`;
+const tippZu = n => `Tippe auf ${FUNK[n - 1][4]} für ${FUNK[n - 1][3]}.`;
+const FERTIG = 'Jetzt weißt du viel! Tippe auf den Pokal für das Quiz.';
 const ergebnis = (n, m) => `Du hattest ${n} von ${m} richtig.`;
 const sucheErgebnis = n => `Geschafft! Du hast ${n} von 5 Ländern selbst gefunden.`;
 const HAUPT = {
@@ -166,7 +170,7 @@ function vergleich(l) {
   return m > 500 ? 'Das ist winzig: kleiner als viele deutsche Städte.' : `Es würde ungefähr ${m} Mal in Deutschland hineinpassen.`;
 }
 function geschichte(l, n) {
-  const [tiere, essen, sehen, staunen, flg, feste] = l.t, N = gross(nom(l)), viele = mz(l);
+  const N = gross(nom(l)), viele = mz(l);
   if (l.c === 'AQ' && n < 4) return [[
     'Die Antarktis liegt rund um den Südpol. Sie ist kein Land, sondern ein Kontinent, und fast ganz mit Eis bedeckt. Sie ist etwa 40 Mal so groß wie Deutschland.',
     'Hier gibt es keine Hauptstadt und keine Städte. Nur Forscherinnen und Forscher wohnen hier, im Sommer einige tausend, im Winter etwa tausend.',
@@ -193,7 +197,8 @@ function geschichte(l, n) {
     if (b) r.push(`Und auf ${SPRACHEN[b][0]}:`, g(b));
     return [...r, 'Jetzt bist du dran. Sprich es laut nach!'];
   }
-  return [[tiere], [essen], [sehen], [staunen], [flg], [feste]][n - 4];
+  const t = l.t[FELD[n]];
+  return [t === '?' ? 'Von hier kenne ich noch keinen berühmten Dinosaurierfund. Vielleicht entdeckst du eines Tages den ersten!' : t === 'V' ? 'Dieses Land ist erst aus dem Meer aufgetaucht, als die Dinosaurier schon ausgestorben waren. Hier gibt es also keine Dinoknochen.' : t];
 }
 
 /* ---------- Zustand und Bedienfeld ---------- */
@@ -207,8 +212,8 @@ const ico = n => `<svg viewBox="0 0 24 24">${ICO[n]}</svg>`;
 function heim(sagen) {
   zustand = 'heim'; land = null; spiel = null; markiert = null;
   kopf('Wohin reisen wir?'); $('zu').hidden = $('nochmal').hidden = true; tasten.className = '';
-  tasten.innerHTML = [['such', 'Land suchen', '#1f6fd1'], ['ziel', 'Suchspiel', '#e2402b'], ['wurf', 'Zufall', '#16794a'], ['ton', 'Stimme', '#17264a']]
-    .map(([a, t, f]) => `<button data-a="${a}" style="--f:${f};--s:#fff">${ico(a)}${t}</button>`).join('');
+  tasten.innerHTML = [['such', 'suchen', 'Land suchen', '#d9ecff'], ['ziel', 'ziel', 'Suchspiel', '#ffdcd6'], ['wurf', 'zufall', 'Zufall', '#d6f2cf'], ['ton', 'stimme', 'Stimme', '#fff0bd']]
+    .map(([a, b, t, f]) => `<button data-a="${a}" style="--f:${f}"><img src="bilder/${b}.svg" alt="">${t}</button>`).join('');
   const t = 'Dreh den Globus mit dem Finger und tippe auf ein Land.';
   if (sagen) { $('nochmal').hidden = true; erzaehl([sagen, t]); } else { still(); erzaehlStumm(t + (sterne ? ` Du hast schon ${sterne} ${sterne === 1 ? 'Stern' : 'Sterne'} gesammelt.` : '')); }
   blattNeu();
@@ -219,11 +224,9 @@ function zeigeLand(l, vorweg = '') {
   if (zustand === 'start') return;
   zustand = 'land'; land = l; markiert = l.c; spiel = null;
   kopf(l.n, flagge(l.c)); $('zu').hidden = false; menue();
-  erste = merk.get('erklaert', 0) < 2;
   const hallo = `${vorweg ? vorweg + ' ' : ''}${dasIst(l)}`;
   if (ac && !eigene()) ladeTon(l.c).catch(() => {});
-  if (erste) { merk.set('erklaert', merk.get('erklaert', 0) + 1); erzaehl([hallo, 'Was möchtest du wissen?', ...FUNK.map(nummer), 'Drück eine Zahl!']); }
-  else erzaehl([hallo, eins(SAG.wahl)]);
+  erzaehl([hallo, ...(erste ? ['Was möchtest du wissen?', 'Tippe auf ein Bild, dann erzähle ich dir etwas!'] : [eins(SAG.wahl)])]); erste = false;
   blattNeu(); fliegZu(l);
 }
 let erste = true;
@@ -231,17 +234,42 @@ const dasIst = l => `Das ${mz(l) ? 'sind' : 'ist'} ${nom(l)}.`, woIst = l => `Wo
 function nochmal(aktiv) { const b = $('nochmal'); b.hidden = false; b.innerHTML = ico(aktiv ? 'stopp' : 'ton'); b.setAttribute('aria-label', aktiv ? 'Stopp' : 'Nochmal hören'); b.dataset.stopp = aktiv ? 1 : ''; }
 function menue(aktiv) {
   tasten.className = '';
-  tasten.innerHTML = FUNK.map(([t, f, s], i) => `<button data-n="${i + 1}" class="${aktiv === i + 1 ? 'lauft ' : ''}${war[land.c]?.[i + 1] ? 'war' : ''}" style="--f:${f};--s:${s}"><strong>${i + 1}</strong>${t}</button>`).join('')
-    ;
-  tasten.classList.add('zehn'); nochmal(aktiv);
+  tasten.innerHTML = FUNK.map(([b, t, f], i) => `<button data-n="${i + 1}" class="${aktiv === i + 1 ? 'lauft ' : ''}${war[land.c]?.[i + 1] ? 'war' : ''}" style="--f:${f}"><img src="bilder/${b}.svg" alt="">${t}</button>`).join('') + (land.c === 'DE' ? '<button data-ems class="extra" style="--f:#d6f2cf"><img src="bilder/emsland.svg" alt="">Extra: das Emsland</button>' : '');
+  tasten.classList.add('bilder'); nochmal(aktiv);
 }
 function drueck(n) {
   if (n === QUIZ) return quizStart();
   const w = war[land.c] ||= {}; w[n] = 1; menue(n);
-  const l = land, naechste = [1, 2, 3, 4, 5, 6, 7, 8, 9].find(i => !w[i]);
-  const tipp = naechste ? tippZu(naechste) : w[QUIZ] ? '' : 'Jetzt weißt du viel! Drück die 10 für das Quiz.';
+  const l = land, naechste = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].find(i => !w[i]);
+  const tipp = naechste ? tippZu(naechste) : w[QUIZ] ? '' : FERTIG;
   erzaehl([l.c !== 'AQ' && SAG.vor[n] ? eins(SAG.vor[n]) : '', ...geschichte(l, n), tipp].filter(Boolean), () => { if (zustand === 'land' && land === l) menue(); });
   blattNeu();
+}
+
+/* ---------- Emsland: Extra-Seite bei Deutschland ---------- */
+const HEEDE = [7.3, 52.99];
+const EMS = [
+  ['emsland', 'Emsland', '#d6f2cf', 'Das Emsland liegt ganz im Nordwesten von Deutschland, direkt neben den Niederlanden. Es heißt nach dem Fluss Ems. Der Landkreis Emsland ist sogar größer als das ganze Saarland.'],
+  ['heede', 'Heede', '#ffe3c2', 'Heede ist ein Dorf an der Ems. Bis zur Grenze der Niederlande ist es nur ein kurzes Stück. Hier gibt es eine uralte Linde, einen großen Badesee und einen bekannten Ort zum Beten.'],
+  ['maria', 'Maria', '#fff0bd', 'Im November 1937 erzählten vier Mädchen aus Heede, dass ihnen die Mutter Gottes erschienen ist. Drei Jahre lang berichteten sie immer wieder davon. Bis heute kommen viele Menschen nach Heede, um dort zu beten und eine Kerze anzuzünden.'],
+  ['linde', 'Linde', '#dff0c4', 'Die dicke Linde von Heede ist mindestens 600 Jahre alt. Einmal um den Stamm herum sind es rund 17 Meter. Ungefähr zwölf Kinder müssen sich an den Händen halten, um sie zu umarmen. Im Jahr 2019 wurde sie der erste Nationalerbe-Baum in Deutschland.'],
+  ['see', 'Heeder See', '#d9ecff', 'Der Heeder See war früher ein Baggersee. Heute kannst du hier baden, denn der Strand ist etwa 700 Meter lang. Beim Wasserski zieht dich ein langes Seil über das Wasser. Halt dich gut fest!'],
+  ['moor', 'Moor', '#e8dccb', 'Früher war im Emsland überall Moor. Der Boden dort ist weich und nass wie ein Schwamm. Im Moormuseum in Groß Hesepe kannst du riesige Pflüge sehen, die das Moor umgegraben haben.'],
+  ['werft', 'Schiffe', '#ffdcd6', 'In Papenburg baut die Meyer Werft riesige Kreuzfahrtschiffe. Wenn eins fertig ist, fährt es ganz vorsichtig über die schmale Ems bis zur Nordsee. Dann stehen viele Menschen am Ufer und winken.'],
+], EMS_HALLO = ['Willkommen im Emsland!', 'Tippe auf ein Bild, dann erzähle ich dir etwas!'];
+function emsMenue(aktiv) {
+  tasten.className = 'bilder ems';
+  tasten.innerHTML = [...EMS, ['zurueck', 'Zurück', '#eef0f5']].map(([b, t, f], i) => `<button data-e="${i}" class="${aktiv === i ? 'lauft ' : ''}${war.EMS?.[i] ? 'war' : ''}" style="--f:${f}"><img src="bilder/${b}.svg" alt="">${t}</button>`).join('');
+  nochmal(aktiv !== undefined);
+}
+function emsland() {
+  zustand = 'ems'; kopf('Emsland', '🌲'); $('zu').hidden = false; emsMenue();
+  erzaehl(EMS_HALLO); blattNeu(); requestAnimationFrame(() => { messen(); flug({ p: HEEDE, z: 26 }); });
+}
+function emsDrueck(i) {
+  if (i === EMS.length) return zeigeLand(LAND.DE);
+  (war.EMS ||= {})[i] = 1; kopf(EMS[i][1], '🌲'); emsMenue(i);
+  erzaehl([EMS[i][3]], () => { if (zustand === 'ems') emsMenue(); }); blattNeu();
 }
 
 /* ---------- Quiz zu einem Land ---------- */
@@ -293,7 +321,7 @@ function quizAntwort(i) {
 }
 function quizEnde() {
   const s = spiel, l = s.l; spiel = null; zustand = 'land'; land = l; markiert = l.c; kopf(l.n, flagge(l.c)); menue();
-  erzaehl(['Fertig!', ergebnis(s.gut, s.fr.length), s.gut === s.fr.length ? 'Fantastisch, alles richtig!' : s.gut ? 'Das war gut!' : 'Hör dir die Zahlen eins bis neun an und versuch es noch einmal!', { zeig: `Du hast jetzt ${sterne} ${sterne === 1 ? 'Stern' : 'Sterne'}.`, sag: [] }]);
+  erzaehl(['Fertig!', ergebnis(s.gut, s.fr.length), s.gut === s.fr.length ? 'Fantastisch, alles richtig!' : s.gut ? 'Das war gut!' : 'Tippe erst auf die anderen Bilder und versuch es dann noch einmal!', { zeig: `Du hast jetzt ${sterne} ${sterne === 1 ? 'Stern' : 'Sterne'}.`, sag: [] }]);
   blattNeu();
 }
 
@@ -302,7 +330,7 @@ const LEICHT = 'DE FR ES IT GB PL SE NO FI TR UA RU EG DZ LY ZA MG SD CD NG KE E
 function sucheStart() { land = null; zustand = 'suche'; spiel = { art: 'suche', ziele: misch(LEICHT).slice(0, 5).map(c => LAND[c]), i: -1, gut: 0 }; markiert = null; sucheFrage('Wir spielen Länder suchen!'); }
 function sucheFrage(vor = '') {
   const s = spiel; s.i++; s.fehl = 0; s.zeit = false; markiert = null;
-  if (s.i >= s.ziele.length) { const g = s.gut; return heim(sucheErgebnis(g) + (g > 3 ? ' Du bist ein echter Weltkieker!' : '')); }
+  if (s.i >= s.ziele.length) { const g = s.gut; return heim(sucheErgebnis(g) + (g > 3 ? ' Du bist ein echter Weltentdecker!' : '')); }
   const l = s.ziele[s.i]; kopf(`Finde ${akk(l)}!`, flagge(l.c)); $('zu').hidden = false;
   tasten.className = 'drei';
   nochmal(); if (ac && !eigene()) ladeTon(l.c).catch(() => {});
@@ -349,11 +377,11 @@ function suchen() {
 }
 function stimmeDlg() {
   ladeStimmen(); const d = deutsche(), an = eigene() ? merk.get('stimme') : '';
-  dialog('Stimme', `<label for="wer">Wer soll sprechen?</label><select id="wer"><option value="">Weltkieker-Stimme (empfohlen)</option>${d.map(v => `<option value="${esc(v.voiceURI)}"${v.voiceURI === an ? ' selected' : ''}>Handy: ${esc(v.name)}</option>`).join('')}</select>
+  dialog('Stimme', `<label for="wer">Wer soll sprechen?</label><select id="wer"><option value="">Unsere Stimme (empfohlen)</option>${d.map(v => `<option value="${esc(v.voiceURI)}"${v.voiceURI === an ? ' selected' : ''}>Handy: ${esc(v.name)}</option>`).join('')}</select>
     <div id="schnell"${an ? '' : ' hidden'}><label>Wie schnell?</label><div class="wahl">${[['Langsam', .8], ['Normal', .95], ['Schnell', 1.15]].map(([t, v]) => `<button data-v="${v}" class="${tempo() === v ? 'an' : ''}">${t}</button>`).join('')}</div></div>
     <p><button class="haupt" id="probe">Stimme anhören</button></p>
     <p><b>Kein Ton?</b> Dreh die Lautstärke hoch. Schalte beim iPhone auch den Stummschalter aus.</p>
-    <p><small>Die Weltkieker-Stimme ist computererzeugt. Karte: Natural Earth. Länderdaten: world-countries (ODbL), Unicode CLDR. Einwohnerzahlen und Flächen sind gerundet. Der Fortschritt bleibt nur auf diesem Gerät.</small></p><p class="recht"><a href="impressum.html#impressum">Impressum</a> <a href="impressum.html#datenschutz">Datenschutz</a></p>`);
+    <p><small>Unsere Stimme ist computererzeugt. Bilder: Fluent Emoji. Karte: Natural Earth. Länderdaten: world-countries (ODbL), Unicode CLDR. Einwohnerzahlen und Flächen sind gerundet. Der Fortschritt bleibt nur auf diesem Gerät.</small></p><p class="recht"><a href="impressum.html#impressum">Impressum</a> <a href="impressum.html#datenschutz">Datenschutz</a></p>`);
   const probe = () => sprich(saetze(PROBE).map(t => ({ t })));
   $('wer').onchange = e => { merk.set('stimme', e.target.value); $('schnell').hidden = !e.target.value; probe(); };
   $('probe').onclick = probe;
@@ -365,6 +393,7 @@ function zeigHinweis(t) { if (hinweis) return; hinweis = true; const e = documen
 
 tasten.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.e) return emsDrueck(+d.e); if ('ems' in d) return emsland();
   if (d.n) return drueck(+d.n);
   if (d.q) return quizAntwort(+d.q);
   if (d.a === 'such') suchen();
@@ -374,11 +403,10 @@ tasten.addEventListener('click', e => {
   if (d.a === 'tipp') { const z = spiel.ziele[spiel.i]; if (!spiel.zeit) erzaehl([geschichte(z, 1)[0], z.t[0]]); }
   if (d.a === 'zeig') sucheZeig();
   });
-$('nochmal').onclick = () => { if ($('nochmal').dataset.stopp) { still(); if (land) menue(); } else if (letztes && !spiel?.zeit) erzaehl(letztes.teile, letztes.danach); };
-$('zu').onclick = () => { if (zustand === 'quiz') { const l = spiel.l; spiel = null; zustand = 'land'; land = l; still(); kopf(l.n, flagge(l.c)); menue(); erzaehlStumm('Drück eine Zahl von 1 bis 10.'); blattNeu(); } else heim(); };
+$('nochmal').onclick = () => { if ($('nochmal').dataset.stopp) { still(); if (zustand === 'ems') emsMenue(); else if (land) menue(); } else if (letztes && !spiel?.zeit) erzaehl(letztes.teile, letztes.danach); };
+$('zu').onclick = () => { if (zustand === 'quiz') { const l = spiel.l; spiel = null; zustand = 'land'; land = l; still(); kopf(l.n, flagge(l.c)); menue(); erzaehlStumm('Tippe auf ein Bild.'); blattNeu(); } else if (zustand === 'ems') zeigeLand(LAND.DE); else heim(); };
 addEventListener('keydown', e => {
   if (dlg.open || e.ctrlKey || e.metaKey || e.altKey) return; const n = +e.key;
-  if (zustand === 'land' && /^\d$/.test(e.key)) drueck(n || 10);
   if (zustand === 'quiz' && n >= 1 && n <= 3) quizAntwort(n - 1);
   if (e.key === 'Escape' && !$('zu').hidden) $('zu').click();
 });
@@ -430,12 +458,14 @@ function zeichne() {
   const licht = g.createRadialGradient(cx - S * .3, cy - S * .35, S * .5, cx, cy, S);
   licht.addColorStop(0, '#0a2a5000'); licht.addColorStop(1, '#0a2a5055'); g.fillStyle = licht; g.beginPath(); g.arc(cx, cy, S, 0, 7); g.fill();
   beschrifte(S, winkel);
+  if (zustand === 'ems') { const [x, y] = proj(HEEDE) || []; if (x !== undefined) { g.beginPath(); g.arc(x, y, 9, 0, 7); g.fillStyle = '#17264a'; g.fill(); g.lineWidth = 3; g.strokeStyle = '#fff'; g.stroke(); g.font = '600 18px Fredoka, system-ui, sans-serif'; g.lineWidth = 5; g.strokeText('Heede', x, y - 22); g.fillText('Heede', x, y - 22); } }
 }
 const pxRadius = (l, S) => l.r * rad * S;
 const klein = (l, S) => pxRadius(l, S) < 7;
 function beschrifte(S, winkel) {
   const belegt = [], frei = (x, y, w, h) => { for (const b of belegt) if (Math.abs(b[0] - x) < (b[2] + w) / 2 && Math.abs(b[1] - y) < (b[3] + h) / 2) return false; belegt.push([x, y, w, h]); return true; };
   g.textAlign = 'center'; g.textBaseline = 'middle';
+  if (zustand === 'ems') belegt.push([...proj(HEEDE), 90, 90]);
   for (const l of NACHGROESSE) {
     const an = l.c === markiert; if (mitte(l.p) > Math.min(winkel + .05, 1.35)) continue;
     const [x, y] = proj(l.p) || []; if (x === undefined || x < -30 || x > B + 30 || y < -10 || y > H) continue;
@@ -559,10 +589,10 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 function alleSaetze() {
   const r = {}, da = new Set(), dazu = (f, ...t) => { for (const x of t) for (const s of saetze(x)) if (s && !da.has(s)) { da.add(s); (r[f] ||= []).push(s); } };
   const a = 'allgemein', stumm = new Set();
-  dazu(a, 'Hallo! Schön, dass du da bist. Ich bin dein Globus!', PROBE, 'Dreh den Globus mit dem Finger und tippe auf ein Land.', 'Drück eine Zahl!', 'Wir fliegen los!', ...SAG.wahl, ...Object.values(SAG.vor).flat(), ...SAG.gut, ...SAG.gefunden,
-    ...FUNK.map(nummer), ...FUNK.slice(0, 9).map((_, i) => tippZu(i + 1)), 'Jetzt weißt du viel! Drück die 10 für das Quiz.', 'Los geht es mit drei Fragen!', 'Wo leben mehr Menschen?', ...ZAHLWORT.slice(1, 4).map(z => z + '.'),
-    'Das war es leider nicht.', 'Richtig ist die Nummer 1.', 'Richtig ist die Nummer 2.', 'Richtig ist die Nummer 3.', 'Fertig!', 'Fantastisch, alles richtig!', 'Das war gut!', 'Hör dir die Zahlen eins bis neun an und versuch es noch einmal!',
-    ...[0, 1, 2, 3].map(n => ergebnis(n, 3)), ...[0, 1, 2, 3, 4, 5].map(sucheErgebnis), 'Du bist ein echter Weltkieker!', 'Wir spielen Länder suchen!', 'Tippe auf den Globus!', 'Das nächste schaffst du!', 'Das ist Wasser. Versuch es an Land!', ...Object.values(WEG));
+  dazu(a, 'Hallo! Schön, dass du da bist. Ich bin dein Globus!', PROBE, 'Dreh den Globus mit dem Finger und tippe auf ein Land.', 'Wir fliegen los!', ...SAG.wahl, ...Object.values(SAG.vor).flat(), ...SAG.gut, ...SAG.gefunden,
+    ...FUNK.slice(0, 11).map((_, i) => tippZu(i + 1)), FERTIG, 'Los geht es mit drei Fragen!', 'Wo leben mehr Menschen?', ...ZAHLWORT.slice(1, 4).map(z => z + '.'),
+    'Das war es leider nicht.', 'Richtig ist die Nummer 1.', 'Richtig ist die Nummer 2.', 'Richtig ist die Nummer 3.', 'Fertig!', 'Fantastisch, alles richtig!', 'Das war gut!', 'Tippe erst auf die anderen Bilder und versuch es dann noch einmal!',
+    ...[0, 1, 2, 3].map(n => ergebnis(n, 3)), ...[0, 1, 2, 3, 4, 5].map(sucheErgebnis), 'Du bist ein echter Weltentdecker!', 'Wir spielen Länder suchen!', 'Tippe auf den Globus!', 'Das nächste schaffst du!', 'Das ist Wasser. Versuch es an Land!', ...Object.values(WEG));
   da.add('Richtig ist:'); r[a].push('Richtig ist:');
   const zahl = {}; for (const l of L) for (let n = 1; n < QUIZ; n++) for (const t of geschichte(l, n)) if (typeof t === 'string') for (const s of new Set(saetze(t))) zahl[s] = (zahl[s] || 0) + 1;
   dazu(a, ...Object.keys(zahl).filter(s => zahl[s] > 2));
@@ -570,6 +600,7 @@ function alleSaetze() {
   for (const m of [...MEERE, ...OZEANE]) dazu('meere', meerSatz(m), m[4]);
   for (const g of Object.values(GEBIET)) dazu(g.zu, gebietSatz(g));
   dazu('FR', 'Das ist Französisch-Guayana. Es liegt in Südamerika, gehört aber zu Frankreich.'); dazu('AQ', 'In der Antarktis gibt es kein Quiz, die Pinguine schlafen gerade. Such dir ein anderes Land aus.');
+  dazu('emsland', ...EMS_HALLO, ...EMS.map(e => e[3]));
   for (const l of L) { dazu(l.c, dasIst(l), woIst(l), hierIst(l)); for (let n = 1; n < QUIZ; n++) dazu(l.c, ...geschichte(l, n).filter(t => typeof t === 'string')); for (let i = 0; i < 4; i++) dazu(l.c, ...fragen(l).map(f => f.q)); }
   dazu('namen', ...L.map(l => punkt(l.n)), ...['Europa', 'Asien', 'Afrika', 'Amerika', 'Ozeanien'].map(punkt), ...Object.values(SPRACHEN).map(s => punkt(s[0]))); dazu('staedte', ...L.filter(l => l.h).map(l => punkt(l.h)));
   return Object.fromEntries(Object.entries(r).map(([f, t]) => [f, t.map(s => [schluessel(s), s])]));
