@@ -89,7 +89,7 @@ function figur([k, buf, ab], tex, zwei) {
         s.fragmentShader = 'varying vec4 vNaht;varying vec3 vRuhe;uniform vec3 uGrund;uniform float uNass;\nfloat naht(float d,float b){float w=fwidth(d)*.7+.05;return 1.-smoothstep(b-w,b+w,abs(d));}\n' + s.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\nif(vNaht.x<0.)discard;vec3 st=uGrund;{float w=smoothstep(1.34,1.44,vRuhe.z)+smoothstep(1.20,1.14,vRuhe.z)*.8+.25*sin(vRuhe.x*41.+3.*sin(vRuhe.z*33.))*sin(vRuhe.z*47.);st*=1.-.20*uNass*smoothstep(.1,.9,w);}st=mix(st,st*.6,naht(vNaht.x-5.,.9)*.7);st=mix(st,st*.4,max(naht(vNaht.y,1.),naht(vNaht.z,.8))*.75);st=mix(st,vec3(.745,.117,.102),naht(vNaht.w,2.6));diffuseColor.rgb=st;'); };
       m.customProgramCacheKey = () => 'stoff';
     } else if (t.name === 'Schuhe') m = new T.MeshStandardMaterial({ vertexColors: true, roughness: .55 });
-    else if (t.name.includes('poly')) m = new T.MeshPhysicalMaterial({ map: tex.auge, color: '#d8d2cd', roughness: .5, clearcoat: .35, clearcoatRoughness: .1, envMapIntensity: .15 });
+    else if (t.name.includes('poly')) m = new T.MeshPhysicalMaterial({ map: tex.auge, color: '#d8d2cd', roughness: .6, specularIntensity: .25, clearcoat: .05, clearcoatRoughness: .06, envMapIntensity: .1 });
     else m = new T.MeshBasicMaterial({ map: tex.wimpern, transparent: true, alphaTest: .12, side: T.DoubleSide, depthWrite: false, color: '#1a100c' });
     const n = new T.SkinnedMesh(G, m); n.bind(skelett, new T.Matrix4()); n.frustumCulled = false; n.castShadow = !t.name.includes('eyelash'); n.receiveShadow = true; netze[t.name] = n; g.add(n);
   }
