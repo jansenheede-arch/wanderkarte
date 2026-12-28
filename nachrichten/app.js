@@ -45,12 +45,51 @@ function gemischt(liste, n) {
 }
 const auswahl = (liste, n) => z.land ? liste.filter(a => a.l === z.land && !a.doppelt).slice(0, n) : gemischt(liste, n);
 
+// ---------- Wetter ----------
+const SONNE = '<g class="wso"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/></g>';
+const WOLKE = y => `<path class="wwo" d="M7 ${y + 9}h10a3.5 3.5 0 0 0 .4-7A5.5 5.5 0 0 0 7 ${y + 1.5}a3.8 3.8 0 0 0 0 7.5z"/>`;
+const WARTEN = [
+  [[0], 'Sonnig', SONNE], [[1], 'Meist sonnig', SONNE],
+  [[2], 'Teils bewölkt', `<g transform="translate(5 -3) scale(.8)">${SONNE}</g>${WOLKE(9)}`], [[3], 'Bewölkt', WOLKE(6)],
+  [[45, 48], 'Nebel', '<path class="wwo" d="M4 8h16M6 12h12M4 16h16"/>'],
+  [[51, 53, 55, 56, 57], 'Nieselregen', WOLKE(3) + '<path class="wre" d="M9 16v1.5M15 16v1.5M12 19v1.5"/>'],
+  [[61, 63, 80, 81], 'Regen', WOLKE(3) + '<path class="wre" d="M9 15.5 8 19M13 15.5 12 19M17 15.5 16 19"/>'],
+  [[65, 82], 'Starker Regen', WOLKE(3) + '<path class="wre" d="M8 15 6.5 20.5M12 15l-1.5 5.5M16 15l-1.5 5.5"/>'],
+  [[66, 67], 'Gefrierender Regen, Glätte', WOLKE(3) + '<path class="wre" d="M8 15.5 7 19M16 15.5 15 19M10.5 18.5h3M12 17v3"/>'],
+  [[71, 73, 75, 77, 85, 86], 'Schnee', WOLKE(3) + '<path class="wre" d="M8 16v3M6.5 17.5h3M16 16v3M14.5 17.5h3M12 18v3M10.5 19.5h3"/>'],
+  [[95, 96, 99], 'Gewitter', WOLKE(3) + '<path class="wso" d="m12.5 13-2.5 4.5h3.5L11.5 21.5"/>'],
+];
+const wart = c => WARTEN.find(w => w[0].includes(c)) || WARTEN[3];
+const wbild = c => `<svg class="w" viewBox="0 0 24 24" role="img" aria-label="${wart(c)[1]}">${wart(c)[2]}</svg>`;
+const grad = n => `${n < 0 ? '−' + -n : n + 0}°`;
+const heuteD = (o = {}) => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin', ...o }).format(new Date());
+const tagName = (d, lang) => { const h = heuteD(); return d === h ? 'Heute' : new Date(d + 'T12:00Z').toLocaleDateString('de-DE', { timeZone: 'UTC', weekday: lang ? 'long' : 'short', day: 'numeric', month: lang ? 'long' : 'numeric' }); };
+const wetterTage = () => (daten.wetter?.tage || []).filter(t => t.d >= heuteD()).slice(0, 21);
+const stunden = () => { const j = heuteD({ dateStyle: 'short', timeStyle: 'short' }).slice(0, 13).replace(' ', 'T'); return (daten.wetter?.std || []).filter(s => s[0].slice(0, 13) >= j).slice(0, 24); };
+function wetterband() {
+  const t = wetterTage(); if (!t.length) return '';
+  const j = stunden()[0], c = j ? j[2] : t[0].c;
+  return `<button class="wetter" id="wetter"><span class="wj">${wbild(c)}<span><b>${grad(j ? j[1] : t[0].max)} ${wart(c)[1]}</b><span>${esc(daten.wetter.ort)}</span></span></span><span class="wm">21 Tage ansehen</span></button>
+    <div class="wtage" tabindex="0" role="group" aria-label="Wetter der nächsten 21 Tage">${t.map(x => `<span class="wt${x.trend ? ' trend' : ''}"><b>${tagName(x.d)}</b>${wbild(x.c)}<span>${grad(x.max)} <i>${grad(x.min)}</i></span><small>${x.p == null ? '' : x.p + ' %'}</small></span>`).join('')}</div>`;
+}
+function oeffneWetter() {
+  const t = wetterTage(), fest = t.filter(x => !x.trend), trend = t.filter(x => x.trend);
+  const zeile = x => `<li>${wbild(x.c)}<span><b>${tagName(x.d, 1)}</b><span class="info">${x.trend ? `Tendenz: ${wart(x.c)[1]}, Höchstwert ${grad(x.maxs[0])} bis ${grad(x.maxs[1])}` : [wart(x.c)[1], x.mm ? x.mm.toLocaleString('de-DE', { maximumFractionDigits: 1 }) + ' mm' : '', x.b != null ? `Böen ${x.b} km/h` : ''].filter(Boolean).join(', ')}</span></span><span class="wr"><b>${grad(x.max)}</b> ${grad(x.min)}<span class="info">${x.p == null ? '' : x.p + ' % Regen'}</span></span></li>`;
+  lesen.innerHTML = `<button class="zu" data-zu aria-label="Schließen">${I.zu}</button><h2 id="lesenT">Wetter in ${esc(daten.wetter.ort)}</h2>
+    <span class="info">Stand ${vor(daten.wetter.z)}${t[0]?.auf ? ` · Sonne ${t[0].auf} bis ${t[0].unter} Uhr` : ''}</span>
+    <div class="wtage" tabindex="0" role="group" aria-label="Nächste 24 Stunden">${stunden().map((s, i) => `<span class="wt"><b>${i ? +s[0].slice(11, 13) + ' Uhr' : 'Jetzt'}</b>${wbild(s[2])}<span>${grad(s[1])}</span><small>${s[3] == null ? '' : s[3] + ' %'}</small></span>`).join('')}</div>
+    <h3>Vorhersage</h3><p class="info">Die ersten 7 Tage sind recht verlässlich, danach wird es unsicherer.</p><ul class="wliste">${fest.map(zeile).join('')}</ul>
+    ${trend.length ? `<h3>Trend</h3><p class="info">So weit voraus ist nur eine grobe Richtung möglich. Plane damit keinen einzelnen Tag.</p><ul class="wliste">${trend.map(zeile).join('')}</ul>` : ''}
+    <p class="info">Wetterdaten: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0)</p>`;
+  lesen.showModal(); lesen.scrollTop = 0;
+}
+
 // ---------- Ansichten ----------
 const ansicht = {
   heute() {
     const l = auswahl(allgemein(), z.land ? 25 : 28), s = baueSendung();
     const v = videos().filter(v => !v.sport && (!z.land || v.l === z.land)).slice(0, 3);
-    return laenderwahl()
+    return wetterband() + laenderwahl()
       + (s.teile.length ? `<button class="sendung" id="sendung"><i class="los">${I.play}</i><span><b>${z.land ? esc(LAENDER[z.land]) + ' in' : 'Die Welt in'} ${Math.max(1, Math.ceil(s.dauer / 60))} Minuten</b><span>${s.teile.length} Beiträge, Videos und vorgelesene Meldungen</span></span></button>` : '')
       + (l.length ? `<div class="liste">${l.map((a, i) => meldung(a, !i)).join('')}</div>` : leer('Aus den letzten 24 Stunden liegt hier nichts vor.'))
       + (v.length ? `<section><h2>Im Fernsehen</h2><div class="videos">${v.map(film).join('')}</div></section>` : '');
@@ -199,6 +238,7 @@ document.addEventListener('click', e => {
   else if (d.a) { const a = daten.artikel.find(a => a.id === d.a); if (a) oeffne(a); }
   else if (d.v) { const v = daten.videos.find(v => v.id === d.v); if (v) spiele([{ land: v.l, video: v, d: v.d }]); }
   else if (k.id === 'sendung') spiele(baueSendung().teile);
+  else if (k.id === 'wetter') oeffneWetter();
   else if (k.id === 'neu') lade();
 });
 // Fernbedienung: mit den Pfeiltasten zum nächstliegenden Knopf

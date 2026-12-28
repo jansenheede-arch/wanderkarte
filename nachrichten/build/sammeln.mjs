@@ -5,6 +5,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { XMLParser } from 'fast-xml-parser';
 import { QUELLEN, VIDEO_THEMEN, VIDEO_SPORT, VIDEO_SUCHE } from './quellen.mjs';
 import '../tresor.js';
+import { wetter } from './wetter.mjs';
 import { TAG, landAus, rubrikAus, klartext, kurz, saetze, zeit, kennung, gewichten, videoPasst, entgleist, THEMEN, themenAus, WERBUNG } from './logik.mjs';
 
 const PASSWORT = process.env.NACHRICHTEN_PASSWORT || '';
@@ -156,12 +157,16 @@ for (const a of alle) { if (a.ra && a.sp !== 'de') a.r = rubrikAus(`${(a.en || [
   delete a.ra; delete a.en;
 }
 
+let wetterDaten = alt.wetter || null;
+try { wetterDaten = await wetter(holen, JETZT); } catch (e) { console.log('Wetter nicht geladen:', e.message); }
+
 const fertig = gewichten(alle.filter(a => !a.weg), JETZT);
 const kaputt = [...new Set(status.map(s => s.quelle))].filter(q => status.filter(s => s.quelle === q).every(s => s.fehler));
 const aus = { stand: JETZT, artikel: fertig, videos: [...videos.values()].sort((a, b) => b.z - a.z),
-  hinweise: Object.fromEntries(QUELLEN.filter(q => q.hinweis).map(q => [q.name, q.hinweis])), ausgefallen: kaputt };
+  hinweise: Object.fromEntries(QUELLEN.filter(q => q.hinweis).map(q => [q.name, q.hinweis])), ausgefallen: kaputt, wetter: wetterDaten };
 
 console.table(status);
+console.log('Wetter, Tage:', wetterDaten?.tage.length ?? 0, 'davon Trend:', wetterDaten?.tage.filter(t => t.trend).length ?? 0);
 console.log('Videofehler:', vfehler);
 console.log('Meldungen je Land:', Object.fromEntries(Object.entries(Object.groupBy(fertig, a => a.l)).map(([k, v]) => [k, v.length])));
 console.log('Bereich KI:', JSON.stringify(Object.fromEntries(['china', 'usa'].map(l => [l, Object.fromEntries(THEMEN.map(t => [t, fertig.filter(a => a.l === l && a.k?.includes(t)).length]))]))));
