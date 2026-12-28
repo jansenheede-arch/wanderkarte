@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Filmsnieder</title>
+<meta name="description" content="Videos schneiden am Windows-PC. Ohne Konto, ohne Wasserzeichen; deine Videos bleiben auf deinem Rechner.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17191a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="kopf">
+  <strong class="marke">Filmsnieder</strong>
+  <input id="name" aria-label="Name des Projekts" maxlength="80" spellcheck="false">
+  <button data-a="projekte">Projekte</button>
+  <span class="luft"></span>
+  <button class="ico" data-a="zurueck" title="Rückgängig (Strg+Z)" aria-label="Rückgängig"><svg viewBox="0 0 24 24"><path d="M8 5 4 9l4 4M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+  <button class="ico" data-a="vor" title="Wiederholen (Strg+Y)" aria-label="Wiederholen"><svg viewBox="0 0 24 24"><path d="m16 5 4 4-4 4M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+  <button data-a="hilfe">Hilfe</button>
+  <button class="haupt" data-a="export">Film speichern</button>
+</header>
+<aside id="dateien" aria-label="Dateien"></aside>
+<section id="vorschau" aria-label="Vorschau">
+  <div id="buehne"><canvas id="bild"></canvas><div id="rahmen" hidden></div><div id="leer"></div></div>
+  <div id="spieler">
+    <output id="uhr">0:00,0</output>
+    <span class="mitte">
+      <button class="ico" data-a="anfang" title="Zum Anfang (Pos1)" aria-label="Zum Anfang"><svg viewBox="0 0 24 24"><path d="M6 5v14M19 5 9 12l10 7Z"/></svg></button>
+      <button class="ico" data-a="bildweg" title="Ein Bild zurück (←)" aria-label="Ein Bild zurück"><svg viewBox="0 0 24 24"><path d="m15 5-8 7 8 7"/></svg></button>
+      <button class="ico gross" data-a="spiel" id="spiel" title="Abspielen / Anhalten (Leertaste)" aria-label="Abspielen"></button>
+      <button class="ico" data-a="bildvor" title="Ein Bild vor (→)" aria-label="Ein Bild vor"><svg viewBox="0 0 24 24"><path d="m9 5 8 7-8 7"/></svg></button>
+      <button class="ico" data-a="ende" title="Zum Ende (Ende)" aria-label="Zum Ende"><svg viewBox="0 0 24 24"><path d="M18 5v14M5 5l10 7-10 7Z"/></svg></button>
+    </span>
+    <span class="rechts">
+      <select id="format" aria-label="Bildformat">
+        <option value="16:9">16:9 Quer</option><option value="9:16">9:16 Handy</option><option value="1:1">1:1 Quadrat</option><option value="4:5">4:5 Hoch</option><option value="4:3">4:3 Klassisch</option><option value="21:9">21:9 Kino</option>
+      </select>
+      <button class="ico" data-a="standbild" title="Dieses Bild als Foto speichern" aria-label="Dieses Bild als Foto speichern"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+    </span>
+  </div>
+</section>
+<aside id="werte" aria-label="Einstellungen"></aside>
+<section id="schnitt" aria-label="Zeitleiste">
+  <div id="werkzeug">
+    <button data-a="teilen" title="An der Marke teilen (S)"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.7 20 17M8.5 16.3 20 7"/></svg>Teilen</button>
+    <button data-a="vornweg" title="Alles vor der Marke abschneiden (Q)"><svg viewBox="0 0 24 24"><path d="M12 3v18M16 7h4v10h-4"/><path d="M8 7H4v10h4" stroke-dasharray="2 3"/></svg>Anfang weg</button>
+    <button data-a="hintenweg" title="Alles nach der Marke abschneiden (W)"><svg viewBox="0 0 24 24"><path d="M12 3v18M8 7H4v10h4"/><path d="M16 7h4v10h-4" stroke-dasharray="2 3"/></svg>Ende weg</button>
+    <button data-a="loeschen" title="Auswahl löschen (Entf)"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>Löschen</button>
+    <button data-a="verdoppeln" title="Auswahl verdoppeln (Strg+D)"><svg viewBox="0 0 24 24"><path d="M8 8h12v12H8zM16 8V4H4v12h4"/></svg>Verdoppeln</button>
+    <i></i>
+    <button data-a="text" title="Text an der Marke einfügen (T)"><svg viewBox="0 0 24 24"><path d="M5 7V5h14v2M12 5v14M9 19h6"/></svg>Text</button>
+    <button data-a="musik" title="Musik oder Sprache einfügen"><svg viewBox="0 0 24 24"><circle cx="7" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path d="M10 18V6l10-2v12"/></svg>Musik</button>
+    <span class="luft"></span>
+    <button data-a="ganz" title="Ganzen Film zeigen">Ganzer Film</button>
+    <input type="range" id="lupe" min="0" max="100" aria-label="Zeitleiste vergrößern" title="Vergrößern (Strg+Mausrad)">
+  </div>
+  <div id="leiste" tabindex="-1"><div id="bahn"></div></div>
+</section>
+<dialog id="fenster"></dialog>
+<div id="meldung" role="status" aria-live="polite"></div>
+<noscript>Der Filmsnieder braucht JavaScript.</noscript>
+<script src="vendor/mediabunny.js"></script>
+<script src="vendor/aac.js"></script>
+<script src="kern.js"></script>
+<script src="bild.js"></script>
+<script src="export.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -46,6 +46,14 @@ Das Wichtigste der letzten 24 Stunden aus Emsland, Deutschland, Russland, Indien
 
 `.github/workflows/nachrichten.yml` sammelt stündlich (`nachrichten/build/sammeln.mjs`), übersetzt Englisch, Russisch, Hindi, Koreanisch und Chinesisch mit Opus-MT ins Deutsche und legt das Ergebnis verschlüsselt im Zweig `nachrichten-daten` ab. Das Passwort (mindestens 12 Zeichen) steht nur im Actions-Secret `NACHRICHTEN_PASSWORT`; ohne das Secret wird nichts abgelegt. Das läuft erst, wenn die Datei auf `main` liegt. Quellen ändern: `nachrichten/build/quellen.mjs`. Alle 59 Tage nimmt `.github/workflows/nachrichten-quelle.yml` die nächste funktionierende Quelle aus der Warteliste in `nachrichten/build/zusatz.json` auf und speichert das in `main`; Warteliste dort verlängern oder umsortieren. Nach Änderungen an der App `V` in `nachrichten/sw.js` erhöhen.
 
+## Filmsnieder – Videos schneiden am PC
+
+Eigenständige Web-App im Ordner `schnitt/`: https://jansenheede-arch.github.io/wanderkarte/schnitt/
+
+Für Edge und Chrome unter Windows, dort über das Installieren-Symbol in der Adresszeile auch als eigenes Programm. Teilen, kürzen, umsortieren, Tempo, Überblendungen, Farben, Texte und Musik; speichert als MP4 (H.264/AAC) bis 4K. Videos werden nicht hochgeladen, Projekte liegen in der Datenbank des Browsers.
+
+`kern.js` rechnet Zeitleiste und Ton (prüfen mit `node schnitt/test.mjs`), `bild.js` zeichnet jedes Einzelbild für Vorschau und Export, `export.js` schreibt die MP4-Datei, `app.js` ist die Oberfläche. Alles in einer einzigen Datei zum Doppelklicken: `node schnitt/build/einzeldatei.mjs Filmsnieder.html`. Nach Änderungen `V` in `schnitt/sw.js` erhöhen. Bibliotheken: `schnitt/vendor/LIZENZEN.txt`.
+
 Daten Paddsööker: © OpenStreetMap-Mitwirkende, waymarkedtrails.org, BRouter, FOSSGIS-OSRM, Nominatim, Wikipedia.
 
 [Impressum, Datenschutz, Quellen & Lizenzen](https://jansenheede-arch.github.io/wanderkarte/impressum.html)
