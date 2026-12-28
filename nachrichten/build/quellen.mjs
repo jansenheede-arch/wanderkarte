@@ -97,6 +97,7 @@ export const QUELLEN = [
   ['MIT Technology Review', 'usa', 'technik', 'en', { Technik: 'https://www.technologyreview.com/feed/' }],
   ['Electrek', 'usa', 'technik', 'en', { Autos: 'https://electrek.co/feed/' }],
   ['InsideEVs', 'usa', 'technik', 'en', { Autos: 'https://insideevs.com/rss/articles/all/' }],
+  ['Presseschau KI-Programme', 'usa', 'technik', 'de', { KI: google('ChatGPT OR Grok OR xAI OR "Claude KI" OR "Microsoft Copilot"') }],
   ['Presseschau USA Technik', 'usa', 'technik', 'de', { KI: google('OpenAI OR Anthropic OR "Google Gemini" OR Nvidia'), Autos: google('Tesla OR Waymo OR Robotaxi'), Roboter: google('USA Roboter OR "Boston Dynamics" OR "Tesla Optimus"') }],
 ].map(([name, land, art, sprache, feeds, hinweis]) => ({ name, land, art, sprache, feeds, hinweis })).concat(ZUSATZ);
 

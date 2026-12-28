@@ -5,6 +5,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { XMLParser } from 'fast-xml-parser';
 import { QUELLEN, VIDEO_THEMEN, VIDEO_SPORT, VIDEO_SUCHE } from './quellen.mjs';
 import '../tresor.js';
+import { KATALOG, neueste } from './modelle.mjs';
 import { wetter } from './wetter.mjs';
 import { TAG, landAus, rubrikAus, klartext, kurz, saetze, zeit, kennung, gewichten, videoPasst, entgleist, THEMEN, themenAus, WERBUNG } from './logik.mjs';
 
@@ -160,12 +161,16 @@ for (const a of alle) { if (a.ra && a.sp !== 'de') a.r = rubrikAus(`${(a.en || [
 let wetterDaten = alt.wetter || null;
 try { wetterDaten = await wetter(holen, JETZT); } catch (e) { console.log('Wetter nicht geladen:', e.message); }
 
+let modelle = alt.modelle || {};
+try { const m = neueste(await (await holen(KATALOG)).json(), JETZT); if (Object.keys(m).length) modelle = m; } catch (e) { console.log('Modellkatalog nicht geladen:', e.message); }
+
 const fertig = gewichten(alle.filter(a => !a.weg), JETZT);
 const kaputt = [...new Set(status.map(s => s.quelle))].filter(q => status.filter(s => s.quelle === q).every(s => s.fehler));
 const aus = { stand: JETZT, artikel: fertig, videos: [...videos.values()].sort((a, b) => b.z - a.z),
-  hinweise: Object.fromEntries(QUELLEN.filter(q => q.hinweis).map(q => [q.name, q.hinweis])), ausgefallen: kaputt, wetter: wetterDaten };
+  hinweise: Object.fromEntries(QUELLEN.filter(q => q.hinweis).map(q => [q.name, q.hinweis])), ausgefallen: kaputt, wetter: wetterDaten, modelle };
 
 console.table(status);
+console.log('KI-Modelle:', JSON.stringify(Object.fromEntries(Object.entries(modelle).map(([k, v]) => [k, v.map(m => m.n)]))));
 console.log('Wetter, Tage:', wetterDaten?.tage.length ?? 0, 'davon Trend:', wetterDaten?.tage.filter(t => t.trend).length ?? 0);
 console.log('Videofehler:', vfehler);
 console.log('Meldungen je Land:', Object.fromEntries(Object.entries(Object.groupBy(fertig, a => a.l)).map(([k, v]) => [k, v.length])));

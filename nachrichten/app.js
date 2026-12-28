@@ -14,7 +14,7 @@ const I = { play: SVG('M8 5v14l11-7z'), pause: SVG('M8 5v14M16 5v14'), weiter: S
 
 let daten = null, ladefehler = false, passwort = '', gesperrt = '';
 try { passwort = localStorage.getItem('nachrichten-passwort') || ''; } catch {}
-let z = { b: 'heute', land: '', rubrik: '', art: 'zeitung', kiland: '', thema: '' };
+let z = { b: 'heute', land: '', rubrik: '', art: 'zeitung', kiland: '', thema: '', kiart: 'meldungen' };
 try { z = { ...z, ...JSON.parse(localStorage.getItem('nachrichten-ansicht') || '{}') }; } catch {}
 
 function vor(t) {
@@ -84,6 +84,31 @@ function oeffneWetter() {
   lesen.showModal(); lesen.scrollTop = 0;
 }
 
+// ---------- KI-Vergleich ----------
+const KW = { j: ['Ja', '<circle cx="12" cy="12" r="9"/><path d="m8 12.5 3 3 5.5-6.5"/>'], t: ['Teilweise', '<circle cx="12" cy="12" r="9"/><path class="halb" d="M12 3a9 9 0 0 0 0 18z"/>'], n: ['Nein', '<path d="M7 12h10"/>'], o: ['Nicht belegt', '<path d="M9 9.5a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1.2-1.5 2.4M12 17.8v.1"/>'] };
+const kw = w => [w].flat(), kzeichen = w => `<svg class="kz ${kw(w)[0]}" viewBox="0 0 24 24" role="img" aria-label="${KW[kw(w)[0]][0]}">${KW[kw(w)[0]][1]}</svg>`;
+const datum = t => new Date(t).toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
+const kiNews = p => { const re = new RegExp(`(?<![\\p{L}])(?:${p.such})`, 'u'); return daten.artikel.filter(a => frisch(a) && a.k && !a.doppelt && re.test(`${a.t} ${a.x} ${a.ot || ''}`)); };
+function werKannWas() {
+  const alt = Date.now() - Date.parse(KI_STAND) > 60 * TAG;
+  const neu = KI_PROGRAMME.flatMap(p => (daten.modelle?.[p.id] || []).slice(0, 2).map(m => ({ ...m, p }))).sort((a, b) => b.z - a.z).slice(0, 8);
+  return `<p class="info">Tippe auf ein Programm für Einzelheiten. Stand der Tabelle: ${datum(KI_STAND)}${alt ? '. Sie kann inzwischen veraltet sein.' : ''}</p>
+    <div class="ktab" tabindex="0" role="region" aria-label="Vergleich der KI-Programme"><table><thead><tr><th scope="col">Programm</th>${KI_FAEHIG.map(f => `<th scope="col"><abbr title="${f[1]}">${f[2]}</abbr></th>`).join('')}</tr></thead>
+    <tbody>${KI_PROGRAMME.map(p => `<tr><th scope="row"><button data-ki="${p.id}">${p.name}</button></th>${KI_FAEHIG.map(f => `<td>${kzeichen(p.k[f[0]])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    <p class="kleg">${['j', 't', 'n', 'o'].map(w => `<span>${kzeichen(w)} ${KW[w][0]}</span>`).join('')}</p>
+    ${neu.length ? `<section><h2>Neueste Modelle</h2><div class="liste">${neu.map(m => `<button class="m" data-ki="${m.p.id}"><h3>${esc(m.n)}</h3><span class="info"><b>${m.p.name}</b> · ${datum(m.z)}${Date.now() - m.z < 14 * TAG ? ' · neu' : ''}</span></button>`).join('')}</div></section>` : ''}
+    <p class="info">Zusammengestellt mit Claude, das selbst in der Liste steht. Prüfe Wichtiges beim Anbieter.</p>`;
+}
+function oeffneKi(p) {
+  const m = daten.modelle?.[p.id] || [], n = kiNews(p).slice(0, 6);
+  lesen.innerHTML = `<button class="zu" data-zu aria-label="Schließen">${I.zu}</button><span class="info">${p.firma}</span><h2 id="lesenT">${p.name}</h2><p>${p.gratis}.${p.zusatz ? ' ' + p.zusatz : ''}</p>
+    <ul class="wliste">${KI_FAEHIG.map(f => `<li>${kzeichen(p.k[f[0]])}<span><b>${f[1]}</b>${kw(p.k[f[0]])[1] ? `<span class="info">${kw(p.k[f[0]])[1]}</span>` : ''}</span><span class="wr">${KW[kw(p.k[f[0]])[0]][0]}</span></li>`).join('')}</ul>
+    ${m.length ? `<h3>Neueste Modelle</h3><ul class="wliste kmod">${m.map(x => `<li><b>${esc(x.n)}</b><span class="info">${datum(x.z)}</span></li>`).join('')}</ul>` : ''}
+    <h3>Meldungen der letzten 24 Stunden</h3>${n.length ? n.map(a => meldung(a)).join('') : '<p class="info">Gerade keine.</p>'}
+    <div class="tasten"><a class="taste" target="_blank" rel="noopener" href="${p.url}">Beim Anbieter nachsehen</a></div>`;
+  if (!lesen.open) lesen.showModal(); lesen.scrollTop = 0;
+}
+
 // ---------- Ansichten ----------
 const ansicht = {
   heute() {
@@ -116,11 +141,13 @@ const ansicht = {
       }).join('')}</div>` : leer('Für diese Auswahl gibt es gerade nichts. Wähle ein anderes Land oder eine andere Rubrik.'));
   },
   ki() {
+    const schalter = wahl('kiart', [['meldungen', 'Meldungen'], ['wer', 'Wer kann was?']]);
+    if (z.kiart === 'wer') return schalter + werKannWas();
     const alle = kiMeldungen(), s = baueSendung(), l = [];
     const je = ['china', 'usa'].map(x => alle.filter(a => a.l === x)); // abwechselnd China und Amerika
     for (let i = 0; l.length < 60 && je.some(x => x[i]); i++) l.push(...je.map(x => x[i]).filter(Boolean));
     const v = videos().filter(v => v.k && (z.kiland ? v.l === z.kiland : v.l === 'china' || v.l === 'usa') && (!z.thema || v.k.includes(z.thema)));
-    return wahl('kiland', [['', 'China und Amerika'], ['china', 'China'], ['usa', 'Amerika']]) + wahl('thema', THEMEN, true)
+    return schalter + wahl('kiland', [['', 'China und Amerika'], ['china', 'China'], ['usa', 'Amerika']]) + wahl('thema', THEMEN, true)
       + (s.teile.length > 1 ? `<button class="sendung" id="sendung"><i class="los">${I.play}</i><span><b>${esc(THEMEN.find(t => t[0] === z.thema && t[0])?.[1] || 'KI und Technik')} in ${Math.max(1, Math.ceil(s.dauer / 60))} Minuten</b><span>${s.teile.length} Beiträge zum Anhören</span></span></button>` : '')
       + (l.length ? `<div class="liste">${l.map((a, i) => meldung(a, !i)).join('')}</div>` : leer('Dazu gibt es aus den letzten 24 Stunden nichts. Wähle ein anderes Thema.'))
       + (v.length ? `<section><h2>Im Fernsehen</h2><div class="videos">${v.map(film).join('')}</div></section>` : '');
@@ -167,7 +194,7 @@ function oeffne(a) {
     ${a.ot ? `<details><summary>Automatisch ${herkunft(a) || 'übersetzt'}. Original anzeigen</summary><p lang="${esc(a.sp)}"><b>${esc(a.ot)}</b></p><p lang="${esc(a.sp)}">${esc(a.ox)}</p></details>` : ''}
     <div class="tasten">${u ? (fremd ? `<a class="taste haupt" target="_blank" rel="noopener" href="https://translate.google.com/translate?sl=auto&amp;tl=de&amp;u=${encodeURIComponent(u)}">Ganzen Artikel auf Deutsch lesen</a><a class="taste" target="_blank" rel="noopener" href="${esc(u)}">Original öffnen</a>` : `<a class="taste haupt" target="_blank" rel="noopener" href="${esc(u)}">Ganzen Artikel lesen</a>`) : ''}
     ${'speechSynthesis' in window ? `<button class="taste" id="vor">${I.ton}Vorlesen</button>` : ''}</div>`;
-  lesen.showModal();
+  if (!lesen.open) lesen.showModal(); lesen.scrollTop = 0;
   $('#vor')?.addEventListener('click', () => spiele([{ land: a.l, artikel: a, d: 0 }]));
 }
 
@@ -235,6 +262,7 @@ document.addEventListener('click', e => {
   if ('zu' in d) k.closest('dialog').close();
   else if (d.b) { z.b = d.b; zeichne(); scrollTo(0, 0); }
   else if (d.feld) { z[d.feld] = d.wert; const x = k.parentElement.scrollLeft; zeichne(); const n = inhalt.querySelector(`[data-feld="${d.feld}"][data-wert="${CSS.escape(d.wert)}"]`); if (n) { n.parentElement.scrollLeft = x; n.focus({ preventScroll: true }); } }
+  else if (d.ki) oeffneKi(KI_PROGRAMME.find(p => p.id === d.ki));
   else if (d.a) { const a = daten.artikel.find(a => a.id === d.a); if (a) oeffne(a); }
   else if (d.v) { const v = daten.videos.find(v => v.id === d.v); if (v) spiele([{ land: v.l, video: v, d: v.d }]); }
   else if (k.id === 'sendung') spiele(baueSendung().teile);
