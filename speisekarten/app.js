@@ -92,7 +92,7 @@ const aktuell = () => location.hash.startsWith('#o/') && daten?.orte.find(o => o
 function zeichnen() {
   if (!daten) return;
   const o = aktuell();
-  $('#zurueck').hidden = !o; $('#titel').textContent = o ? o.name : 'Futtern wie bei Muttern'; document.title = o ? o.name + ' – Speisekarte' : 'Futtern wie bei Muttern';
+  $('#zurueck').hidden = !o; $('#kopf').classList.toggle('klein', !!o); $('#titel').textContent = o ? o.name : 'Futtern wie bei Muttern'; document.title = o ? o.name + ' – Speisekarte' : 'Futtern wie bei Muttern';
   $('#stand').textContent = o ? ortVon(o) || o.art : `25 km um Neuheede, geprüft am ${tag(daten.stand)}`;
   const name = o ? 'In dieser Speisekarte suchen' : 'Restaurant oder Gericht suchen'; suche.placeholder = name; $('#sucheName').textContent = name; $('#suchzeile').hidden = !!o && !o.karte;
   const links = [...document.querySelectorAll('#inhalt .wahl')].map(x => x.scrollLeft);

@@ -15,13 +15,15 @@ a{color:var(--rotschrift)}
 .nur-vorlesen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 :root{--rand:max(1rem,calc((100vw - 62rem)/2),env(safe-area-inset-left),env(safe-area-inset-right))}
 
-/* Karierte Tischdecke, darauf das Schild */
-#kopf{display:flex;gap:.6rem;align-items:center;padding:calc(1.5rem + env(safe-area-inset-top)) var(--rand) 1.5rem;color:#fff;background-color:var(--rot);
-  background-image:linear-gradient(90deg,#ffffff2e 50%,#0000 50%),linear-gradient(#ffffff2e 50%,#0000 50%);background-size:28px 28px}
-#kopf>div,#zurueck{background:var(--rot);border-radius:.4rem;box-shadow:0 2px 0 #0003}
-#kopf>div{padding:.6rem .9rem .65rem}
-#kopf h1{font-size:clamp(1.6rem,6.500vw,2.6rem)}
-#stand{margin:.25rem 0 0;font-size:.9rem}
+/* Holztisch mit Haxe, Püree und Sauerkraut; auf der Seite eines Betriebs nur der Tisch */
+#kopf{--teller:min(100vw,34rem);display:flex;gap:.6rem;align-items:flex-start;padding:calc(1rem + env(safe-area-inset-top)) var(--rand) calc(var(--teller)*.353 + .3rem);color:#fff;
+  background:url(haxe.webp) center bottom .3rem/var(--teller) auto no-repeat,url(holz.webp) center/75rem 26.250rem #3d2115}
+#kopf>div,#zurueck{text-shadow:0 1px 3px #000,0 0 12px #000a}
+#kopf h1{font-size:clamp(1.75rem,7.500vw,2.8rem)}
+#stand{margin:.3rem 0 0;font-size:.95rem}
+#zurueck{background:#0006;border-radius:.4rem}
+#kopf.klein{align-items:center;padding-bottom:1rem;background:url(holz.webp) center/75rem 26.250rem #3d2115}
+@media(min-width:760px){#kopf{align-items:center;min-height:13rem;padding-bottom:1rem;background-position:right var(--rand) center,center}}
 #zurueck{width:3rem;height:3rem;display:grid;place-items:center;flex:none}
 #suchzeile{position:sticky;top:0;z-index:4;background:var(--grund);padding:calc(.7rem + env(safe-area-inset-top)) var(--rand) .7rem;border-bottom:1px solid var(--linie)}
 #suchzeile svg{position:absolute;margin:.75rem .8rem;color:var(--leise);pointer-events:none}
