@@ -58,7 +58,9 @@ Betrieb berichtigen, umsortieren oder ausblenden: `speisekarten/build/zusatz.jso
 
 ## Angebote der Umgebung
 
-Eigenständige Web-App im Ordner `angebote/`: Supermarkt-Angebote im Umkreis von 25 km um Neuheede, nach Betreiber gebündelt. Lieblingsmarken („Kiste Becks Bier“, „Nutella“) werden nur im Browser gespeichert; beim Öffnen steht oben, wo sie im Angebot sind (Vergleich: `angebote/passen.js`).
+Eigenständige Web-App im Ordner `angebote/`: https://jansenheede-arch.github.io/wanderkarte/angebote/
+
+Supermarkt-Angebote im Umkreis von 25 km um Neuheede, nach Betreiber gebündelt. Lieblingsmarken („Kiste Becks Bier“, „Nutella“) werden nur im Browser gespeichert; beim Öffnen steht oben, wo sie im Angebot sind (Vergleich: `angebote/passen.js`).
 
 `.github/workflows/angebote.yml` liest jeden Morgen ALDI, Lidl, Combi, Kaufland, Jumbo, PLUS und Poiesz (`angebote/build/sammeln.mjs`, Leser je Händler in `lesen.mjs`, robots.txt wird beachtet) und legt das Ergebnis im Zweig `angebote-daten` ab. EDEKA, Netto, Marktkauf, Albert Heijn und weitere weisen Programme ab oder zeigen keine lesbaren Preise, dort steht nur ein Link. Das läuft erst, wenn die Datei auf `main` liegt. Märkte und Ketten: `angebote/build/maerkte.mjs`. Prüfen mit `npm test` in `angebote/build`. Nach Änderungen an der App `V` in `angebote/sw.js` erhöhen.
 
