@@ -9,7 +9,7 @@ const sicher = u => /^https:\/\//i.test(u || '') ? e(u) : '';
 const heute = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
 const tag = (d, lang) => new Date(d.slice(0, 10) + 'T12:00').toLocaleDateString('de-DE', lang ? { day: 'numeric', month: 'long' } : { weekday: 'short', day: 'numeric', month: 'numeric' });
 const lies = (k, x) => { try { return JSON.parse(localStorage[k]) ?? x; } catch { return x; } }, schreib = (k, w) => { try { localStorage[k] = JSON.stringify(w); return true; } catch { return false; } };
-let lieblinge = lies('angebote-lieblinge', []), wahl = { kette: '', gruppe: '', sorte: '', pack: '', folge: 'nah', ...lies('angebote-wahl', {}) }, daten = null, text = '', anzahl = 60, meldung = '';
+let lieblinge = lies('angebote-lieblinge', []), wahl = { kette: '', gruppe: '', sorte: '', pack: '', folge: 'nah', ...lies('angebote-wahl', {}) }, daten = null, text = '', anzahl = 60, meldung = '', melderAuf = false; const auf = new Set();
 if (!Array.isArray(lieblinge)) lieblinge = [];
 
 const kette = k => daten.ketten[k] || { name: k };
@@ -31,7 +31,8 @@ function hinweis() {
   if (!lieblinge.length) return `<section class="melder leer"><h2>Welche Marken magst du?</h2><p>Trag zum Beispiel „Kiste Becks“ oder „Nutella“ ein. Dann steht hier beim Öffnen sofort, wo es gerade im Angebot ist.</p><a class="taste" href="#lieblinge">Lieblingsmarken eintragen</a></section>`;
   const da = lieblinge.map(l => ({ l, t: treffer(l) })).filter(x => x.t.length);
   if (!da.length) return `<section class="melder leer"><h2>Heute nichts von deinen Lieblingsmarken</h2><p>Gesucht: ${lieblinge.map(e).join(', ')}. <a href="#lieblinge">Ändern</a></p></section>`;
-  return `<section class="melder" role="status"><h2>${da.length === 1 ? `${e(da[0].l)} ist im Angebot` : `${da.length} deiner Lieblingsmarken sind im Angebot`}</h2>${da.map(x => `${da.length > 1 ? `<h3 class="marke">${e(x.l)}</h3>` : ''}${x.t.slice(0, 3).map(karte).join('')}${x.t.length > 3 ? `<a class="mehr" href="#lieblinge">${x.t.length - 3} weitere</a>` : ''}`).join('')}</section>`;
+  // Erst nur der Hinweis; die Angebote erscheinen nach dem Antippen
+  return `<section class="melder"><button class="klapp" data-melder="1" aria-expanded="${melderAuf}"><span><b>${da.length === 1 ? `${e(da[0].l)} ist im Angebot` : `${da.length} deiner Lieblingsmarken sind im Angebot`}</b>${da.length > 1 ? `<small>${da.map(x => e(x.l)).join(', ')}</small>` : ''}</span><i>${melderAuf ? 'Zuklappen' : 'Ansehen'}</i></button>${melderAuf ? da.map(x => `${da.length > 1 ? `<h3 class="marke">${e(x.l)}</h3>` : ''}${x.t.slice(0, 3).map(karte).join('')}${x.t.length > 3 ? `<a class="mehr" href="#lieblinge" data-alle="${e(x.l)}">${x.t.length - 3} weitere</a>` : ''}`).join('') : ''}</section>`;
 }
 function liste() {
   const alle = gueltig().filter(a => !text.trim() || Passen.sucht(text, a, kette(a.k).name)), l = ordne(alle.filter(a => (!wahl.kette || a.k === wahl.kette) && (!wahl.gruppe || a.g === wahl.gruppe) && (!(wahl.sorte || wahl.pack) || trinkt(a, wahl.sorte, wahl.pack))));
@@ -52,7 +53,7 @@ function filter() {
 const SEITEN = {
   angebote: () => `${hinweis()}<section><h2>Alle Angebote</h2><label class="nur-vorlesen" for="suche">Angebote durchsuchen</label><input id="suche" type="search" placeholder="Produkt oder Marke suchen" value="${e(text)}" autocomplete="off" autocapitalize="off" enterkeyhint="search"><div id="filter">${filter()}</div><div id="liste">${liste()}</div></section>`,
   lieblinge: () => `<section><h2>Lieblingsmarken</h2><form id="neu"><label for="marke">Marke oder Artikel</label><div><input id="marke" maxlength="60" placeholder="z. B. Kiste Becks" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done"><button class="taste">Merken</button></div><ul id="vor" aria-label="Vorschläge" aria-live="polite"></ul><p id="fehler" role="alert">${e(meldung)}</p></form>
-    <p class="klein">Es geht auch genauer: „Kiste Bier“, „6er Träger Cola“, „große Flasche Whisky“. Die Liste bleibt auf diesem Gerät.</p></section>${lieblinge.map((l, i) => { const t = treffer(l); return `<section class="liebling"><h2>${e(l)} <button data-weg="${i}" aria-label="${e(l)} entfernen">Entfernen</button></h2>${t.length ? t.map(karte).join('') : '<p class="nichts">Zurzeit nicht im Angebot.</p>'}</section>`; }).join('')}`,
+    <p class="klein">Es geht auch genauer: „Kiste Bier“, „6er Träger Cola“, „große Flasche Whisky“. Die Liste bleibt auf diesem Gerät.</p></section>${lieblinge.map((l, i) => { const t = treffer(l); return `<section class="liebling"><h2>${e(l)} <button data-weg="${i}" aria-label="${e(l)} entfernen">Entfernen</button></h2>${t.length ? `<button class="mehr" data-auf="${e(l)}" aria-expanded="${auf.has(l)}">${auf.has(l) ? 'Zuklappen' : `${t.length} ${t.length === 1 ? 'Angebot' : 'Angebote'} ansehen`}</button>${auf.has(l) ? t.map(karte).join('') : ''}` : '<p class="nichts">Zurzeit nicht im Angebot.</p>'}</section>`; }).join('')}`,
   maerkte: () => { const ketten = Object.keys(daten.ketten).filter(naechster).sort((a, b) => naechster(a).km - naechster(b).km);
     return `<section><h2>Märkte und Prospekte</h2>${ketten.map(k => { const c = kette(k), m = daten.maerkte.filter(x => x.kette === k), n = gueltig().filter(a => a.k === k).length, u = sicher(c.prospekt);
       return `<article class="markt"><h3>${e(c.name)}</h3><p>${n ? `${n} ${n === 1 ? 'Angebot' : 'Angebote'}, geprüft am ${tag(c.geprueft, 1)}${c.shop ? '. Preise aus dem Onlineshop, im Markt können sie abweichen' : ''}` : c.liest ? 'Angebote ließen sich zuletzt nicht lesen' : 'Lässt sich nicht automatisch lesen, deshalb hier nur der Link'}</p>${u ? `<a class="taste" href="${u}" target="_blank" rel="noopener">Zu den Angeboten</a>` : ''}
@@ -88,8 +89,11 @@ inhalt.onsubmit = ev => {
   ev.preventDefault(); merken($('#marke').value); $('#marke').focus();
 };
 inhalt.onclick = ev => {
+  const alle = ev.target.closest('[data-alle]'); if (alle) auf.add(alle.dataset.alle);
   const b = ev.target.closest('button'); if (!b) return; const d = b.dataset;
   if (d.vor) return merken(d.vor);
+  if (d.melder) { melderAuf = !melderAuf; b.closest('.melder').outerHTML = hinweis(); return $('.klapp').focus({ preventScroll: true }); }
+  if (d.auf) { auf.has(d.auf) ? auf.delete(d.auf) : auf.add(d.auf); const y = scrollY; zeichnen(); scrollTo(0, y); return [...document.querySelectorAll('[data-auf]')].find(x => x.dataset.auf === d.auf)?.focus({ preventScroll: true }); }
   if (d.weg) { lieblinge.splice(+d.weg, 1); schreib('angebote-lieblinge', lieblinge); return zeichnen(); }
   if (d.leer) { wahl.sorte = wahl.pack = ''; anzahl = 60; schreib('angebote-wahl', wahl); }
   else if (d.schnell) { const [, s, p] = SCHNELL[d.schnell], an = wahl.sorte === s && wahl.pack === p; Object.assign(wahl, { sorte: an ? '' : s, pack: an ? '' : p, gruppe: '' }); anzahl = 60; schreib('angebote-wahl', wahl); }

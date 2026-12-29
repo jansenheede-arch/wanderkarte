@@ -71,3 +71,7 @@ footer a{color:var(--leise);padding:.6rem 0}
 #vor{list-style:none;margin:.5rem 0 0;padding:0}
 #vor button{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;width:100%;min-height:2.900rem;padding:.6rem .2rem;border-bottom:1px solid var(--linie);text-align:left;font-size:1.05rem}
 #vor small{flex:none;color:var(--leise)}
+.klapp{display:flex;justify-content:space-between;align-items:center;gap:1rem;width:100%;min-height:2.900rem;text-align:left}
+.klapp b{display:block;font-size:1.2rem;font-weight:750;font-stretch:78%;line-height:1.15}
+.klapp small{display:block;margin-top:.25rem;font-size:.93rem}
+.klapp i{flex:none;font-style:normal;font-weight:680;text-decoration:underline;text-underline-offset:.2em}
