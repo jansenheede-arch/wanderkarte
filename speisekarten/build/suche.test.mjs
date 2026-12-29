@@ -11,3 +11,10 @@ test('über alle Betriebe', () => {
 });
 test('in einer Karte', () => { assert.deepEqual(inKarte(orte[0].karte.gruppen, 'suppe')[0].gerichte.map(x => x.n), ['Hühnersuppe']); assert.equal(inKarte(orte[0].karte.gruppen, '')[0].gerichte.length, 3); assert.deepEqual(inKarte(orte[0].karte.gruppen, 'xyz'), []); });
 test('Ortsteil und Apostroph', () => assert.equal(globalThis.Suche.suchen([{ name: "Uwe's Grill", teil: 'Aschendorf', ort: 'Papenburg', art: 'Imbiss & Burger' }], 'Uwes Grill Aschendorf').length, 1));
+await import('../vorschlag.js');
+test('Vorschläge', () => {
+  const o = [{ id: '1', name: 'Grillstube Grüter', ort: 'Dörpen', art: 'Imbiss & Burger', km: 6, karte: k('Currywurst', 'Pizza Salami (groß)') }, { id: '2', name: "Uwe's Grill", teil: 'Aschendorf', ort: 'Papenburg', art: 'Imbiss & Burger', km: 9, karte: k('CURRYWURST', 'Currysauce') }];
+  const f = (q, nur) => globalThis.Vorschlag.finde(o, ['Imbiss & Burger'], q, nur).map(x => x.art + ':' + x.text);
+  assert.deepEqual(f('cur'), ['gericht:Currywurst', 'gericht:Currysauce']); assert.deepEqual(f('uwes'), ["betrieb:Uwe's Grill"]); assert.deepEqual(f('grüther'), ['betrieb:Grillstube Grüter']);
+  assert.deepEqual(f('asch'), ['ort:Aschendorf']); assert.deepEqual(f('uwes asch'), ["betrieb:Uwe's Grill"]); assert.deepEqual(f('salami'), ['gericht:Pizza Salami']); assert.deepEqual(f('imb'), ['kueche:Imbiss & Burger']); assert.deepEqual(f('gril', true), []); assert.deepEqual(f('x'), []);
+});

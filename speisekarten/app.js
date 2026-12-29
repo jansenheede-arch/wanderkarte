@@ -100,8 +100,31 @@ function zeichnen() {
   document.querySelectorAll('#inhalt .wahl').forEach((x, i) => { x.scrollLeft = links[i] || 0; });
 }
 
+// Vorschläge unter dem Suchfeld
+const vor = $('#vor'); let liste = [], stelle = -1;
+function schliessen() { vor.hidden = true; vor.innerHTML = ''; liste = []; stelle = -1; suche.setAttribute('aria-expanded', 'false'); suche.removeAttribute('aria-activedescendant'); }
+function vorschlagen() {
+  if (!daten) return; const o = aktuell(), l = Vorschlag.finde(o ? kartenListe(o) : daten.orte, daten.arten, suche.value, !!o);
+  schliessen(); if (!l.length || l.length === 1 && l[0].art !== 'betrieb' && Suche.flach(l[0].text) === Suche.flach(suche.value.trim())) return;
+  const neben = x => x.art === 'betrieb' ? `${ortVon(x.o)}${x.o.ort ? ', ' : ''}${km(x.o.km)}` : x.art === 'ort' ? `Ort, ${x.zahl} ${x.zahl === 1 ? 'Betrieb' : 'Betriebe'}` : x.art === 'kueche' ? 'Küche' : 'Gericht';
+  liste = l; vor.innerHTML = l.map((x, i) => `<li role="option" id="vor${i}" aria-selected="false" data-i="${i}"><span>${e(x.text)}</span>${o ? '' : `<small>${e(neben(x))}</small>`}</li>`).join(''); vor.hidden = false; suche.setAttribute('aria-expanded', 'true');
+}
+const einzeln = new WeakMap(), kartenListe = o => { let l = einzeln.get(o); if (!l) einzeln.set(o, l = [o]); return l; };
+function waehlen(x) {
+  clearTimeout(warte); schliessen(); suche.blur(); voll = false;
+  if (x.art === 'betrieb') { text = suche.value; gekommen = true; location.hash = 'o/' + encodeURIComponent(x.o.id); return; }
+  if (x.art === 'kueche') { wahl.art = x.text; merk.schreib(); text = suche.value = ''; } else text = suche.value = x.text;
+  zeichnen(); if (scrollY > $('#suchzeile').offsetTop + 5 && $('#suchzeile').offsetTop > 5) inhalt.scrollIntoView();
+}
+vor.onpointerdown = ev => ev.preventDefault();   // Suchfeld behält den Fokus, bis gewählt ist
+vor.onclick = ev => { const l = ev.target.closest('li'); if (l) waehlen(liste[l.dataset.i]); };
+document.addEventListener('pointerdown', ev => { if (!ev.target.closest('#suchzeile')) schliessen(); });
+suche.onblur = () => setTimeout(() => { if (document.activeElement !== suche) schliessen(); }, 150);
+suche.onfocus = () => { if (suche.value.trim()) vorschlagen(); };
+
 let vorher = null, uebersichtText = '';
 function wechsel() {
+  schliessen(); clearTimeout(warte);
   const o = aktuell(), id = o ? o.id : '';
   if (vorher === id) return zeichnen();
   if (!vorher && vorher !== null) { hoehe = altHoehe; uebersichtText = text; }
@@ -114,8 +137,15 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 addEventListener('hashchange', wechsel);
 $('#zurueck').onclick = () => { if (gekommen) history.back(); else location.hash = ''; };
 let gekommen = false, warte;
-suche.oninput = () => { clearTimeout(warte); warte = setTimeout(() => { text = suche.value; voll = false; zeichnen(); if (scrollY > $('#suchzeile').offsetTop + 5 && $('#suchzeile').offsetTop > 5) inhalt.scrollIntoView(); }, 120); };
-suche.onkeydown = ev => { if (ev.key === 'Enter') suche.blur(); };
+suche.oninput = () => { clearTimeout(warte); warte = setTimeout(() => { text = suche.value; voll = false; zeichnen(); vorschlagen(); if (scrollY > $('#suchzeile').offsetTop + 5 && $('#suchzeile').offsetTop > 5) inhalt.scrollIntoView(); }, 120); };
+suche.onkeydown = ev => {
+  if (ev.key === 'Enter') { if (stelle >= 0) { ev.preventDefault(); waehlen(liste[stelle]); } else { clearTimeout(warte); if (text !== suche.value) { text = suche.value; zeichnen(); } schliessen(); suche.blur(); } }
+  else if (ev.key === 'Escape' && liste.length) { ev.preventDefault(); schliessen(); }
+  else if (liste.length && (ev.key === 'ArrowDown' || ev.key === 'ArrowUp')) {
+    ev.preventDefault(); vor.children[stelle]?.setAttribute('aria-selected', 'false'); stelle = (stelle + (ev.key === 'ArrowDown' ? 1 : -1) + liste.length + (stelle < 0 && ev.key === 'ArrowUp' ? 1 : 0)) % liste.length;
+    vor.children[stelle].setAttribute('aria-selected', 'true'); vor.children[stelle].scrollIntoView({ block: 'nearest' }); suche.setAttribute('aria-activedescendant', 'vor' + stelle);
+  }
+};
 inhalt.onclick = ev => {
   if (ev.target.closest('a[href^="#o/"]')) { gekommen = true; return; }
   const b = ev.target.closest('button'); if (!b) return; const d = b.dataset;

@@ -24,11 +24,13 @@
 <div id="suchzeile">
   <label class="nur-vorlesen" for="suche" id="sucheName">Restaurant oder Gericht suchen</label>
   <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg>
-  <input id="suche" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <input id="suche" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="vor">
+  <ul id="vor" role="listbox" aria-label="Vorschläge" hidden></ul>
 </div>
 <main id="inhalt" tabindex="-1"></main>
 <footer><a href="impressum.html#impressum">Impressum</a><a href="impressum.html#datenschutz">Datenschutz</a><a href="impressum.html#quellen">Quellen</a></footer>
 <script src="suche.js"></script>
+<script src="vorschlag.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -50,7 +50,7 @@ Das Wichtigste der letzten 24 Stunden aus Emsland, Deutschland, Russland, Indien
 
 Eigenständige Web-App im Ordner `speisekarten/`: https://jansenheede-arch.github.io/wanderkarte/speisekarten/
 
-Speisekarten mit Preisen im Umkreis von 25 km um Neuheede, gegliedert nach Art der Küche. Suche über alle Betriebe (Gericht, Restaurant oder Ort; `speisekarten/suche.js`), nur Betriebe in Deutschland, und in jeder einzelnen Karte.
+Speisekarten mit Preisen im Umkreis von 25 km um Neuheede, gegliedert nach Art der Küche. Suche über alle Betriebe (Gericht, Restaurant oder Ort; `speisekarten/suche.js`) mit Vorschlägen beim Tippen (`speisekarten/vorschlag.js`), nur Betriebe in Deutschland, und in jeder einzelnen Karte.
 
 `.github/workflows/speisekarten.yml` prüft montags und donnerstags alle Karten (`speisekarten/build/sammeln.mjs`): Betriebe aus OpenStreetMap, Gerichte und Preise von der Website des Betriebs (Seiten, PDF und per Texterkennung auch Bilder, robots.txt wird beachtet). Fehlt die Website in OpenStreetMap, werden naheliegende Domains probiert. Das Ergebnis liegt im Zweig `speisekarten-daten`; geänderte Preise zeigt die App 90 Tage lang mit dem alten Preis. Lässt sich eine Karte nicht lesen, bleibt der letzte Stand mit seinem Prüfdatum höchstens 60 Tage stehen. Das läuft erst, wenn die Datei auf `main` liegt.
 
