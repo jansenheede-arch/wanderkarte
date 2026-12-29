@@ -14,15 +14,19 @@
     let i = 0; while (i < a.length && a[i] === b[i]) i++;
     return a.slice(i + 1) === b.slice(i + 1) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i) || a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2);
   }
-  const trifft = (x, ws, eng) => ws.some((y, i) => y === x || x.length >= 4 && y.startsWith(x) || !eng && x.length >= 5 && y.includes(x) || !eng && x.length >= 5 && fastGleich(x, y) || i + 1 < ws.length && y + ws[i + 1] === x || y + 's' === x || x + 's' === y);
+  // genau: gleiches Wort, auch zusammengeschrieben („Coca Cola“) oder mit s am Ende
+  const genau = (x, ws) => ws.some((y, i) => y === x || y + 's' === x || x + 's' === y || i + 1 < ws.length && y + ws[i + 1] === x);
+  // im Namen zusätzlich Tippfehler und Zusammensetzungen („Markenbutter“, „Krombacherpils“); „Milka“ trifft nicht „Milkana“
+  const imNamen = (x, ws) => genau(x, ws) || ws.some(y => x.length >= 5 && y.endsWith(x) || x.length >= 7 && y.startsWith(x) || y.length >= 5 && fastGleich(x, y) && !y.startsWith(x));
+  const trifft = (x, ws) => imNamen(x, ws) || ws.some(y => x.length >= 3 && y.startsWith(x) || x.length >= 5 && y.includes(x));
   function lesen(eingabe) {
     const alle = worte(eingabe), kiste = alle.some(x => KISTE.test(x)), rest = alle.filter(x => !KISTE.test(x) && !FUELL.has(x)), marke = rest.filter(x => !ART.has(x));
     return { kiste, muss: marke.length ? marke : rest };
   }
   function passt(liebling, a) {
     const { kiste, muss } = lesen(liebling); if (!muss.length) return false;
-    const text = [a.n, a.b, a.e].join(' '), ws = worte([a.n, a.b].join(' '));
-    return muss.every(x => trifft(x, ws)) && (!kiste || istKiste(text));
+    const text = [a.n, a.b, a.e].join(' '), n = worte(a.n), alle = worte([a.n, a.b].join(' '));
+    return muss.every(x => imNamen(x, n) || genau(x, alle)) && muss.some(x => imNamen(x, n)) && (!kiste || istKiste(text));
   }
   /** Freie Suche: jedes Wort muss vorkommen, auch in Kette und Warengruppe. */
   function sucht(eingabe, a, kette) {
