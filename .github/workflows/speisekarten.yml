@@ -1,0 +1,41 @@
+# Prüft zweimal in der Woche die Speisekarten und Preise für speisekarten/ (fällt ein Termin aus, bleibt es bei mindestens einmal)
+# und legt sie im Zweig "speisekarten-daten" ab. Dieser Zweig besteht immer nur aus einem Commit, damit das Repository nicht wächst.
+name: Speisekarten prüfen
+on:
+  schedule: [{ cron: '37 3 * * 1,4' }]
+  workflow_dispatch:
+  push:
+    paths: ['speisekarten/build/**', '.github/workflows/speisekarten.yml']
+permissions: { contents: read }
+concurrency: { group: 'speisekarten-${{ github.ref }}', cancel-in-progress: true }
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults: { run: { working-directory: speisekarten/build } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: speisekarten/build/package-lock.json }
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: sudo apt-get update -q && sudo apt-get install -yq poppler-utils tesseract-ocr tesseract-ocr-deu tesseract-ocr-nld
+      - run: node sammeln.mjs
+        env: { ALTE_DATEN: 'https://raw.githubusercontent.com/${{ github.repository }}/speisekarten-daten/daten.json' }
+      - uses: actions/upload-artifact@v4
+        with: { name: speisekarten, path: speisekarten/build/aus, retention-days: 7 }
+  ablegen:
+    needs: pruefen
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: speisekarten, path: aus }
+      - run: |
+          cd aus && git init -q -b speisekarten-daten
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add daten.json && git commit -qm 'Speisekarten geprüft'
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" speisekarten-daten
+        env: { GH_TOKEN: '${{ github.token }}' }
