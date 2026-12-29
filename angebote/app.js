@@ -64,7 +64,7 @@ function zeichnen() {
   document.querySelectorAll('#reiter a').forEach(a => a.hash === '#' + s ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   $('#stand').textContent = `25 km um Neuheede, Stand ${tag(daten.stand, 1)}`; inhalt.innerHTML = SEITEN[s]();
 }
-const nurListe = () => { const l = [...document.querySelectorAll('#filter .wahl')].map(x => x.scrollLeft); $('#filter').innerHTML = filter(); document.querySelectorAll('#filter .wahl').forEach((x, i) => { x.scrollLeft = l[i] || 0; }); $('#liste').innerHTML = liste(); };
+const nurListe = () => { const l = [...document.querySelectorAll('#filter .wahl')].map(x => x.scrollLeft); $('#filter').innerHTML = filter(); const z = [...document.querySelectorAll('#filter .wahl')]; z.forEach((x, i) => { const w = l.length === z.length ? l[i] : x.getAttribute('aria-label') === 'Getränke schnell finden' ? l[0] : 0, b = x.querySelector('[aria-pressed=true]'); x.scrollLeft = w || 0; if (b && (b.offsetLeft < x.scrollLeft || b.offsetLeft + b.offsetWidth > x.scrollLeft + x.clientWidth)) x.scrollLeft = b.offsetLeft - 60; }); $('#liste').innerHTML = liste(); };
 addEventListener('hashchange', () => { meldung = ''; zeichnen(); scrollTo(0, 0); });
 let warte;
 inhalt.oninput = ev => { if (ev.target.id === 'suche') { clearTimeout(warte); warte = setTimeout(() => { text = ev.target.value; anzahl = 60; if ($('#liste')) nurListe(); }, 120); } };
