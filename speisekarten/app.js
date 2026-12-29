@@ -49,10 +49,10 @@ function uebersicht() {
   return h;
 }
 function treffer(orte) {
-  const r = Suche.suchen(orte, text), mit = r.filter(x => x.gerichte.length && !(x.betrieb && x.gerichte.length === zahl(x.o))), namen = r.filter(x => x.betrieb), n = mit.reduce((s, x) => s + x.gerichte.length, 0);
+  const r = Suche.suchen(orte, text), mit = r.filter(x => x.gerichte.length && !(x.betrieb && x.gerichte.length === zahl(x.o))), namen = r.filter(x => x.betrieb).sort((a, b) => !!b.o.karte - !!a.o.karte), n = mit.reduce((s, x) => s + x.gerichte.length, 0);
   if (!r.length) return `<p class="leer">Nichts gefunden für „${e(text)}“.${wahl.art || wahl.land ? ' Vielleicht hilft ein weiterer Filter oben.' : ''}</p>`;
   let h = '';
-  if (namen.length) h += `<section><h2>Betriebe <small>${namen.length}</small></h2><div class="betriebe">${namen.slice(0, voll ? 999 : 10).map(x => zeile(x.o)).join('')}</div></section>`;
+  if (namen.length) h += `<section><h2>Betriebe <small>${namen.length}</small></h2><div class="betriebe">${namen.slice(0, voll ? 999 : 40).map(x => zeile(x.o)).join('')}</div></section>`;
   if (n) {
     h += `<section><h2>Gerichte <small>${n} in ${mit.length} ${mit.length === 1 ? 'Karte' : 'Karten'}</small></h2><div class="wahl klein" role="group" aria-label="Reihenfolge">${knopf('folge', 'nah', 'Nächste zuerst')}${knopf('folge', 'preis', 'Günstigste zuerst')}</div>`;
     if (wahl.folge === 'preis') {

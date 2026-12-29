@@ -16,7 +16,7 @@ let alt = { orte: [] };
 try { const r = process.env.ALTE_DATEN && await fetch(process.env.ALTE_DATEN); alt = r?.ok ? await r.json() : await json('../daten.json'); } catch { console.log('Keine früheren Daten'); }
 const altNach = new Map(alt.orte.map(o => [o.id, o]));
 
-const elemente = await holen(), zusatz = await json('zusatz.json'); // zusatz: Korrekturen je Betrieb (web, art, weg); web "" heißt: Adresse gehört nicht mehr dem Betrieb, karte false: Karte ist nicht verlässlich lesbar; name, str: berichtigt Name und Straße; emsland: Seite bei speisen.emsland.app, falls der Betrieb selbst keine Karte zeigt; neu: Betriebe, die in OpenStreetMap fehlen
+const elemente = await holen(), zusatz = await json('zusatz.json'); // zusatz: Korrekturen je Betrieb (web, art, weg); web "" heißt: Adresse gehört nicht mehr dem Betrieb, karte false: Karte ist nicht verlässlich lesbar; name, str, tel, zeiten: berichtigte Angaben; emsland: Seite bei speisen.emsland.app, falls der Betrieb selbst keine Karte zeigt; neu: Betriebe, die in OpenStreetMap fehlen
 let orte = elemente ? aufbereiten(elemente, zusatz) : alt.orte.map(({ karte, problem, ...o }) => o);
 if (!orte.length) throw new Error('Keine Betriebe gefunden');
 if (NUR) orte = orte.filter(o => NUR.test(o.name));
