@@ -1,17 +1,41 @@
+# Liest jeden Morgen die Supermarkt-Angebote für angebote/ und legt sie im Zweig "angebote-daten" ab.
+# Dieser Zweig besteht immer nur aus einem Commit, damit das Repository nicht wächst.
 name: Angebote prüfen
 on:
-  push: { branches-ignore: [main], paths: ['angebote/build/**', '.github/workflows/angebote.yml'] }
+  schedule: [{ cron: '17 3 * * *' }]
+  workflow_dispatch:
+  push:
+    paths: ['angebote/build/**', '.github/workflows/angebote.yml']
 permissions: { contents: read }
 concurrency: { group: 'angebote-${{ github.ref }}', cancel-in-progress: true }
 jobs:
-  erkunden:
+  pruefen:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 45
     defaults: { run: { working-directory: angebote/build } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 22 }
+        with: { node-version: 22, cache: npm, cache-dependency-path: angebote/build/package-lock.json }
       - run: npm ci --ignore-scripts
+      - run: npm test
       - run: sudo apt-get update -q && sudo apt-get install -yq poppler-utils
-      - run: node erkunden.mjs
+      - run: node sammeln.mjs
+        env: { ALTE_DATEN: 'https://raw.githubusercontent.com/${{ github.repository }}/angebote-daten/daten.json', PROBE: "${{ github.ref != 'refs/heads/main' && '1' || '' }}" }
+      - uses: actions/upload-artifact@v4
+        with: { name: angebote, path: angebote/build/aus, retention-days: 7 }
+  ablegen:
+    needs: pruefen
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: angebote, path: aus }
+      - run: |
+          cd aus && git init -q -b angebote-daten
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add daten.json && git commit -qm 'Angebote geprüft'
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" angebote-daten
+        env: { GH_TOKEN: '${{ github.token }}' }

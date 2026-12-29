@@ -34,6 +34,7 @@ section>h2{font-size:1.5rem;margin-bottom:.5rem}
 .wo b{color:var(--tinte)}
 .preis{text-align:right;font-variant-numeric:tabular-nums}
 .preis strong{display:inline-block;background:var(--gelb);color:#17181c;font-size:1.45rem;font-weight:820;font-stretch:78%;line-height:1;padding:.35rem .5rem;border-radius:.3rem;white-space:nowrap}
+.preis .aktion{font-size:1.05rem;white-space:normal;max-width:8.500rem;line-height:1.1}
 .preis span{font-size:.7em}
 .preis s,.preis small{display:block;color:var(--leise);font-size:.82rem;max-width:8.500rem;margin-left:auto}
 .bald .preis strong{background:var(--feld);color:var(--tinte)}

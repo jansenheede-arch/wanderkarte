@@ -7,10 +7,10 @@ export const KETTEN = {
   aldi: ['ALDI Nord', /^aldi/i], lidl: ['Lidl', /^lidl/i], netto: ['Netto Marken-Discount', /^netto (marken|city)/i], combi: ['Combi', /^(combi|c-?box)/i], kaufland: ['Kaufland', /^kaufland/i],
   marktkauf: ['Marktkauf', /^marktkauf/i], edeka: ['EDEKA', /^edeka|^nah (und|&) gut/i], markant: ['Markant', /^markant|nah ?& ?frisch/i], kk: ['K+K', /^k ?\+ ?k/i], rewe: ['REWE', /^rewe/i], penny: ['PENNY', /^penny/i],
   rossmann: ['Rossmann', /^rossmann/i], dm: ['dm', /^dm\b/i], hoffmann: ['Getränke Hoffmann', /^getr[äa]nke hoffmann/i],
-  'aldi-nl': ['ALDI Niederlande', /^aldi/i], 'lidl-nl': ['Lidl Niederlande', /^lidl/i], jumbo: ['Jumbo', /^jumbo/i], ah: ['Albert Heijn', /^albert heijn|^ah\b/i], plus: ['PLUS', /^plus\b/i], poiesz: ['Poiesz', /^poiesz/i],
-  'spar-nl': ['SPAR Niederlande', /^spar\b/i], nettorama: ['Nettorama', /^nettorama/i], coop: ['Coop', /^coop\b/i], kruidvat: ['Kruidvat', /^kruidvat/i], trekpleister: ['Trekpleister', /^trekpleister/i], etos: ['Etos', /^etos/i],
+  'aldi-nl': ['ALDI Niederlande', /^aldi/i], 'lidl-nl': ['Lidl Niederlande', /^lidl/i], jumbo: ['Jumbo', /^jumbo/i], ah: ['Albert Heijn', /^albert heijn|^ah\b/i], plus: ['PLUS', /^plus\b|^coop\b/i], poiesz: ['Poiesz', /^poiesz/i],
+  'spar-nl': ['SPAR Niederlande', /^spar\b/i], nettorama: ['Nettorama', /^nettorama/i], kruidvat: ['Kruidvat', /^kruidvat/i], trekpleister: ['Trekpleister', /^trekpleister/i], etos: ['Etos', /^etos/i],
 };
-const NL = new Set(['aldi-nl', 'lidl-nl', 'jumbo', 'ah', 'plus', 'poiesz', 'spar-nl', 'nettorama', 'coop', 'kruidvat', 'trekpleister', 'etos']);
+const NL = new Set(['aldi-nl', 'lidl-nl', 'jumbo', 'ah', 'plus', 'poiesz', 'spar-nl', 'nettorama', 'kruidvat', 'trekpleister', 'etos']);
 const grenze = lat => lat < 52.86 ? 7.075 : lat < 52.93 ? 7.075 + (lat - 52.86) * 1.78 : 7.207;
 export function land(t, lat, lon) {
   if (t['addr:country']) return t['addr:country'] === 'NL';

@@ -18,9 +18,10 @@ const gueltig = () => daten.angebote.filter(a => (!a.bis || a.bis >= heute()) &&
 const zeit = a => a.von && a.von > heute() ? `ab ${tag(a.von)}${a.bis ? ' bis ' + tag(a.bis) : ''}` : a.bis ? (a.bis === heute() ? 'nur noch heute' : `bis ${tag(a.bis)}`) : '';
 const karte = a => { const m = naechster(a.k), u = sicher(a.url || kette(a.k).prospekt);
   return `<article class="angebot${a.von && a.von > heute() ? ' bald' : ''}"><div><h3>${e(a.n)}</h3>${a.b ? `<p>${e(a.b)}</p>` : ''}<p class="wo"><b>${e(kette(a.k).name)}</b> ${e(m.ort)}, ${km(m.km)}${zeit(a) ? ` · ${zeit(a)}` : ''}${u ? ` · <a href="${u}" target="_blank" rel="noopener">ansehen</a>` : ''}</p></div>
-    <div class="preis"><strong>${euro(a.p)}<span> €</span></strong>${a.alt ? `<s>${euro(a.alt)} €</s>` : ''}${a.app ? '<small>mit App</small>' : ''}${a.e ? `<small>${e(a.e)}</small>` : ''}</div></article>`; };
-const ordne = l => l.sort((a, b) => wahl.folge === 'preis' ? a.p - b.p : wahl.folge === 'rabatt' ? (b.alt ? 1 - b.p / b.alt : 0) - (a.alt ? 1 - a.p / a.alt : 0) : naechster(a.k).km - naechster(b.k).km);
-const treffer = l => gueltig().filter(a => Passen.passt(l, a)).sort((a, b) => (a.von > heute()) - (b.von > heute()) || a.p - b.p);
+    <div class="preis">${a.p ? `<strong>${euro(a.p)}<span> €</span></strong>` : `<strong class="aktion">${e(a.r)}</strong>`}${a.p && a.r ? `<small>${e(a.r)}</small>` : ''}${a.alt ? `<s>${euro(a.alt)} €</s>` : ''}${a.app ? '<small>nur mit Kunden-App</small>' : ''}${a.e ? `<small>${e(a.e)}</small>` : ''}</div></article>`; };
+const rabatt = a => a.alt && a.p ? 1 - a.p / a.alt : 0;
+const ordne = l => l.sort((a, b) => wahl.folge === 'preis' ? (a.p || 1e6) - (b.p || 1e6) : wahl.folge === 'rabatt' ? rabatt(b) - rabatt(a) : naechster(a.k).km - naechster(b.k).km);
+const treffer = l => gueltig().filter(a => Passen.passt(l, a)).sort((a, b) => (a.von > heute()) - (b.von > heute()) || (a.p || 1e6) - (b.p || 1e6));
 const knopf = (n, w, t, z = '') => `<button data-${n}="${e(w)}" aria-pressed="${wahl[n] === w}">${e(t)}${z}</button>`;
 
 function hinweis() {
@@ -47,7 +48,7 @@ const SEITEN = {
     <p class="klein">Mit „Kiste“ oder „Kasten“ davor zählen nur ganze Kästen. Die Liste bleibt auf diesem Gerät.</p></section>${lieblinge.map((l, i) => { const t = treffer(l); return `<section class="liebling"><h2>${e(l)} <button data-weg="${i}" aria-label="${e(l)} entfernen">Entfernen</button></h2>${t.length ? t.map(karte).join('') : '<p class="nichts">Zurzeit nicht im Angebot.</p>'}</section>`; }).join('')}`,
   maerkte: () => { const ketten = Object.keys(daten.ketten).filter(naechster).sort((a, b) => naechster(a).km - naechster(b).km);
     return `<section><h2>Märkte und Prospekte</h2>${ketten.map(k => { const c = kette(k), m = daten.maerkte.filter(x => x.kette === k), n = gueltig().filter(a => a.k === k).length, u = sicher(c.prospekt);
-      return `<article class="markt"><h3>${e(c.name)}</h3><p>${n ? `${n} ${n === 1 ? "Angebot" : "Angebote"}, geprüft am ${tag(c.geprueft, 1)}` : c.liest ? 'Angebote ließen sich zuletzt nicht lesen' : 'Angebote nur im Prospekt'}</p>${u ? `<a class="taste" href="${u}" target="_blank" rel="noopener">Prospekt ansehen</a>` : ''}
+      return `<article class="markt"><h3>${e(c.name)}</h3><p>${n ? `${n} ${n === 1 ? 'Angebot' : 'Angebote'}, geprüft am ${tag(c.geprueft, 1)}` : c.liest ? 'Angebote ließen sich zuletzt nicht lesen' : 'Lässt sich nicht automatisch lesen, deshalb hier nur der Link'}</p>${u ? `<a class="taste" href="${u}" target="_blank" rel="noopener">Zu den Angeboten</a>` : ''}
         <details><summary>${m.length} ${m.length === 1 ? 'Markt' : 'Märkte'}, nächster ${e(m[0].ort || '')} ${km(m[0].km)}</summary><ul>${m.map(x => `<li><a href="https://www.google.com/maps/dir/?api=1&destination=${x.lat},${x.lon}" target="_blank" rel="noopener">${e([x.str, x.ort].filter(Boolean).join(', ') || x.name)}</a> <span>${km(x.km)}</span></li>`).join('')}</ul></details></article>`; }).join('')}</section>`; },
 };
 const seite = () => SEITEN[location.hash.slice(1)] ? location.hash.slice(1) : 'angebote';
