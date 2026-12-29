@@ -5,7 +5,7 @@ import { chromium } from 'playwright-core';
 import { execFile } from 'node:child_process'; import { promisify } from 'node:util';
 import dns from 'node:dns/promises'; import fs from 'node:fs/promises'; import os from 'node:os'; import path from 'node:path';
 import { holen, aufbereiten, kurz, MITTE, ARTEN } from './orte.mjs';
-import { gerichte, pdfZeilen, nummeriert, kartenLinks, vergleichen, erlaubt, taugt, emsland, abschrift, anzahl, preise, guete, ocrSieben } from './karte.mjs';
+import { gerichte, pdfZeilen, nummeriert, reste, kartenLinks, vergleichen, erlaubt, taugt, emsland, abschrift, anzahl, preise, guete, ocrSieben } from './karte.mjs';
 
 const lauf = promisify(execFile), HEUTE = new Date().toISOString().slice(0, 10), KENNUNG = 'SpeisekartenApp/1.0';
 const TMP = await fs.mkdtemp(path.join(os.tmpdir(), 'karte-')), PARALLEL = 6, FRIST = 170e3, NUR = process.env.NUR && new RegExp(process.env.NUR, 'i');
@@ -214,14 +214,15 @@ async function arbeiter() {
         if (r.fehler === 'uebernommen') o.web = '';
         const { gruppen, quellen } = vereinen(r.funde), n = anzahl(gruppen), vorher = v?.karte ? anzahl(v.karte.gruppen) : 0;
         if (n && !(n < vorher * .4 && tage(v.karte.geprueft, HEUTE) < 21)) {
-          const geaendert = vergleichen(gruppen, v?.karte?.gruppen, HEUTE), daten = quellen.map(q => q.datum).filter(Boolean).sort();
+          reste(gruppen); const geaendert = vergleichen(gruppen, v?.karte?.gruppen, HEUTE), daten = quellen.map(q => q.datum).filter(Boolean).sort();
           o.karte = { geprueft: HEUTE, quellen: quellen.map(q => q.url), gruppen };
           if (daten.length) o.karte.datum = daten[0]; if (quellen.some(q => q.ocr)) o.karte.ocr = true;
           meldung = `${n} Gerichte${geaendert ? `, ${geaendert} Preise geändert` : ''}  ${o.karte.quellen.join(' ')}`;
         } else { o.problem = n ? 'unvollstaendig' : r.fehler === 'robots' ? 'gesperrt' : r.fehler ? 'nicht erreichbar' : 'keine Preise'; meldung = '– ' + (r.fehler || o.problem) + ' ' + o.web; }
       }
     } catch (e) { o.problem = 'nicht erreichbar'; meldung = '! ' + e.message.split('\n')[0]; }
-    if (!o.karte && zusatz[o.id]?.emsland) try { meldung = await ersatz(o, zusatz[o.id].emsland, v) || meldung; } catch (e) { meldung += ' ! ' + e.message; }
+    // Auch wenn der Betrieb selbst nur einen kleinen Teil zeigt
+    if (zusatz[o.id]?.emsland) try { const eigen = o.karte, m = !eigen || anzahl(eigen.gruppen) < 40 ? await ersatz(o, zusatz[o.id].emsland, v) : ''; if (m && eigen && anzahl(o.karte.gruppen) < 3 * anzahl(eigen.gruppen)) o.karte = eigen; else if (m) { if (eigen) o.karte.teil = true; meldung = m; } } catch (e) { meldung += ' ! ' + e.message; }
     // Klappt es diesmal nicht, bleibt die letzte Karte mit ihrem alten Prüfdatum stehen, höchstens 60 Tage
     if (!o.karte && zusatz[o.id]?.karte !== false && v?.karte && tage(v.karte.geprueft, HEUTE) <= 60) o.karte = v.karte;
     delete o.geraten; if (meldung) console.log(`${++fertig} ${o.name} (${o.ort}): ${meldung}`);

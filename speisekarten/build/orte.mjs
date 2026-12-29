@@ -42,6 +42,44 @@ export function art(t) {
   return 'Weitere Restaurants';
 }
 
+// Ortsteile (Gemeinde, Name, Lage), nach OpenStreetMap: In Adressen steht nur die Gemeinde, gesucht wird aber „Aschendorf“ oder „Ihrhove“
+const TEILE = [
+  ['Haren (Ems)', 'Haren', 52.7915, 7.242],
+  ['Rhede (Ems)', 'Rhede', 53.0595, 7.273],
+  ['Rhauderfehn', 'Rhauderfehn', 53.135, 7.55],
+  ['Papenburg', 'Papenburg', 53.0773, 7.411],
+  ['Papenburg', 'Aschendorf', 53.0509, 7.332],
+  ['Papenburg', 'Herbrum', 53.0288, 7.3236],
+  ['Papenburg', 'Tunxdorf', 53.0877, 7.3157],
+  ['Haren (Ems)', 'Erika', 52.8314, 7.1442],
+  ['Haren (Ems)', 'Rütenbrock', 52.8402, 7.1012],
+  ['Haren (Ems)', 'Altenberge', 52.8183, 7.1409],
+  ['Haren (Ems)', 'Raken', 52.7935, 7.2656],
+  ['Haren (Ems)', 'Tinnen', 52.801, 7.3282],
+  ['Haren (Ems)', 'Emmeln', 52.7861, 7.2932],
+  ['Rhede (Ems)', 'Borsum', 53.0345, 7.289],
+  ['Westoverledingen', 'Völlenerfehn', 53.1046, 7.4157],
+  ['Westoverledingen', 'Mitling-Mark', 53.1374, 7.3776],
+  ['Westoverledingen', 'Steenfelderfeld', 53.1179, 7.4576],
+  ['Westoverledingen', 'Flachsmeer', 53.1217, 7.4645],
+  ['Westoverledingen', 'Großwolde', 53.1477, 7.4518],
+  ['Westoverledingen', 'Ihrenerfeld', 53.1406, 7.478],
+  ['Westoverledingen', 'Ihrhove', 53.1697, 7.4551],
+  ['Surwold', 'Surwold', 52.9859, 7.5092],
+  ['Surwold', 'Börgerwald', 52.9722, 7.5213],
+  ['Weener', 'Weener', 53.1646, 7.3536],
+  ['Weener', 'Stapelmoor', 53.1346, 7.3203],
+  ['Bunde', 'Bunde', 53.184, 7.2695],
+  ['Bunde', 'Möhlenwarf', 53.18, 7.3014],
+  ['Bunde', 'Bunderhee', 53.1946, 7.2763],
+  ['Rhauderfehn', 'Burlage', 53.0609, 7.5574],
+  ['Sustrum', 'Sustrum', 52.9111, 7.2835],
+  ['Sustrum', 'Sustrum-Moor', 52.9008, 7.1662],
+];
+export function ortsteil(o) {
+  const l = TEILE.filter(t => t[0] === o.ort).map(t => [Math.hypot((t[2] - o.lat) * 111, (t[3] - o.lon) * 67), t[1]]).sort((a, b) => a[0] - b[0])[0];
+  return l && l[0] < 2.5 && !o.ort.startsWith(l[1]) ? l[1] : '';
+}
 export const kurz = s => (s || '').toLowerCase().replace(/ß/g, 'ss').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '');
 
 export function aufbereiten(elemente, zusatz = {}) {
@@ -80,6 +118,7 @@ export function aufbereiten(elemente, zusatz = {}) {
     let best = 3;
     for (const p of aus) if (p.ort && !p.geraten) { const d = Math.hypot((p.lat - o.lat) * 111, (p.lon - o.lon) * 67); if (d < best) { best = d; o.ort = p.ort; o.geraten = true; } }
   }
+  for (const o of aus) { const t = zusatz[o.id]?.teil ?? (o.ungefaehr ? '' : ortsteil(o)); if (t) o.teil = t; }
   return aus;
 }
 

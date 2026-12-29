@@ -26,7 +26,8 @@ const gericht = (x, o) => {
   const innen = `<b>${x.nr ? e(x.nr) + '. ' : ''}${hervor(x.n)}</b><span class="p">${preis(x.p)}</span>${x.b ? `<p>${hervor(x.b)}</p>` : ''}${alt}`;
   return o ? `<a class="gericht" href="#o/${e(o.id)}">${innen}</a>` : `<div class="gericht">${innen}</div>`;
 };
-const zeile = o => `<a class="betrieb${o.karte ? '' : ' ohne'}" href="#o/${e(o.id)}"><h3>${hervor(o.name)}</h3><span class="km">${km(o.km)}</span><p>${e(o.ort)}${o.ort ? ' · ' : ''}${o.karte ? `${zahl(o)} Gerichte${spanne(o)}` : 'keine Karte im Netz'}</p></a>`;
+const ortVon = o => o.teil ? `${o.teil} (${o.ort.replace(/ \(.*/, '')})` : o.ort;
+const zeile = o => `<a class="betrieb${o.karte ? '' : ' ohne'}" href="#o/${e(o.id)}"><h3>${hervor(o.name)}</h3><span class="km">${km(o.km)}</span><p>${e(ortVon(o))}${o.ort ? ' · ' : ''}${o.karte ? `${zahl(o)} Gerichte${spanne(o)}` : 'keine Karte im Netz'}</p></a>`;
 function spanne(o) {
   const p = o.karte.gruppen.flatMap(g => g.gerichte.map(x => x.p[0])).sort((a, b) => a - b), m = p[Math.floor(p.length / 2)];
   return p.length > 7 ? `, meist um ${Math.round(m)} €` : '';
@@ -57,10 +58,10 @@ function treffer(orte) {
     h += `<section><h2>Gerichte <small>${n} in ${mit.length} ${mit.length === 1 ? 'Karte' : 'Karten'}</small></h2><div class="wahl klein" role="group" aria-label="Reihenfolge">${knopf('folge', 'nah', 'Nächste zuerst')}${knopf('folge', 'preis', 'Günstigste zuerst')}</div>`;
     if (wahl.folge === 'preis') {
       const l = mit.flatMap(x => x.gerichte.map(g => ({ ...g, o: x.o }))).sort((a, b) => b.name - a.name || a.x.p[0] - b.x.p[0] || a.o.km - b.o.km);
-      h += l.slice(0, voll ? 2000 : 60).map(g => gericht({ ...g.x, nr: '', b: `${g.o.name}, ${g.o.ort} · ${km(g.o.km)}${g.x.b ? ' · ' + g.x.b : ''}` }, g.o)).join('') + '</section>';
+      h += l.slice(0, voll ? 2000 : 60).map(g => gericht({ ...g.x, nr: '', b: `${g.o.name}, ${ortVon(g.o)} · ${km(g.o.km)}${g.x.b ? ' · ' + g.x.b : ''}` }, g.o)).join('') + '</section>';
       if (l.length > 60 && !voll) h += '<button class="mehr" data-voll="1">Alle Treffer anzeigen</button>';
     } else {
-      h += '</section>' + mit.slice(0, voll ? 999 : 25).map(x => `<section><h2><a href="#o/${e(x.o.id)}">${e(x.o.name)}</a> <small>${e(x.o.ort)}, ${km(x.o.km)}</small></h2>${x.gerichte.slice(0, voll ? 200 : 5).map(g => gericht({ ...g.x, nr: '' }, x.o)).join('')}${x.gerichte.length > 5 && !voll ? `<a class="mehr" style="display:block" href="#o/${e(x.o.id)}">${x.gerichte.length - 5} weitere in dieser Karte</a>` : ''}</section>`).join('');
+      h += '</section>' + mit.slice(0, voll ? 999 : 25).map(x => `<section><h2><a href="#o/${e(x.o.id)}">${e(x.o.name)}</a> <small>${e(ortVon(x.o))}, ${km(x.o.km)}</small></h2>${x.gerichte.slice(0, voll ? 200 : 5).map(g => gericht({ ...g.x, nr: '' }, x.o)).join('')}${x.gerichte.length > 5 && !voll ? `<a class="mehr" style="display:block" href="#o/${e(x.o.id)}">${x.gerichte.length - 5} weitere in dieser Karte</a>` : ''}</section>`).join('');
       if (mit.length > 25 && !voll) h += '<button class="mehr" data-voll="1">Alle Treffer anzeigen</button>';
     }
   }
@@ -68,14 +69,14 @@ function treffer(orte) {
 }
 function betrieb(o) {
   const k = o.karte, ziel = `https://www.google.com/maps/dir/?api=1&destination=${o.ungefaehr ? encodeURIComponent([o.name, o.str, o.plz + ' ' + o.ort].join(', ')) : o.lat + ',' + o.lon}`, web = sicher(o.web), tel = (o.tel || '').split(';')[0].trim();
-  let h = `<div class="angaben"><p>${e(o.art)} · ${km(o.km)}</p><p>${e([o.str, [o.plz, o.ort].filter(Boolean).join(' ')].filter(Boolean).join(', '))}</p>${o.zeiten ? `<p>Geöffnet: ${e(zeiten(o.zeiten))}</p>` : ''}</div>
+  let h = `<div class="angaben"><p>${e(o.art)} · ${km(o.km)}</p><p>${e([o.str, [o.plz, ortVon(o)].filter(Boolean).join(' ')].filter(Boolean).join(', '))}</p>${o.zeiten ? `<p>Geöffnet: ${e(zeiten(o.zeiten))}</p>` : ''}</div>
     <div class="tasten"><a href="${ziel}" target="_blank" rel="noopener">${svg('karte')}Route</a>${tel ? `<a href="tel:${e(tel.replace(/[^\d+]/g, ''))}">${svg('tel')}Anrufen</a>` : ''}${web ? `<a href="${web}" target="_blank" rel="noopener">${svg('netz')}Website</a>` : ''}${k ? '' : `<a href="https://www.google.com/search?q=${encodeURIComponent(o.name + ' ' + o.ort + ' Speisekarte')}" target="_blank" rel="noopener">${svg('lupe')}Karte suchen</a>`}</div>`;
   if (!k) {
     const grund = { 'nicht erreichbar': 'Die Website des Betriebs war bei der letzten Prüfung nicht erreichbar.', 'gesperrt': 'Die Website des Betriebs erlaubt kein automatisches Auslesen.', 'keine Preise': 'Auf der Website des Betriebs wurde keine lesbare Karte mit Preisen gefunden.', unvollstaendig: 'Die Karte ließ sich diesmal nicht vollständig lesen.' }[o.problem] || 'Für diesen Betrieb ist keine eigene Website bekannt.';
     return h + `<div class="hinweis"><b>Keine Speisekarte vorhanden</b>${grund} Beim nächsten Durchlauf wird wieder nachgesehen.</div>`;
   }
   const tageAlt = (Date.now() - Date.parse(k.geprueft)) / 864e5, jahre = k.datum ? (Date.now() - Date.parse(k.datum)) / 3.156e10 : 0;
-  h += `<p class="hinweis">Zuletzt geprüft am ${tag(k.geprueft)}. Quelle: ${k.quellen.filter(sicher).slice(0, 4).map((q, i) => `<a href="${sicher(q)}" target="_blank" rel="noopener">${/\.pdf/i.test(q) ? 'PDF' : 'Karte'}${k.quellen.length > 1 ? ' ' + (i + 1) : ''} ${k.fremd ? 'bei ' + e(k.fremd) : 'des Betriebs'}</a>`).join(', ')}${k.fremd && k.datum && jahre <= 1.5 ? `, dort zuletzt geändert am ${tag(k.datum)}` : ''}.${k.fremd ? ' Der Betrieb selbst zeigt keine Karte im Netz.' : ''}</p>`;
+  h += `<p class="hinweis">Zuletzt geprüft am ${tag(k.geprueft)}. Quelle: ${k.quellen.filter(sicher).slice(0, 4).map((q, i) => `<a href="${sicher(q)}" target="_blank" rel="noopener">${/\.pdf/i.test(q) ? 'PDF' : 'Karte'}${k.quellen.length > 1 ? ' ' + (i + 1) : ''} ${k.fremd ? 'bei ' + e(k.fremd) : 'des Betriebs'}</a>`).join(', ')}${k.fremd && k.datum && jahre <= 1.5 ? `, dort zuletzt geändert am ${tag(k.datum)}` : ''}.${k.fremd ? k.teil ? ' Der Betrieb selbst zeigt nur einen Teil seiner Karte.' : ' Der Betrieb selbst zeigt keine Karte im Netz.' : ''}</p>`;
   if (tageAlt > 10) h += `<div class="hinweis gelb"><b>Preise seit ${Math.floor(tageAlt)} Tagen nicht bestätigt</b>Die Website war bei den letzten Prüfungen nicht lesbar. Bitte vor dem Besuch nachfragen.</div>`;
   if (jahre > 1.5) h += `<div class="hinweis gelb"><b>Karte vom ${tag(k.datum)}</b>${k.fremd ? 'Eine neuere war nicht zu finden.' : 'Der Betrieb hat seitdem keine neuere Datei veröffentlicht.'} Die Preise vor Ort können höher sein.</div>`;
   if (k.foto) h += '<div class="hinweis gelb"><b>Von Fotos der Karte abgeschrieben</b>Neue Preise erscheinen hier erst, wenn dort neue Fotos eingestellt werden. Im Zweifel bitte anrufen.</div>';
@@ -92,7 +93,7 @@ function zeichnen() {
   if (!daten) return;
   const o = aktuell();
   $('#zurueck').hidden = !o; $('#titel').textContent = o ? o.name : 'Futtern wie bei Muttern'; document.title = o ? o.name + ' – Speisekarte' : 'Futtern wie bei Muttern';
-  $('#stand').textContent = o ? o.ort || o.art : `25 km um Neuheede, geprüft am ${tag(daten.stand)}`;
+  $('#stand').textContent = o ? ortVon(o) || o.art : `25 km um Neuheede, geprüft am ${tag(daten.stand)}`;
   const name = o ? 'In dieser Speisekarte suchen' : 'Restaurant oder Gericht suchen'; suche.placeholder = name; $('#sucheName').textContent = name; $('#suchzeile').hidden = !!o && !o.karte;
   const links = [...document.querySelectorAll('#inhalt .wahl')].map(x => x.scrollLeft);
   inhalt.innerHTML = o ? betrieb(o) : uebersicht();

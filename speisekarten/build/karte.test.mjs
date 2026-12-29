@@ -1,6 +1,6 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { preise, gerichte, pdfZeilen, nummeriert, kartenLinks, vergleichen, erlaubt, taugt, putzen, sieben } from './karte.mjs';
-import { art, aufbereiten } from './orte.mjs';
+import { preise, gerichte, pdfZeilen, nummeriert, reste, kartenLinks, vergleichen, erlaubt, taugt, putzen, sieben } from './karte.mjs';
+import { art, aufbereiten, ortsteil } from './orte.mjs';
 const z = (...t) => t.map(t => typeof t === 'string' ? { t } : t);
 const flach = g => g.flatMap(x => x.gerichte.map(y => [x.name, y.n, y.p.join('/')]));
 
@@ -76,11 +76,15 @@ test('Ersatzkarten: Strukturdaten, Abschriften und eigene Betriebe', async () =>
   assert.deepEqual(k, { gruppen: [{ name: 'Suppen & Mehr', gerichte: [{ n: 'Gulaschsuppe mit Brot', p: [4.5], b: 'pikant' }, { nr: '30', n: 'Pizza Kebap', p: [9, 11], b: 'klein / groß' }, { n: 'Scholle', p: [11.2], b: 'paniert, mit Remoulade' }, { n: 'Scholle', p: [14], b: 'mit Bratkartoffeln' }] }], datum: '2026-03-04' });
   const z = JSON.parse(await fs.readFile(new URL('zusatz.json', import.meta.url), 'utf8'));
   for (const f of await fs.readdir(new URL('karten/', import.meta.url))) { const a = abschrift(await fs.readFile(new URL('karten/' + f, import.meta.url), 'utf8')); assert.ok(anzahl(a.gruppen) > 50 && a.seite, f); assert.ok(Object.values(z).some(x => x.emsland === f.replace('.txt', '')), f); }
-  const o = aufbereiten([], z); assert.equal(o.length, z.neu.length); assert.ok(o.every(x => x.id.startsWith('x') && x.ort === 'Dörpen' && x.km < 8)); assert.equal(o.find(x => x.name === 'Istanbul Grill').art, 'Türkisch & Döner');
+  const o = aufbereiten([], z); assert.equal(o.length, z.neu.length); assert.ok(o.every(x => x.id.startsWith('x') && x.ort && x.km < 25)); assert.equal(o.find(x => x.name === 'Istanbul Grill').art, 'Türkisch & Döner');
 });
 test('Mehrspaltige PDF-Karte mit Nummern', () => {
   const zelle = (n, i) => [`${n}. Pizza Tonno${n} Tomatensoße, Käse2,G`.padEnd(42) + '9,00 €   5,00 €', '   2,G', '    Thunfisch, Zwiebeln'][i], zeilen = ['PIZZA'.padEnd(80) + 'PIZZA'.padEnd(80) + 'SALATE'];
   for (let n = 1; n < 9; n++) for (let i = 0; i < 3; i++) zeilen.push([n, n + 20, n + 40].map(x => (zelle(x, i) || '').padEnd(80)).join(''));
   const k = nummeriert(zeilen.join('\n')); assert.deepEqual(k.map(g => [g.name, g.gerichte.length]), [['Pizza', 16], ['Salate', 8]]);
   assert.deepEqual(k[0].gerichte[8], { nr: '21', n: 'Pizza Tonno21', p: [9, 5], b: 'Tomatensoße, Käse, Thunfisch, Zwiebeln' }); assert.equal(nummeriert('1. Pizza   5,00 €\n2. Pasta   6,00 €'), null);
+});
+test('Ortsteile und Seitenreste', () => {
+  assert.equal(ortsteil({ ort: 'Papenburg', lat: 53.0505, lon: 7.331 }), 'Aschendorf'); assert.equal(ortsteil({ ort: 'Papenburg', lat: 53.08, lon: 7.39 }), ''); assert.equal(ortsteil({ ort: 'Dörpen', lat: 52.97, lon: 7.33 }), '');
+  const g = reste([{ gerichte: [{ n: 'Heisse Getränke', b: 'Heiße Getränke Pott Kaffee', p: [3] }, { n: 'Spiegelei', b: "Your browser can't play it.", p: [2] }] }])[0].gerichte; assert.deepEqual(g, [{ n: 'Pott Kaffee', p: [3] }, { n: 'Spiegelei', p: [2] }]);
 });

@@ -1,4 +1,4 @@
-// Suche in Gerichten und Betrieben: ohne Umlaut- und Akzentregeln, Deutsch findet auch Niederländisch. Test: build/suche.test.mjs
+// Suche in Gerichten und Betrieben: ohne Umlaut- und Akzentregeln. Test: build/suche.test.mjs
 (function (w) {
   const flach = s => (s || '').toLowerCase().replace(/ß/g, 'ss').replace(/ae|ä/g, 'a').replace(/oe|ö/g, 'o').replace(/ue|ü/g, 'u').replace(/ij/g, 'y').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’'`´]/g, '');
   // Gleichbedeutende Wörter; jede Zeile ist eine Gruppe
@@ -15,7 +15,7 @@
     const ws = woerter(eingabe); if (!ws.length) return [];
     const aus = [];
     for (const o of orte) {
-      const kopf = flach([o.name, o.ort, o.art].join(' ')), betrieb = passt(kopf, ws), gerichte = [];
+      const kopf = flach([o.name, o.teil, o.ort, o.art].join(' ')), betrieb = passt(kopf, ws), gerichte = [];
       // Wörter dürfen sich auf Betrieb und Gericht verteilen: „schnitzel papenburg“
       const rest = ws.filter(alle => !alle.some(x => drin(kopf, x)));
       for (const g of o.karte?.gruppen || []) for (const x of g.gerichte) { const t = flach([x.n, x.b, g.name].join(' ')); if (rest.length ? passt(t, rest) : passt(t, ws)) gerichte.push({ x, g, name: passt(flach(x.n), rest.length ? rest : ws) }); }

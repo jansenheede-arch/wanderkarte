@@ -10,3 +10,4 @@ test('über alle Betriebe', () => {
   assert.deepEqual(n('schnitzel heede'), [['Zur Linde', ['Jägerschnitzel']]]); assert.deepEqual(n('eiken'), [['Eiken', []]]); assert.deepEqual(n('  '), []);
 });
 test('in einer Karte', () => { assert.deepEqual(inKarte(orte[0].karte.gruppen, 'suppe')[0].gerichte.map(x => x.n), ['Hühnersuppe']); assert.equal(inKarte(orte[0].karte.gruppen, '')[0].gerichte.length, 3); assert.deepEqual(inKarte(orte[0].karte.gruppen, 'xyz'), []); });
+test('Ortsteil und Apostroph', () => assert.equal(globalThis.Suche.suchen([{ name: "Uwe's Grill", teil: 'Aschendorf', ort: 'Papenburg', art: 'Imbiss & Burger' }], 'Uwes Grill Aschendorf').length, 1));

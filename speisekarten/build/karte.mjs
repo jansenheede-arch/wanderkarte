@@ -182,6 +182,16 @@ function teile(zeilen, breite) {
   return best ? [zeilen.map(z => z.slice(0, best.x)), zeilen.map(z => z.slice(best.x))] : [zeilen];
 }
 
+/** Reste der Webseite aus den Beschreibungen nehmen: Hinweise zu Videos, Adresszeile am Seitenende */
+export function reste(gruppen) {
+  for (const g of gruppen) for (const x of g.gerichte) if (x.b) {
+    x.b = x.b.replace(/\s*(Ihr Browser kann|Your browser (can't|does)).*$/i, '').replace(/\s*\S+(\s\S+)?\s·\s.*\b\d{5}\b.*$/, '').replace(/(^|\s)\S+ (Straße|Str\.)? ?\d*.*Reservierung.*$/i, '').trim();
+    const w = x.b.split(' '), z = x.n.split(' ').length, gleich = s => s.toLowerCase().replace(/ß/g, 'ss');   // Überschrift doppelt: „Schnelle Speisen“ / „Schnelle Speisen Bratwurst mit Senf“
+    if (z > 1 && w.length > z && gleich(w.slice(0, z).join(' ')) === gleich(x.n)) { x.n = w.slice(z).join(' '); x.b = ''; }
+    if (!x.b) delete x.b;
+  }
+  return gruppen;
+}
 export const anzahl = g => g.reduce((s, x) => s + x.gerichte.length, 0);
 const ESSEN = /schnitzel|suppe|soep|salat|salade|pizza|pommes|friet|patat|kartoffel|aardappel|steak|burger|döner|gyros|nudel|pasta|spaghetti|reis|rijst|fisch|zalm|lachs|kip|hähnchen|huhn|kuchen|gebak|taart|kaffee|koffie|cappuccino|brot|brood|ei\b|eis\b|käse|kaas|sauce|saus|soße|bier|cola|wein|wijn|tee|thee|menü|menu|filet|spieß|bratwurst|frikandel|kroket|sushi|maki|bami|nasi|ente|tomaten|champignon|zwiebel|garnalen|garnelen|scampi/i;
 /** Ist das wirklich eine Speisekarte? Genug Gerichte, und ein guter Teil klingt nach Essen. */
