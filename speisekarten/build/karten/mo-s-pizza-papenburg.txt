@@ -1,0 +1,118 @@
+seite 2026-10-08
+# Pizza
+20|Pizza Frutti di Mare|mit Meeresfrüchten und Knoblauch|6,50/9,00/11,00
+21|Pizza Gamberetti|mit Krabben und Knoblauch|6,50/9,00/11,00
+22|Pizza Pomo|mit Cherrytomate, Mozzarella und Basilikum|6,50/8,50/10,00
+22a|Pizza Mozzarella|mit Mozzarella|6,00/7,50/9,00
+23|Pizza Amerika|mit Putenschinken, Champignons, Ei und Zwiebeln|6,50/8,50/10,50
+a1|Pizza Knoblauch|feine Knoblauch-Kreation|5,00
+a2|Familien-Pizza|mit Belägen nach Wahl|25,00
+# Extrabelag
+|Extrabelag einfach|Rindersalami, Putenschinken, Zwiebeln, Paprika, Brokkoli, Ei, Champignons, Oliven, Ananas, Hirtenkäse, Spargel, Spinat, Hollandaise, Jalapeños, Peperoni oder Mais|1,00/1,50
+|Extrabelag Fleisch und Fisch|Fleisch vom Drehspieß, Hähnchenfleisch, Knoblauchwurst, Meeresfrüchte, Thunfisch oder Krabben|1,50/2,00
+# Rollo
+24|Rollo Kebab|mit Fleisch vom Drehspieß, Eisbergsalat, Tomaten, Gurken und Feta-Käse|11,00
+25|Rollo Hähnchen|mit Hähnchenfleisch, Eisbergsalat, Tomaten, Gurken und Feta-Käse|11,00
+26|Rollo Sucuk|mit Knoblauchwurst, Eisbergsalat, Tomaten, Gurken und Feta-Käse|12,00
+27|Rollo Hawaii|mit Schinken, Ananas, Eisbergsalat, Tomaten, Gurken und Feta-Käse|10,50
+28|Mo's Rollo|mit Fleisch vom Drehspieß, Hähnchenfleisch und Knoblauchwurst, Eisbergsalat, Tomaten, Gurken und Feta-Käse|12,50
+29|Rollo Panama|mit Rindersalami, Putenschinken und Champignons, Eisbergsalat, Tomaten, Gurken und Feta-Käse|10,50
+30|Rollo Vegetarisch|mit gebratenen Champignons und Paprika, Brokkoli, Oliven, Mais, Eisbergsalat, Tomaten, Gurken und Feta-Käse|10,50
+# Calzone
+31|Calzone Kebab|mit Fleisch vom Drehspieß, Tomatensauce, Käse, Zwiebeln und Joghurtsauce|10,00
+32|Calzone Hähnchen|mit Hähnchenfleisch, Tomatensauce, Käse, Zwiebeln und Joghurtsauce|10,00
+33|Calzone Thunfisch|mit Thunfisch, Tomatensauce, Käse, Zwiebeln und Joghurtsauce|10,00
+34|Calzone Panama|mit Rindersalami, Putenschinken, Peperoni und Champignons, Tomatensauce, Käse, Zwiebeln und Joghurtsauce|10,00
+34a|Calzone Vegetarisch|mit Pilzen, Peperoni, Paprika, Oliven, Mais, Feta, Zwiebeln, Brokkoli, Tomatensauce, Käse und Joghurtsauce|9,00
+# Kebab & Fladenbrot-Spezialitäten
+35|Kebab|mit Fleisch vom Drehspieß im Fladenbrot, Weiß- und Rotkraut, Tomaten, Gurken, Zwiebeln, Eisbergsalat und Tzatziki|7,00
+36|Chili Cheese Kebab|mit Fleisch vom Drehspieß im Fladenbrot, Weiß- und Rotkraut, Tomaten, Gurken, Zwiebeln, Eisbergsalat, Käsesauce, Jalapeños und scharfem Pulver|8,00
+36a|Cheese Kebab|mit Fleisch oder Hähnchen vom Drehspieß im Fladenbrot, Weiß- und Rotkraut, Tomaten, Gurken, Zwiebeln, Eisbergsalat und Käsesauce|8,00
+37|Hähnchen Kebab|mit Hähnchenfleisch im Fladenbrot, Weiß- und Rotkraut, Tomaten, Gurken, Zwiebeln, Salat und Tzatziki|7,00
+37a|Chili Cheese Hähnchen Kebab|mit Hähnchenfleisch im Fladenbrot, Weiß- und Rotkraut, Tomaten, Gurken, Zwiebeln, Eisbergsalat, Käsesauce, Jalapeños und scharfem Pulver|8,00
+38|Sucuk Pita|mit Knoblauchwurst im Fladenbrot, Weiß- und Rotkraut, Tomaten, Gurken, Zwiebeln, Eisbergsalat und Tzatziki|8,00
+39|Vegetarische Pita|mit gebratenen Champignons und Paprika, Weiß- und Rotkraut, Tomaten, Gurken, Eisbergsalat, Mais, Feta-Käse und Joghurtsauce|6,50
+40|Falafel Pita|mit Falafel im Fladenbrot, Tomaten, Gurken, Zwiebeln, Salat und Tzatziki|6,00
+# Lahmacun
+41|Lahmacun Kebab|mit Fleisch vom Drehspieß, Weiß- und Rotkraut, Tomaten, Gurken, Zwiebeln, Eisbergsalat und Tzatziki|8,50
+42|Lahmacun Hähnchen|mit Hähnchenfleisch vom Drehspieß, Weiß- und Rotkraut, Tomaten, Gurken, Zwiebeln, Eisbergsalat und Tzatziki|8,50
+42a|Lahmacun Mix|mit Hähnchenfleisch und Fleisch vom Drehspieß, Weiß- und Rotkraut, Tomaten, Gurken, Zwiebeln, Eisbergsalat und Tzatziki|9,00
+42b|Lahmacun Spezial|mit gebratenen Champignons und Paprika, Weiß- und Rotkraut, Tomaten, Gurken, Eisbergsalat, Mais, Peperoni, Feta-Käse und Joghurtsauce|7,50
+# Teller & Boxen
+43|Kebab-Teller|mit Fleisch vom Drehspieß, Salat, Tzatziki und Pommes oder Reis|12,00
+44|Hähnchen-Teller|mit Hähnchenfleisch, Salat, Tzatziki und Pommes oder Reis|12,00
+44a|Sucuk-Teller|mit Knoblauchwurst, Salat, Tzatziki und Pommes oder Reis|13,00
+45|Mo's Teller|mit Fleisch vom Drehspieß, Hähnchenfleisch, Knoblauchwurst, Salat, Tzatziki und Pommes oder Reis|14,00
+45a|Hähnchenbrust-Teller|mit gebratenen Hähnchenbruststreifen, Champignons, Paprika, Zwiebeln, Brokkoli, Tomatensauce, Reis und Salat|14,50
+46|Falafel-Teller|mit Falafel, Salat, Tzatziki und Pommes|10,00
+47|Kebab-Box|mit Fleisch vom Drehspieß, Pommes und Tzatziki|7,00
+47a|Hähnchen-Box|mit Hähnchenfleisch, Pommes und Tzatziki|7,00
+# Pasta & Aufläufe
+48|Pomodore|mit Sahnesauce|8,50
+48a|Carbonara|mit Sahnesauce, Schinken, Ei und Knoblauch|9,50
+48b|Napoli|mit Tomatensauce|8,50
+49|Quatro|mit Sahnesauce, 4 verschiedenen Käsesorten und Käse überbacken|10,50
+49a|Al Forno|mit Tomaten-Sahnesauce und Käse überbacken|10,00
+49b|Chicken Funghi|mit Sahnesauce, gebratenen Hähnchenbruststreifen und Champignons|10,50
+49c|Alfredo|mit Sahnesauce, gebratenen Hähnchenbruststreifen und Mais|10,00
+50|Brokkoli|mit Tomatensauce, gebratenen Hähnchenbruststreifen, Paprika, Brokkoli und Champignons|10,50
+50a|Alla Country|mit Tomatensauce, gebratenen Hähnchenbruststreifen, Paprika, Champignons, Mais, Oliven und Käse überbacken|11,50
+50b|Bolognese|mit Hackfleisch-Tomatensauce|9,50
+50c|Bolognese Funghi|mit Hackfleisch-Tomaten-Sahnesauce, Champignons und Käse überbacken|10,50
+51|Alla Tonno|mit Thunfisch-Sahnesauce|9,50
+51a|Lachs|mit Sahnesauce, Lachsstreifen, Spinat, Cherrytomaten und Knoblauch|12,00
+51b|Gambaretti|mit Tomaten-Sahnesauce, Krabben und Knoblauch|10,50
+51c|Alla Marinara|mit Tomaten-Sahnesauce, Meeresfrüchten und Knoblauch|10,50
+52|Funghi Prosciutto|mit Sahnesauce, Schinken und Champignons|10,00
+52a|Alla Panna e Prosciutto|mit Schinken-Sahnesauce|9,50
+52b|Peperoni|mit Olivenöl, Knoblauch, Peperoni und Cherrytomaten|9,50
+53|Kebab Funghi|mit Sahnesauce, Fleisch vom Drehspieß und Champignons|10,50
+53a|Hähnchen Funghi Pasta|mit Curry-Sahnesauce, Hähnchenfleisch und Champignons|10,00
+54|Kebab-Auflauf|mit Sahnesauce, Fleisch vom Drehspieß und Käse überbacken|10,50
+55|Hähnchen-Auflauf|mit Sahnesauce, Hähnchenfleisch und Käse überbacken|10,50
+56|Mo's Auflauf|mit Tomaten-Sahnesauce, Fleisch vom Drehspieß, gebratenen Champignons und Zwiebeln, Käse überbacken|11,50
+57|Hähnchen Mo's Auflauf|mit Tomaten-Sahnesauce, Hähnchenfleisch, gebratenen Champignons und Zwiebeln, Käse überbacken|11,00
+58|Lasagne|mit Hackfleisch-Tomatensauce, Béchamel und Käse überbacken|11,00
+59|Mix-Auflauf|mit Sahnesauce, Hähnchenfleisch, Fleisch vom Drehspieß und Käse überbacken|11,50
+60|Hähnchenbrust-Auflauf|mit Sahnesauce, gebratenen Hähnchenbruststreifen, Champignons, Brokkoli, Mais und Käse überbacken|12,00
+# Salat
+61|Kleiner gemischter Salat|mit Eisbergsalat, Cherrytomaten, Gurken, Paprika und Zwiebeln|5,00
+61a|Cherrytomaten-Salat|frischer Salat aus knackigen Cherrytomaten|4,50
+61b|Tomaten-Zwiebel-Salat|mit Cherrytomaten, Zwiebeln und Petersilie|4,50
+61c|Gurkensalat|klassischer, erfrischender Gurkensalat|4,50
+62|Kleiner gemischter Thunfisch-Salat|mit Eisbergsalat, Cherrytomaten, Gurken, Paprika, Zwiebeln und Thunfisch|5,50
+62a|Kleiner gemischter Oliven-Salat|mit Eisbergsalat, Cherrytomaten, Gurken, Paprika, Feta-Käse und Oliven|5,50
+63|Kebab-Salat|mit Fleisch vom Drehspieß, Eisbergsalat, Cherrytomaten, Gurken, Paprika, Zwiebeln, milden Peperoni und Feta-Käse|9,50
+64|Hähnchen-Salat|mit Hähnchenfleisch, Eisbergsalat, Cherrytomaten, Gurken, Paprika, Zwiebeln, milden Peperoni und Feta-Käse|9,50
+65|Mo's Salat|mit Eisbergsalat, Cherrytomaten, Gurken, Paprika, Karotten, Ei, Zwiebeln, Thunfisch, Schinken und Käse|10,00
+66|Insalata Italiana|mit Eisbergsalat, Cherrytomaten, Gurken, Paprika, Käse, Ei und Mais|8,00
+67|Insalata Mozzarella|mit Eisbergsalat, Cherrytomaten, Gurken, Paprika, Mais, Mozzarella und Ei|8,00
+68|Funghi-Salat|mit Eisbergsalat, Cherrytomaten, Gurken, Paprika, Mais, milden Peperoni, Rucola, gebratenen Champignons und Parmesan|8,50
+69|Hähnchenbrust-Salat|mit gebratenen Hähnchenbruststreifen und Champignons, Eisbergsalat, Cherrytomaten, Gurken, Paprika, Karotten und Mais|9,50
+69a|Insalata dalla Casa|mit Krabben, Eisbergsalat, Cherrytomaten, Gurken, Paprika, Karotten, Ei, Zwiebeln, Thunfisch, Rucola und Parmesan|10,50
+# Baguette
+71|Salami-Baguette|mit Rindersalami, Eisbergsalat, Tomaten, Gurken, Kräutersauce und Käse überbacken|8,00
+72|Hawaii-Baguette|mit Putenschinken und Ananas, Eisbergsalat, Tomaten, Gurken, Kräutersauce und Käse überbacken|8,00
+73|Sucuk-Baguette|mit Knoblauchwurst und Zwiebeln, Eisbergsalat, Tomaten, Gurken, Kräutersauce und Käse überbacken|9,00
+74|Thunfisch-Baguette|mit Thunfisch und Zwiebeln, Eisbergsalat, Tomaten, Gurken, Kräutersauce und Käse überbacken|8,00
+75|Kebab-Baguette|mit Fleisch vom Drehspieß und Zwiebeln, Eisbergsalat, Tomaten, Gurken, Kräutersauce und Käse überbacken|8,00
+76|Hähnchen-Baguette|mit Hähnchenfleisch und Zwiebeln, Eisbergsalat, Tomaten, Gurken, Kräutersauce und Käse überbacken|8,00
+77|Vegetarisches Baguette|mit gebratenen Champignons, Paprika, Brokkoli und Feta-Käse|7,50
+78|Hähnchenbrust-Baguette|mit gebratenen Hähnchenbruststreifen, Champignons und Mais|8,50
+# Wrap
+78a|Kebab-Wrap|mit Fleisch vom Drehspieß, Weiß- und Rotkraut, Tomaten, Gurken, Zwiebeln, Eisbergsalat und Tzatziki|8,00
+78b|Hähnchen-Wrap|mit Hähnchenfleisch, Weiß- und Rotkraut, Tomaten, Gurken, Zwiebeln, Eisbergsalat und Tzatziki|8,00
+79|Vegetarischer Wrap|mit gebratenen Champignons, Paprika und Brokkoli, Weiß- und Rotkraut, Tomaten, Gurken, Eisbergsalat, Mais, Peperoni, Feta-Käse und Joghurtsauce|7,50
+80|Tonno-Wrap|mit Thunfisch, Eisbergsalat, Rucola, Tomaten, Zwiebeln und Tzatziki|8,00
+81|Hähnchenbrust-Wrap|mit gebratenen Hähnchenbruststreifen, Eisbergsalat, Rucola, Tomaten, Gurken, Zwiebeln und Kräutersauce|9,00
+# Snacks
+82|Pommes||2,00/3,50
+82a|Reis||3,00
+83|8 Chicken Nuggets|mit Pommes|7,00
+# Saucen
+|Sauce|Tzatziki, Cocktail-, Joghurt-, Kräuter-, Curry-, Knoblauch-, scharfe oder Käsesauce oder Hollandaise|1,50/3,00
+|Mayo oder Ketchup||0,50
+# Getränke
+|Coca-Cola, Cola light, Fanta oder Sprite|0,33 l oder 1 l|2,50/4,00
+|Wasser|0,33 l|1,00
+|Ayran|0,25 l|1,50

@@ -1,0 +1,59 @@
+seite 2026-02-26
+# Döner
+|Veggie Döner|mit Salat, Soße und gegrilltem Gemüse|9
+|Döner|mit wahlweise Hähnchen oder Steakdönerfleisch, Salat und Soße|9
+|Gemüse Döner|mit wahlweise Hähnchen oder Steakdönerfleisch, Salat, Grillgemüse und Soße|10
+|Sucuk Döner|mit Sucuk, Salat und Soße|10
+|Döner Box|mit wahlweise Hähnchen oder Steakdönerfleisch, Salat, Pommes und Soße|9,50
+|Lahmacun Döner|mit wahlweise Hähnchen oder Steakdönerfleisch, Salat und Soße|11
+|Dürüm Döner|mit wahlweise Hähnchen oder Steakdönerfleisch, Salat und Soße|10
+|Rollo Döner|mit wahlweise Hähnchen oder Steakdönerfleisch, Salat, Soße und Käse überbacken|13
+|Rollo Veggie|mit Salat, Soße und gegrilltem Gemüse|12
+|Döner Teller|mit wahlweise Hähnchen oder Steakdönerfleisch, Salat, Pommes und Soße|16
+|King Teller|Steakdönerfleisch, Hähnchen, Falafel, Grillgemüse, Salat, Pommes, Halloumi-Käse und Soße|18
+|Salat Burger|mit Salat und Soße|7
+# Extras zum Döner
+|Extra Soße||0,50
+|Extra Käse||1
+|Extra Halloumi||2
+|Extra Fleisch||3
+# Pizza
+|Pizza Margherita|mit Tomatensoße und Käse|10
+|Pizza Salami|mit Tomatensoße, Salami und Käse|12
+|Pizza Thunfisch|mit Tomatensoße, Thunfisch, Zwiebeln und Käse|12
+|Pizza Döner|mit Tomatensoße, Steakdönerfleisch, Zwiebeln und Käse|14
+|Pizza Hähnchen|mit Tomatensoße, Hähnchen, Zwiebeln und Käse|14
+|Pizza Sucuk|mit Tomatensoße, Sucuk, Tomaten, Hirtenkäse, Zwiebeln und Käse|14
+|Pizza Veggie|mit Tomatensoße, Paprika, Pilzen, Zwiebeln, Tomaten und Käse|12
+|Pizza Champignon|mit Tomatensoße, Pilzen und Käse|12
+# Extras zur Pizza
+|Extra Käse||3
+|Extra Hollandaise||2
+|Extra Fleisch||3
+|Extra Gemüse||2
+# Manakish
+|Manakish Zatar||5
+|Manakish Käse||6
+# Falafel
+|Falafel Wrap|mit Salat, Petersilie, Tomaten, Essiggemüse libanesischer Art, Tahini-Soße und Hommos|8
+|Falafel Teller|mit Salat, Petersilie, Tomaten, Essiggemüse libanesischer Art, Tahini-Soße und Hommos|11
+|Falafel Box|mit Salat, Pommes und Tahini-Soße|8
+# Schawarma
+|Schawarma Wrap|mit Hähnchen, Knoblauchsoße, Pommes und Essiggurken|8
+|Schawarma Spezial|mundgerecht geschnittene Wraps, gefüllt mit Hähnchen und Knoblauchsoße, dazu Pommes und Essiggemüse|14
+|Schawarma Kalb|mit Hommos, Tahini, Petersilie, Tomate, Zwiebel und Essiggemüse|8
+|Schawarma Kalb Spezial|mundgerecht geschnittene Wraps, gefüllt mit Kalb, Hommos und Tahini, dazu Pommes und Essiggemüse|14
+# Salate
+|Gemischter Salat|Tomate, Gurke, Zwiebeln, Paprika, Krautsalat, bunter Salat, Käse und Soße|8
+|Extra Fleisch||3
+|Extra Thunfisch||3
+# Soßen, Dips & Snacks
+|Zaziki||3
+|Cocktail||3
+|Scharf (Ezme)||3
+|Curry||3
+|Tahini||3
+|Hommos||3
+|Knoblauch||3
+|Pommes|mit Ketchup oder Mayo|3,50
+|Brot||1,50

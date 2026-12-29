@@ -1,0 +1,24 @@
+seite 2026-02-26
+# Suppen
+|Tagessuppe||6,50
+|Zwiebelsuppe mit Brotcroutons||6,50
+|Tomatencremesuppe||5,90
+# Salate
+|Salatteller mit gebackenem Feta|Preiselbeer-Chilidip, Baguette|16,20
+|Salatteller mit Scampi|Aioli, Knoblauchbrot|17,50
+|Salatteller mit gebratenen Champignons|mit Speck und Zwiebeln, Joghurtdip und Baguette|16,50
+# Hauptgerichte
+|Veganes Maronen-Waldpilzragout auf Kartoffelrösti||16,90
+|Tortellini mit Spinat-Ricottafüllung|Gemüse, Tomatensoße, mit Käse überbacken (vegetarisch)|15,50
+|Kolpingpfanne|Schweinelendchen, Rinderhüftsteak, Hähnchenbrust auf Kartoffelrösti, Gemüseauswahl, mit Sauce Béarnaise überbacken|22,50
+|Schweineschnitzel|mit Pfeffersoße, Paprikasoße oder Champignonrahm, Pommes frites, Beilagensalat|17,80
+|Hähnchenbrust mit Orangen-Feigensoße|Bandnudeln und buntes Gemüse|20,90
+|Rinderrückensteak (250 g) mit Schmorzwiebeln|Grilltomaten, Pfefferbutter, Steakhouse-Fritten|28,50
+|Kolpingburger|Rindfleischpatty auf gegrilltem Burgerbrötchen, Salat, Tomate, Gurke, Bacon, Zwiebeln, Gouda, Pommes frites|20,90
+|Veggiburger|gebackener Gouda im Burgerbrötchen, Preiselbeer-Chilidip, Salat, Tomate, Gurke, Süßkartoffelpommes|20,40
+|Röstiburger|mit Hüftsteak, Guacamole, Salat|15,50
+|Schweinelendchen mit Baconmantel|Pfeffersoße, Gemüseauswahl, Kroketten|22,80
+# Nachtisch
+|Vanilleeis mit heißen Kirschen||5,90
+|Schokoladenküchlein|mit Karamellsoße und Joghurteis|6,90
+|Tagesdessert||4,90

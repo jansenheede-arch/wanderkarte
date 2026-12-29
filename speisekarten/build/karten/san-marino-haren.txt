@@ -1,0 +1,172 @@
+seite 2026-02-27
+# Vorspeisen
+29|Knoblauch-Creme|mit Brötchen|4,00
+29a|Hollandaise-Sauce|mit Brötchen|5,50
+|Pizzabrot||2,00
+30a|Pizzabrötchen||2,00
+31|Portion Zaziki|mit Brötchen|4,00
+31a|Portion San Marino Sauce|mit Brötchen|4,00
+33|Portion Peperoni (mild)||4,00
+34|Portion Grüne Oliven||4,00
+35|Portion Feta|mit frischen Tomaten, Salat, Gurken und Brötchen|6,00
+|Mozzarella Pomodoro|mit frischen Tomaten, Mozzarella, Oliven, Zwiebeln|8,00
+# Salate (mit Brötchen)
+40a|Insalata Mista (klein)|gemischter Salat und Zwiebeln|4,00
+40|Insalata Mista|gemischter Salat und Zwiebeln|5,00
+41|Insalata con Tonno|gemischter Salat mit Thunfisch|6,50
+42|Insalata con Tonno e Formaggio|gemischter Salat mit Thunfisch und Käse|7,00
+43|Insalata di Pomodori|Tomatensalat mit Zwiebeln|5,00
+44|Insalata Caruso|gemischter Salat mit Thunfisch|8,00
+45|Insalata Firenze|gemischter Salat mit Thunfisch, Weichkäse, Spargel, Ei, Oliven, Mais|8,50
+46|Insalata Toscana|gemischter Salat mit Formfleischputenschinken, Mais, Spargel, Thunfisch, Krabben und Mozzarella|8,50
+47|Insalata Capricciosa|gemischter Salat mit Formfleischputenschinken, Ei und Käse|7,50
+48|Krabbensalat|gemischter Salat, Krabben, Zwiebeln|7,50
+49|Bauernsalat|gemischter Salat, Oliven, Weichkäse|7,50
+50|San Marino Salat|gemischter Salat mit Artischocken, Thunfisch, Ei, Zwiebeln, Käse, Formfleischputenschinken|8,50
+50a|Insalata Kebap|gemischter Salat, Zwiebeln und Kebapfleisch|8,50
+51|Salat Hawaii|gemischter Salat mit Formfleischputenschinken, Ananas und Käse|7,50
+# Aufläufe (mit Käse überbacken, dazu Brötchen)
+229|Kebap-Auflauf|Kebapfleisch, Nudeln und Hollandaisesauce|11,00
+230|Champignon-Auflauf|Sahnesauce und Formfleischputenschinken|11,00
+231|Broccoli-Auflauf|Sahnesauce und Formfleischputenschinken|11,00
+232|Spezial-Auflauf|Formfleischputenschinken, Broccoli, Spargel, Mais, Nudeln und Hollandaisesauce|11,00
+233|Auflauf à la Chef|Spinat, frische Tomaten, Zwiebeln, frische Champignons, Ei, Nudeln und Sahnesauce|11,00
+234|Broccoli-Auflauf mit Champignons|Broccoli, Nudeln, Champignons, Weichkäse, Formfleischputenschinken und Sahnesauce|11,00
+235|Vegetarischer Auflauf|Spinat, Knoblauch, Mais, Zwiebeln, Champignons, Nudeln, Paprika und Sahnesauce|11,00
+236|Shrimps-Auflauf|Shrimps, Spinat, Champignons, Nudeln, frischer Knoblauch und Krabben|11,00
+237|Mozzarella-Auflauf|Spinat, Formfleischputenschinken, Paprika, frische Tomaten, Zwiebeln, Nudeln, Mozzarella und Sahnesauce|11,00
+# Nudeln (mit Brötchen)
+60|Spaghetti al Pomodoro|Spaghetti in Tomatensauce|6,50
+61|Spaghetti à la Bolognese|mit Hackfleischsauce|7,00
+62|Spaghetti à la Carbonara|mit Formfleischputenschinken, Ei und Sahnesauce|7,00
+63|Spaghetti Vegetaria|mit Paprika, Champignons, Artischocken, Zwiebeln und Tomatensauce|7,50
+64|Spaghetti Gamberi|mit Krabben, Champignons und Sahnesauce|8,50
+65|Tortellini à la Panna|Teigtaschen mit Formfleischputenschinken in Sahnesauce|8,00
+66|Tortellini à la Gorgonzola|Teigtaschen in Gorgonzolakäse-Sahnesauce|7,50
+67|Rigatoni à la Bolognese|Makkaroni mit Fleischsauce|7,50
+68|Rigatoni con Panna e Prosciutto|Makkaroni mit Sahnesauce, Formfleischputenschinken und Champignons|7,50
+69|Bandnudeln mit Schinken und Champignons|Formfleischputenschinken und Champignons in Sahnesauce|8,50
+70|Bandnudeln mit Spinat und Gorgonzola|in Sahnesauce|8,50
+70a|4 verschiedene Nudelsorten|mit Formfleischputenschinken, Paprika, Tomaten- und Sahnesauce|10,00
+# Nudeln überbacken (mit Käse, dazu Brötchen)
+71|Rigatoni al Forno|Ei, Formfleischputenschinken, Bolognese-Sahnesauce|8,50
+71a|Rigatoni Bistro|Broccoli, Mais, Hollandaise- und Sahnesauce|8,50
+72|Lasagne al Forno|breite Nudeln und Hackfleisch|8,50
+73|Tortellini al Forno mit Thunfisch|Thunfisch, Sahnesauce|8,50
+73a|Tortellini al Forno mit Thunfisch und Schinken|Thunfisch, Formfleischputenschinken, Sahnesauce|9,50
+74|Tortellini Bolognese|mit Bolognese-Sahnesauce|8,50
+75|Bandnudeln al Forno|Thunfisch, Formfleischputenschinken, Sahnesauce|9,50
+75a|Spaghetti oder Rigatoni Hawaii|Formfleischputenschinken, Ananas und Sahnesauce|8,50
+# Rollo (mit Tomatensauce und Käse)
+77|Rollo 2003|Gyros, Zwiebeln, Peperoni, Weichkäse|9,00
+78|Rollo Hollandaise|mit Hollandaisesauce, Spargel und Broccoli|8,50
+79|Rollo San Marino|Gyros, Hähnchen, Döner, Sucuk, Zwiebeln, San Marino Sauce|11,00
+80|Rollo Salami|Salami und Artischocken|8,00
+81|Rollo Hawaii|Formfleischputenschinken und Ananas|8,00
+82|Rollo Toscana|Formfleischputenschinken, Champignons und Artischocken|8,50
+83|Rollo Tonno|Thunfisch, Zwiebeln und Artischocken|8,50
+84|Rollo Vegetano|Champignons, Paprika, Zwiebeln und Artischocken|9,00
+85|Rollo Kebap (Döner)|Kebapfleisch, Zwiebeln, Peperoni|9,00
+|Rollo Kebap (Döner) extra|Kebapfleisch, Zwiebeln, Peperoni, Krautsalat und Zaziki|10,00
+86|Rollo Gyros|Gyrosfleisch, Zwiebeln, Peperoni|9,00
+86a|Rollo Gyros extra|Gyrosfleisch, Zwiebeln, Peperoni, Krautsalat und Zaziki|10,00
+87|Rollo Hähnchen|Hähnchenfleisch, Zwiebeln, Peperoni|9,00
+87a|Rollo Hähnchen extra|Hähnchenfleisch, Zwiebeln, Peperoni, Krautsalat und Zaziki|10,00
+# Omeletts
+|Spiegelei-Omelette|mit Spiegelei, Brot und Salat|5,50
+|Salami-Omelette|mit Salami, Brot und Salat|6,50
+|Schinken-Omelette|mit Formfleischputenschinken, Brot und Salat|6,50
+|Broccoli-Omelette|mit Broccoli, Brot und Salat|6,50
+|Spargel-Omelette|mit Spargel, Brot und Salat|6,50
+|Champignon-Omelette|mit Champignons, Brot und Salat|6,50
+|Döner-Omelette|mit Kebapfleisch, Brot und Salat|9,00
+|Hähnchen-Omelette|mit Hähnchenfleisch, Brot und Salat|9,00
+|Gyros-Omelette|mit Gyros, Brot und Salat|9,00
+# Gyros
+95|Gyros Pita|mit Krautsalat, Zwiebeln und Zaziki|5,50
+95a|Gyros Cheese|mit Krautsalat, Zwiebeln, Zaziki und Käse überbacken|6,50
+96|Gyros Pita groß|mit Krautsalat, Zwiebeln und Zaziki|7,00
+96a|Gyros Cheese groß|mit Krautsalat, Zwiebeln, Zaziki und Käse überbacken|8,50
+97|Gyros Teller|Gyros in Tomatensauce, mit Käse überbacken, Brot|11,00
+98|Gyros Spezial|Gyros in Tomatensauce, mit Käse überbacken, Brot|11,00
+98a|Gyros Chef|Gyros in Tomatensauce, Zwiebeln, Peperoni, mit Käse überbacken, Brot|11,50
+99|Gyros Pfanne|mit Champignons und Paprika in Sahnesauce, Brot|12,00
+# Kebap (Döner)
+100|Kebap (Döner) klein|Kebapfleisch mit Krautsalat, Zwiebeln und Zaziki|5,00
+100a|Kebap (Döner) Cheese|Kebapfleisch mit Krautsalat, Zwiebeln, Zaziki und Käse überbacken|6,00
+100b|Vegetarischer Kebap mittel||4,50
+101|San Marino Kebap (Döner) groß|Kebapfleisch mit Krautsalat, Zwiebeln, Zaziki|6,50
+101a|Kebap (Döner) Cheese groß|Kebapfleisch mit Krautsalat, Zwiebeln, Zaziki und Käse überbacken|7,50
+102|Kebap (Döner) Teller|Kebapfleisch mit Krautsalat, Zwiebeln, Zaziki|9,50
+103|Kebap (Döner) Spezial|Kebapfleisch in Tomatensahnesauce, mit Käse überbacken, Brot|9,50
+103a|Kebap (Döner) Chef|Kebapfleisch in Tomatensahnesauce, Zwiebeln, Peperoni, mit Käse überbacken, Brot|10,00
+104|Kebap (Döner) Pfanne|mit Champignons und Paprika in Sahnesauce, Brot|10,00
+# Hähnchen
+105|Hähnchen Kebap klein|mit Hähnchenkebapfleisch, Krautsalat, Zwiebeln und Zaziki|5,00
+106|Hähnchen Kebap groß|mit Hähnchenkebapfleisch, Krautsalat, Zwiebeln und Zaziki|6,50
+105a|Hähnchen Kebap Cheese|mit Hähnchenkebapfleisch, Krautsalat, Zwiebeln und Zaziki, mit Käse überbacken|6,00
+106a|Hähnchen Cheese groß|mit Hähnchenkebapfleisch, Krautsalat, Zwiebeln und Zaziki, mit Käse überbacken|7,50
+107|Hähnchen Teller|mit Hähnchenkebapfleisch, Krautsalat, Zwiebeln und Zaziki|9,50
+108|Hähnchen Spezial|mit Hähnchenkebapfleisch, Tomaten, Sahnesauce, Zwiebeln, Peperoni, mit Käse überbacken, Brot|9,50
+108a|Hähnchen Chef|mit Hähnchenkebapfleisch, Tomaten, Sahnesauce, Zwiebeln, Peperoni, mit Käse überbacken, Brot|10,00
+109|Hähnchen Pfanne|mit Hähnchenkebapfleisch, Champignons, Paprika, Sahnesauce und Brot|10,00
+# Schalen
+206|Kebap- oder Hähnchenschale|Krautsalat, Zwiebeln und Zaziki|7,00
+206a|Kebap- oder Hähnchenschale überbacken|Krautsalat, Zwiebeln, Zaziki und Käse überbacken|8,00
+# Pizza (28 cm)
+110|Pizza Margherita|mit Tomatensauce und Käse|6,00
+111|Pizza Cipolle|mit Zwiebeln|7,50
+112|Pizza Paprika|mit Paprika|7,50
+113|Pizza Funghi|mit Pilzen|7,50
+114|Pizza Salami|mit Salami|7,50
+115|Pizza Prosciutto|mit Formfleischputenschinken|7,50
+116|Pizza Tonno|mit Thunfisch|7,50
+117|Pizza Funghi e Salami|mit Pilzen und Salami|9,00
+118|Pizza Funghi e Cipolle|mit Pilzen und Zwiebeln|9,00
+119|Pizza Prosciutto e Salami|mit Formfleischputenschinken und Salami|9,00
+120|Pizza Prosciutto e Asparagi|mit Formfleischputenschinken und Spargel|9,00
+121|Pizza Prosciutto e Funghi|mit Formfleischputenschinken und Pilzen|9,00
+122|Pizza Prosciutto e Tonno|mit Formfleischputenschinken und Thunfisch|9,00
+123|Pizza Tonno e Paprika|mit Thunfisch und Paprika|9,00
+124|Pizza Tonno e Cipolle|mit Thunfisch und Zwiebeln|9,00
+125|Pizza Hawaii|mit Formfleischputenschinken und Ananas|9,00
+126|Pizza Vegetaria|mit Paprika, Pilzen, Artischocken, Spargel und Zwiebeln|13,50
+127|Pizza Speciale|mit Formfleischputenschinken, Pilzen, Artischocken, Thunfisch und Salami|13,50
+128|Pizza Caruso|mit Formfleischputenschinken, Pilzen und Salami|10,50
+129|Pizza Kebap|mit Kebapfleisch|8,00
+130|Pizza Gyros|mit Gyrosfleisch|8,00
+131|Pizza Sardellen|mit Sardellen, Krabben|10,00
+132|Pizza Meeresfrüchte|mit Meeresfrüchten|8,00
+133|Pizza Spinaci|mit Spinat, Knoblauch|9,00
+134|Pizza Bomba|mit Formfleischputenschinken, Pilzen, Salami, Paprika und scharfen Peperoni|13,50
+135|Pizza Mamamia|mit Salami, Pilzen, Knoblauch, Paprika, scharfen Peperoni|13,50
+136|Pizza Gladiatori|mit Formfleischputenschinken, Pilzen, Thunfisch und scharfen Peperoni|12,00
+137|Pizza Quattro Stagioni|mit Formfleischputenschinken, Pilzen, Salami und Artischocken|12,00
+138|Pizza Al Capone|mit Formfleischputenschinken, Paprika, Putenfilet und scharfen Peperoni|12,00
+139a|Pizza San Marino|mit Formfleischputenschinken, Pilzen, Salami, Artischocken, Kebapfleisch, Thunfisch, Zwiebeln und Spargel|15,50
+140|Pizza Capricciosa|mit Formfleischputenschinken, Pilzen, Salami, Zwiebeln und Ei|13,50
+141|Pizza Nargis|mit Mais und Hollandaise|9,00
+142|Pizza Carbonara|mit Formfleischputenschinken, Salami und Putenfilet|10,50
+143|Pizza Carbonara al Gorgonzola|mit Formfleischputenschinken, Salami und Gorgonzola|10,50
+144a|Pizza Bolognese|Spiegelei und Bolognesesauce|9,00
+145|Pizza Euti|mit Formfleischputenschinken, Salami und Hollandaise|10,50
+145a|Pizza Greten|mit Kebapfleisch, Formfleischputenschinken und Mais mit San Marino Sauce|12,50
+146|Pizza Hollandaise|mit Formfleischputenschinken, Ananas und Hollandaise|10,50
+146a|Pizza Spaghetti|mit Spaghetti und Bolognesesauce|9,00
+147|Pizza Quattro Formaggi|mit Gorgonzola, Mozzarella und Weichkäse|10,50
+147a|Pizza Hähnchen|mit Hähnchenfleisch und Zwiebeln|9,50
+# Calzone (28 cm)
+148|Calzone la Bonne|mit Kebapfleisch, Gyrosfleisch und Zwiebeln|10,50
+149|Calzone Gyros|mit Gyrosfleisch, Zwiebeln und Zaziki|9,50
+150|Calzone Kebap|mit Kebapfleisch, Zwiebeln und Zaziki|9,50
+151|Calzone Hähnchen|mit Hähnchenfleisch, Zwiebeln und Zaziki|9,50
+152|Calzone San Marino|mit Kebapfleisch, Gyros, Hähnchenfleisch, Peperoni und Zwiebeln|12,00
+153|Calzone Vegetaria|mit Paprika, Pilzen, Artischocken, Spargel und Zwiebeln|10,00
+155|Calzone Calzone mit Putenfleisch|Zwiebeln und Peperoni, mit Hollandaise|10,00
+155a|Calzone Calzone mit Schinken|Formfleischputenschinken, Pilze, Salami und Artischocken|10,00
+# Wunschpizza (20 / 28 / 32 / 40 / 60 cm)
+|Wunschpizza, Grundpreis|Beläge frei wählbar|4,00/6,00/7,50/12,00/20,00
+|Belag einfach|z. B. Salami, Schinken, Champignons, Zwiebeln, Thunfisch, Ananas, Spinat, Mozzarella oder Hollandaise|1,00/1,50/2,00/3,00/6,00
+|Belag besonders|Meeresfrüchte, Lachs, Krabben, Gorgonzola, Sardellen, Hähnchen, Gyros, Kebap oder Sucuk|1,50/2,00/2,50/4,00/8,00
+# Getränke (0,33 l / 1 l, mit Pfand)
+|Coca-Cola, Mezzomix, Fanta, Sprite, Cola light oder Wasser||2,00/3,50

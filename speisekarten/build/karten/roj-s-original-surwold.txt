@@ -1,0 +1,124 @@
+seite 2026-10-25
+# Vorspeisen
+1|Sigara Böregi|gefüllte Teigblätter mit Weißkäse und Tzatziki (4 Stück)|6,00
+2|Brot mit Tzatziki|frisches Brot mit hausgemachtem Tzatziki|4,00
+3|Knoblauchbrot|ofenfrisches Brot mit Knoblauchbutter|5,00
+4|Falafel mit Tzatziki|knusprige Kichererbsenbällchen mit Tzatziki|5,00
+5|Kisir (Bulgursalat) mit Tzatziki|hausgemachter Bulgursalat mit Tzatziki|7,00
+6|Pizzabrötchen|gefüllte Teigbällchen, ofenwarm serviert|7,50
+# Türkische Gerichte
+7|Dönertasche im Fladenbrot|Dönerfleisch, Salat und Tzatziki|7,00
+8|Hähnchentasche im Fladenbrot|Hähnchenfleisch, Salat und Tzatziki|7,00
+9|Sucuktasche im Fladenbrot|Sucuk, Salat und Tzatziki|7,00
+10|Falafeltasche im Fladenbrot|Falafel, Salat und Tzatziki|7,00
+11|Salattasche im Fladenbrot|Feta, Salat und Tzatziki|6,00
+12|Dürüm Döner (eingerollt)|Dönerfleisch, Salat und Tzatziki|7,50
+13|Dürüm Falafel (eingerollt)|Falafel, Salat und Tzatziki|7,50
+14|Lahmacun mit Dönerfleisch|mit Salat und Tzatziki|8,00
+15|Dönerbox|Dönerfleisch und Pommes|7,00
+# Dips
+|Dip|Tzatziki, Joghurt, Cocktail, Curry, Scharf oder Cheese|2,00
+# Tellergerichte
+16|Dönerteller|Dönerfleisch, Salat, Pommes, Tzatziki|11,00
+17|Hähnchenteller|Hähnchenfleisch, Salat, Pommes, Tzatziki|11,00
+18|Sucukteller|Sucuk, Salat, Pommes, Tzatziki|12,00
+19|Falafelteller|Falafel, Salat, Pommes, Tzatziki|11,00
+20|Grillteller|Dönerfleisch, Sucuk, Frikadelle, Salat, Pommes, Tzatziki|13,00
+# Pfannengerichte
+21|Döner überbacken|mit Dönerfleisch, Feta, Tomaten-Sahnesauce, Brot, mit Käse überbacken|10,00
+22|Hähnchen überbacken|mit Hähnchenfleisch, Feta, Tomaten-Sahnesauce, Brot, mit Käse überbacken|10,00
+23|Hut überbacken|mit Dönerfleisch, Zwiebeln, Pilzen, Tomaten-Sahnesauce, Brot, mit Käse überbacken|11,00
+24|Roj's überbacken|mit Hähnchen- und Dönerfleisch, Sucuk, Zwiebeln, Pilzen, Tomaten-Sahnesauce, Brot, mit Käse überbacken|12,00
+# Bowls
+25|Döner Bowl|mit Dönerfleisch, gemischtem Salat, Pommes, Kisir, Feta und Sauce|11,00
+26|Hähnchen Bowl|mit Hähnchenfleisch, gemischtem Salat, Pommes, Kisir, Feta und Sauce|11,00
+27|Sucuk Bowl|mit Sucuk, gemischtem Salat, Pommes, Kisir, Feta und Sauce|11,00
+28|Roj's Bowl|mit Falafel, gemischtem Salat, Kisir, Feta, Pommes und Sauce|11,00
+# Yufka-Rollo
+29|Döner Rollo|mit Dönerfleisch, Käse, Tomaten, Pilzen und Zwiebeln|10,00
+30|Hähnchen Rollo|mit Hähnchenfleisch, Käse, Tomaten, Pilzen und Zwiebeln|10,00
+31|Sucuk Rollo|mit Sucuk, Käse, Tomaten, Pilzen und Zwiebeln|11,00
+32|Thunfisch Rollo|mit Thunfisch, Käse, Tomaten, Pilzen und Zwiebeln|10,00
+33|Vegetarischer Rollo|mit Tomaten, Pilzen, Zwiebeln, Paprika und Käse|10,00
+34|Roj's Rollo|mit Dönerfleisch, Sucuk, Feta, Hollandaise, Käse, Jalapeños, Tomaten, Pilzen und Zwiebeln|13,00
+# Pizza (22 / 28 / 50 cm)
+35|Pizza Margherita|mit Tomatensauce und Käse|5,00/8,00/30,00
+36|Pizza Salami|mit Salami|6,00/9,00/35,00
+37|Pizza Prosciutto|mit Schinken|6,00/9,00/35,00
+38|Pizza Funghi|mit Champignons|6,00/9,00/35,00
+39|Pizza Artischocken|mit Artischocken|6,00/9,00/35,00
+40|Pizza Spargel|mit Spargel und Hollandaise|7,00/10,00/40,00
+41|Pizza Vegetaria|mit Artischocken, Spargel, Zwiebeln, Oliven und Knoblauch|7,00/10,00/40,00
+42|Pizza Vegetarisch Spezial|mit Spargel, Artischocken, Mais, Paprika, Brokkoli und Oliven|7,50/11,00/43,00
+43|Pizza Mozzarella|mit Mozzarella und frischen Tomaten|7,00/10,00/40,00
+44|Pizza Brokkoli|mit Brokkoli und Knoblauch|6,00/9,00/35,00
+45|Pizza Spinat|mit Spinat, Knoblauch, Ei|7,00/10,00/40,00
+46|Pizza Thunfisch|mit Thunfisch und Zwiebeln|7,00/10,00/40,00
+47|Pizza Hawaii|mit Schinken und Ananas|7,00/10,00/40,00
+48|Pizza Quattro Stagioni|mit Champignons, Schinken, Salami, Zwiebeln|7,50/10,50/42,00
+49|Pizza Chef|mit Salami, Schinken, Thunfisch, Pilzen, Paprika, milden Peperoni, Zwiebeln, Ei|8,00/12,00/45,00
+50|Pizza Pastrami|mit Pastrami, frischen Tomaten, Rucola, Parmesan|8,00/12,00/45,00
+51|Pizza Diavolo|mit Salami, Jalapeños, Paprika|7,50/11,00/42,00
+52|Pizza Döner|mit Dönerfleisch, Zwiebeln, Tzatziki|8,00/11,00/40,00
+53|Pizza Döner Hollandaise|mit Dönerfleisch, Hollandaise, Zwiebeln|8,00/11,00/40,00
+54|Pizza Hähnchen|mit Hähnchenfleisch, Zwiebeln, Tzatziki|8,00/11,00/40,00
+55|Pizza Gamberetti|mit Krabben und Knoblauch|7,00/10,00/40,00
+56|Pizza Sucuk|mit Sucuk und Feta|8,00/11,00/40,00
+57|Pizza Teriyaki|mit mariniertem Hähnchenbrustfilet|9,00/12,00/44,00
+58|Pizza Teriyaki Spezial|mit Hähnchen, Jalapeños, Zwiebeln, Hollandaise|10,00/13,00/48,00
+59|Pizza Döner-Hähnchen|mit Dönerfleisch und Hähnchenfleisch|8,00/11,00/40,00
+60|Pizza Hähnchen-Brokkoli|mit Hähnchenfleisch, Brokkoli, Knoblauch|8,00/11,00/40,00
+61|Pizza Hähnchen-Spezial|mit Hähnchenfleisch, Feta, Mais, Zwiebeln|9,00/12,00/45,00
+62|Pizza Hähnchen-Sucuk|mit Hähnchenfleisch, Sucuk, Zwiebeln|9,00/12,00/45,00
+63|Pizza Orient|mit Hähnchenfleisch, Salami, Peperoni, Feta, Ei|8,00/11,00/40,00
+64|Pizza Amed|mit Dönerfleisch, Hähnchenfleisch, Zwiebeln, Pilzen, Sucuk|8,50/12,00/45,00
+65|Pizza Hut|mit Hähnchenfleisch, Dönerfleisch, Peperoni, Zwiebeln|9,00/12,00/45,00
+66|Pizza Roj's|mit Dönerfleisch, Feta, Ananas|9,00/12,00/45,00
+67|Pizza Anton|mit Salami, Schinken, Krabben, Mais, Knoblauch, Mozzarella, Feta|8,00/11,00/40,00
+# Calzone (geschlossen)
+68|Döner Calzone|mit Tomatensauce, Dönerfleisch, Zwiebeln, Pilzen, Käse|11,00
+69|Sucuk Calzone|mit Tomatensauce, Sucuk, Feta, Käse|11,00
+70|Pizza Calzone I|mit Tomatensauce, Salami, Schinken, Pilzen, Paprika, Ei, Käse|11,00
+71|Pizza Calzone II|mit Tomatensauce, Schinken, Pilzen, Peperoni, Käse|11,00
+# Salate (klein / groß)
+72|Türkischer gemischter Salat|mit Eisberg, Kraut, Tomaten, Gurken, Zwiebeln; mit Dönerfleisch, Hähnchen oder Sucuk 3,00 € Aufpreis|5,00/7,00
+73|Bauernsalat|gemischter Salat, Peperoni, Oliven und Feta|7,00/10,00
+74|Haussalat|gemischter Salat, Kidneybohnen, Paprika, Thunfisch und Ei|7,00/10,00
+75|Roj's Salat|gemischter Salat, Peperoni, Feta, Paprika und Ei|7,00/10,00
+76|Thunfisch-Salat|gemischter Salat mit Thunfisch|7,00/10,00
+77|Krabbensalat|gemischter Salat mit Krabben|7,00/10,00
+78|Bürgermoor-Salat|gemischter Salat mit Artischocken, Ei, Feta, Thunfisch und Oliven|7,00/10,00
+# Nudelgerichte
+79|Tortellini „Bürgermoor“|mit Schinken, Pilzen, Sahnesauce, mit Käse überbacken|10,00
+80|Tortellini Formaggi|mit 4 Käsesorten: Mozzarella, Feta, Gouda, Edamer (überbacken)|10,00
+81|Tortellini al Tonno|mit Thunfisch, Sahnesauce, mit Käse überbacken|10,00
+82|Tortellini al Panna Prosciutto|mit Sahnesauce und Schinken|9,00
+83|Tortellini al Longobucco|mit Tomaten, Sahnesauce, scharfem Schinken, mit Käse überbacken|10,00
+84|Tortellini al Döner|mit Tomaten, Sahnesauce, Dönerfleisch, mit Käse überbacken|10,00
+85|Rigatoni al Döner|mit Dönerfleisch, Zwiebeln, Paprika, Tomaten, Sahnesauce, mit Käse überbacken|10,00
+86|Rigatoni al Sucuk|mit Zwiebeln, Paprika, Tomaten, Sahnesauce, mit Käse überbacken|10,00
+87|Rigatoni al Brokkoli|mit Zwiebeln, Paprika, Tomaten, Sahnesauce, mit Käse überbacken|10,00
+88|Rigatoni al Casa|mit Pilzen, Schinken, Sahnesauce, mit Käse überbacken|10,00
+# Schnitzel & Klassiker
+89|Schnitzel „Wiener Art“|mit Pommes und Salat|9,00
+90|Paprikaschnitzel|mit Paprikasauce, Pommes und Salat|10,00
+91|Jägerschnitzel|mit Jägersauce, Pommes und Salat|10,00
+92|Champignonschnitzel|mit Champignons, Hollandaise, Pommes und Salat|10,00
+93|Rahmschnitzel|mit Rahmsauce, Pommes und Salat|10,00
+94|Spargelschnitzel|mit Spargel, Rahmsauce, Pommes und Salat|10,00
+95|Chicken Nuggets|mit Pommes|6,50
+96|Currywurst|mit Pommes|6,50
+97|Bratwurst|mit Pommes|6,00
+98|Pommes||2,50
+99|Chili Cheese Pommes||5,00
+100|Mayonnaise und Ketchup||0,50
+# Burger (mit Pommes)
+101|Cheeseburger|mit Beef-Patty, Eisberg, Tomaten, Mayonnaise, Cocktail- und Cheese-Sauce|8,00
+102|Chickenburger|mit Chicken-Patty, Eisberg, Tomaten, Mayonnaise, Cocktailsauce|8,00
+103|Burgermoor|mit Beef-Patty, Jalapeños, Eisberg, Tomaten, Cheese-Sauce|9,00
+# Getränke
+104|Softdrinks 0,33 l|Cola, Fanta, Sprite, Mezzo Mix|2,50
+105|Softdrinks 1 l||4,00
+106|Bier|0,33-l-Flasche|2,50
+107|Ayran|türkisches Joghurtgetränk|2,00
+108|Wasser|still oder Sprudel, 0,5 l|2,00

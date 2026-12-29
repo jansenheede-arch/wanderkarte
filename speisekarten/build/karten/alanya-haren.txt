@@ -1,0 +1,123 @@
+seite 2026-02-27
+# Mittagsangebote (Mo–Fr 12–14 Uhr)
+|Döner-Teller oder Hähnchen-Teller mit Getränk 0,3 l||9,00
+|Döner-Kebab mit Getränk 0,3 l||6,50
+|Rollo nach Wahl mit Getränk 0,3 l||9,00
+|Pizza nach Wahl (Nr. 1 bis 30) mit Getränk 0,3 l||9,00
+# Pizza (24 cm / 30 cm)
+1|Pizza Margherita|mit Tomatensauce und Käse, Oregano|5,50/7,00
+1a|Pizza Sucuk|mit Tomatensauce und Käse, Sucuk, Oregano|7,50/9,00
+2|Pizza Schinken|mit Schinken|6,50/8,00
+3|Pizza Salami|mit Salami|6,50/8,00
+4|Pizza Funghi|mit Champignons|6,50/8,00
+5|Pizza Tonno|mit Thunfisch|7,00/9,00
+6|Pizza Paprika|mit Paprika|6,50/8,00
+7|Pizza Spezial|mit Salami, Schinken, Champignons, Paprika, Peperoni|7,00/9,50
+8|Pizza Tonno Cipolle|mit Thunfisch und Zwiebeln|7,00/9,00
+9|Pizza Hawaii|mit Schinken und Ananas|7,00/9,00
+10|Pizza mit Fleisch vom Drehspieß|mit Fleisch vom Drehspieß, Zwiebeln|7,00/9,00
+11|Pizza Vegetaria|mit Paprika, Peperoni, Zwiebeln, Oliven, Champignons, Weißkäse|7,50/9,00
+12|Pizza Salami Schinken|mit Salami und Schinken|7,00/8,50
+13|Pizza Frutti di Mare|mit Meeresfrüchten und Knoblauch|8,00/9,00
+14|Pizza Rustika|mit Salami, Champignons und Paprika|7,00/8,50
+15|Pizza Paprika Salami|mit Salami und Paprika|7,00/8,50
+16|Pizza Amerika|mit Salami, Ei, Champignons und Zwiebeln|7,50/9,00
+17|Pizza Haren|mit Hähnchenfilet, Sauce Hollandaise und Zwiebeln|8,00/10,00
+18|Pizza Milano|mit Schinken, Ananas und Thunfisch|7,00/9,00
+19|Pizza Italia|mit Salami, Schinken, Paprika, Peperoni, Oliven, Fleisch vom Drehspieß|8,00/10,00
+20|Pizza Venezia|mit Schinken und Pilzen|7,50/8,50
+21|Pizza Toskana|mit Paprika, Thunfisch, Zwiebeln, Hähnchenfleisch|7,50/9,00
+22|Pizza Parma|mit Schinken, Zwiebeln, Paprika|7,50/9,00
+23|Pizza Tonno Funghi|mit Thunfisch, Zwiebeln und Champignons|7,50/9,00
+24|Pizza Scharf|mit scharfer Sauce, Paprika, Peperoni, Champignons und Zwiebeln|7,50/9,00
+25|Pizza Avanti|mit Salami, Schinken, Thunfisch, Zwiebeln, Fleisch vom Drehspieß, Paprika und frischen Tomaten|8,50/10,00
+26|Pizza Mista|mit Thunfisch, frischen Tomaten und Weißkäse|8,00/9,00
+27|Pizza Roma|mit Schinken, Broccoli und Sauce Hollandaise|8,00/9,00
+28|Pizza Torino|mit Salami, Thunfisch, frischen Tomaten und Weißkäse|8,00/9,50
+29|Pizza Tonno Spezial|mit Thunfisch, Schinken, Zwiebeln|8,00/9,00
+30|Pizza Alanya|mit Hähnchenfleisch und Zwiebeln|7,50/9,00
+30a|Familienpizza Margherita (50 cm)|jeder Extrabelag 2,00 €|22,00
+|Extrabelag|Salami, Schinken, Zwiebeln, Paprika, Champignons, Oliven, Ananas, Mais, Weißkäse, Spargel, Ei, Broccoli, Spinat oder Sauce Hollandaise|0,50/1,00
+|Extrabelag Fleisch vom Drehspieß, Sucuk, Meeresfrüchte oder Kapern/Sardellen||2,00/2,50
+|Extrabelag Thunfisch||1,50/2,00
+# Calzone
+101|Calzone mit Fleisch vom Drehspieß|mit Zwiebeln und Joghurtsauce|9,50
+102|Calzone Spezial|mit Salami, Schinken, Pilzen, Paprika, Peperoni und Joghurtsauce|9,50
+103|Calzone Tonno|mit Thunfisch, Weißkäse, Zwiebeln und Joghurtsauce|9,50
+104|Calzone Hähnchen|mit Hähnchenfleisch, Zwiebeln und Joghurtsauce|9,50
+105|Calzone Vegetaria|mit Paprika, Peperoni, Zwiebeln, Pilzen, Weißkäse und Joghurtsauce|9,00
+# Fleisch vom Drehspieß
+31|Fleisch-Tasche (Döner Kebab)|Fladenbrot mit Fleisch vom Drehspieß, Salat, Tzatziki|5,50
+31a|Döner-Box|mit Fleisch vom Drehspieß und Pommes|5,50
+32|Hähnchen Pita|Fladenbrot mit Hähnchenfleisch, Salat und Tzatziki|5,50
+33|Vegetarische Tasche|Fladenbrot mit Weißkäse, Salat und Joghurtsoße|4,50
+34|Chickenburger Menü|mit Eisbergsalat, Mayonnaise und Ketchup und Pommes|5,50
+35|Hamburger Menü|mit Hamburgersauce und Pommes|5,50
+36|Fleischteller (Döner-Teller)|mit Fleisch vom Drehspieß, Salat, Tzatziki, Pommes oder Reis|9,00
+37|Hähnchen Teller|mit Hähnchenfleisch, Salat, Tzatziki, Pommes oder Reis|9,00
+38|Türkische Pizza|mit Salat und Tzatziki|5,50
+39|Türkische Pizza mit Fleisch|mit Fleisch vom Drehspieß, Salat, Tzatziki|7,00
+39a|Dürüm Fleisch|mit Fleisch vom Drehspieß, Salat, Tzatziki|6,50
+40|Falafeltasche|mit Falafel, Salat, Tzatziki|5,00
+# Schnitzel
+47|Schnitzel natur|mit Salat und Pommes|7,00
+48|Jägerschnitzel|mit Salat und Pommes|8,50
+49|Paprikaschnitzel|mit Salat und Pommes|8,50
+50|Rahmschnitzel|mit Salat und Pommes|8,50
+|Jägersoße oder Paprikasoße||1,50
+# Pommes & Nuggets
+87|Pommes klein||2,50
+88|Pommes groß||3,00
+|Ketchup oder Mayonnaise||0,50
+51|Nuggets (6 Stück) mit Pommes||5,00
+# Vom Grill (mit Salat, Zaziki, Pommes oder Reis)
+41|Souflaki Teller|2 Fleischspieße|11,00
+42|Schweinesteak Teller|3 Schweinesteaks|11,00
+43|Gemischter Grillteller|1 Souflaki, 1 Schweinesteak, 1 Suzuki, Hähnchenfleisch|11,00
+44|Lammkotelett Teller|5 Lammkoteletts|12,00
+45|Hähnchenspieß Teller|2 Hähnchenspieße|12,00
+46|Suzuki Teller|4 hausgemachte Hackfrikadellen|11,00
+# Rollos (mit Käse, Salat und Joghurtsoße)
+52|Rollo Fleisch Kebab|mit Fleisch vom Drehspieß, Zwiebeln|9,00
+53|Rollo Salami|mit Salami, Tomaten und Zwiebeln|8,00
+54|Rollo Schinken|mit Schinken, Tomaten und Zwiebeln|8,00
+55|Rollo Hawaii|mit Schinken und Ananas|8,00
+56|Rollo Tonno|mit Thunfisch, Zwiebeln und Weißkäse|9,00
+57|Rollo Spezial|mit Salami, Schinken, Peperoni, Zwiebeln, Fleisch vom Drehspieß|9,00
+58|Rollo Vegetaria|mit Tomaten, Peperoni, Paprika, Zwiebeln, Champignons|9,00
+59|Rollo Hähnchen|mit Hähnchenfleisch, Peperoni, Zwiebeln|9,00
+# Baguettes (mit Käse, Salat und Joghurtsoße)
+60|Salami-Baguette|mit Tomaten, Gurken, Salami|7,00
+61|Schinken-Baguette|mit Tomaten, Gurken, Schinken|7,00
+62|Hawaii-Baguette|mit Ananas und Schinken|7,00
+63|Thunfisch-Baguette|mit Tomaten, Gurken, Thunfisch|7,50
+64|Fleisch-Baguette|mit Fleisch vom Drehspieß|7,50
+65|Vegetarisches Baguette|mit Tomaten, Gurken, Peperoni und Paprika|7,00
+66|Toskana-Baguette|mit Paprika und Thunfisch|7,00
+67|Hähnchen-Baguette|mit Tomaten, Hähnchenfleisch|7,00
+# Überbacken (mit Pommes)
+68|Souflaki überbacken||13,00
+69|Hähnchen überbacken||10,00
+70|Fleisch vom Drehspieß überbacken||10,00
+71|Hähnchenfilet überbacken||13,00
+# Salate
+72|Alanya Salat (klein)|mit Eisbergsalat, Tomaten, Gurken, Fleisch vom Drehspieß, Zwiebeln, Mais und Joghurtdressing|6,00
+73|Alanya Salat (groß)|mit Eisbergsalat, Tomaten, Gurken, Zwiebeln, Paprika, Mais, Weißkäse, Peperoni, Thunfisch, Fleisch vom Drehspieß, Joghurtdressing|8,50
+74|Thunfischsalat|mit Krautsalat, Tomaten, Gurken, Zwiebeln, Weißkäse, Thunfisch, Essig und Öl|6,00
+75|Gemischter Salat (klein)|mit Eisbergsalat, Tomaten, Gurken, Zwiebeln, Mais und Joghurtdressing|5,00
+76|Bauernsalat|mit Eisbergsalat, Tomaten, Gurken, Zwiebeln, Paprika, Mais, Weißkäse, Peperoni, Thunfisch, Joghurtdressing|7,00
+77|Salat Lathen|mit Tomaten, Zwiebeln, Weichkäse, Eisbergsalat, Gurken, Fleisch vom Drehspieß und Joghurtdressing|8,00
+78|Großer Spezialsalat|mit Eisbergsalat, Tomaten, Gurken, Zwiebeln, Ei, Pizzakäse, Thunfisch, Weißkäse, Salami, Schinken, Oliven, Peperoni, Mais und Joghurtdressing|10,00
+79|Hawaii-Salat|mit Eisbergsalat, Tomaten, Gurken, Zwiebeln, Ananas, Schinken, Peperoni, Oliven und Joghurtdressing|7,50
+80|Großer Sommersalat|mit Eisbergsalat, Krautsalat, Tomaten, Gurken, Zwiebeln, Ei, Thunfisch, Weißkäse, Schinken, Peperoni, Oliven, Parmesan und Balsamico-Dressing|10,00
+80a|Falafelsalat|mit Falafel, Eisbergsalat, Tomaten, Gurken, Zwiebeln, Paprika, Mais, Weißkäse, Peperoni, Thunfisch, Joghurtdressing|8,00
+# Vorspeisen & Beilagen
+81|Vorspeisenteller|nach Art des Hauses|7,00
+81a|Falafel Teller|Falafel, Salat und Zaziki|7,50
+82|Sigara Böregi|gefüllte Teigblätter mit Weißkäse und Petersilie|7,00
+83|Portion Zaziki||2,00
+84|Portion Weißkäse||3,00
+85|Portion Oliven||2,00
+86|Portion Peperoni||2,00
+# Getränke (nur außer Haus)
+|Cola, Cola light, Fanta oder Sprite|1 l|3,00

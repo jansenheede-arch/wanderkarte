@@ -1,0 +1,103 @@
+seite 2026-02-27
+# Vorspeisen
+1|Bruschetta||7,50
+2|Bruschetta überbacken||8,50
+3|Antipasti-Teller||10,90
+4|Pizzabrot mit Knoblauch||6,50
+5|Carpaccio vom Rind||12,90
+6|Caprese|italienischer Vorspeisensalat|9,90
+7|Käseplatte (für 2 / 4 Personen)|diverse Käsesorten mit Weintrauben, Brot, Olivenöl|15,90/25,50
+# Wraps
+8|Wrap vegetarisch|mit Tomaten, Eisbergsalat, Mais, Gurken, Zwiebeln und hausgemachter Sauce|8,00
+9|Wrap mit Hackfleisch|Tomaten, Eisbergsalat, Mais, Gurken, Zwiebeln und hausgemachte Sauce|9,90
+10|Wrap mit Thunfisch|Feta, Jalapeño, Tomaten, Eisbergsalat, Mais, Gurken, Zwiebeln und hausgemachte Sauce|9,90
+11|Wrap mit Hähnchenbruststreifen|Tomaten, Eisbergsalat, Mais, Gurken, Zwiebeln und hausgemachte Sauce|9,90
+# Beilagen
+12|Pommes||4,00
+13|Steakhouse Fries||4,50
+14|Wedges||4,50
+15|Süßkartoffel-Pommes||5,50
+16|Chicken Nuggets (6 / 9 Stück)||5,00/6,50
+17|Chicken Wings (4 / 8 Stück)||5,30/8,20
+# Dips und Saucen
+18|Special BBQ-Sauce|mit einem Schuss Whisky|1,50
+19|Q-Camole||1,50
+20|Mango Chutney||1,50
+21|Bacon-Mayonnaise||1,50
+22|Hot-Sriracha-Jalapeño-Mayonnaise||1,50
+23|Ketchup oder Mayonnaise||0,80
+24|Süß-Sauer oder Sour-Cream||0,80
+# Salate (mit Brot)
+25|Kleiner Salat|Eisberg, Tomaten, Gurken, Zwiebeln, Feta, Paprika|7,50
+26|Coban Salat|Eisberg, Tomaten, Gurken, Paprika, Oliven, Feta, Zwiebeln|9,90
+27|Chef Salat|Eisberg, Rucola, Tomaten, Gurken, Zwiebeln, Käse-Schinkenröllchen, Thunfisch, Ei, Mais, Paprika, Oliven|12,90
+28|7 Dayz-Bar Salat|Eisberg, Rucola, Tomaten, Gurken, Mais, Hähnchenbruststreifen, Zwiebeln, Pilze|14,50
+29|7 Dayz-Coleslaw Salat|Eisberg, Coleslaw, Rucola, Tomaten, Gurken, Jalapeño, Mais, Nacho, Bacon|12,90
+29a|Scampi Salat|Eisberg, Tomaten, Gurken, Zwiebeln, Mais, Paprika, Scampi|15,90
+# Flammkuchen
+30|Flammkuchen Elsässer Art|mit Speck und Zwiebeln|10,90
+31|Flammkuchen Pilze|mit Pilzen und Feta|11,50
+32|Flammkuchen Spinat|mit Spinat, Knoblauch und Feta|11,50
+33|Flammkuchen Rührei|mit Rührei, Speck und Zwiebeln|12,00
+34|Flammkuchen Chorizo|mit Chorizo und Gorgonzola|12,90
+35|Flammkuchen Hackfleisch|mit Hackfleisch, Zwiebeln, Jalapeño|13,50
+36|Flammkuchen Tomate-Mozzarella|mit Tomaten, Mozzarella, Basilikum, Pesto|13,50
+37|Flammkuchen Hackfleisch BBQ|mit Hackfleisch BBQ, Jalapeño|13,50
+38|Flammkuchen Gorgonzola|mit Gorgonzola, Jalapeño und Zwiebeln|13,50
+39|Flammkuchen Schinken|mit Schinken, Pilzen und Zwiebeln|13,50
+40|Flammkuchen Lachs|mit Lachs, Zwiebeln und Pesto|14,50
+41|Flammkuchen Hähnchenbrust|mit Hähnchenbrust und Mango mit Honig|14,50
+42|Flammkuchen Italia|mit Tomaten, Rucola, Parmaschinken|15,90
+# Burger (mit Tomaten, Gurken, Zwiebeln und Blattsalat)
+43|7 Dayz-Basic Burger|Patty 150 g, Special Sauce|10,90
+44|7 Dayz-Cheese Burger|Patty 150 g, Cheddar, Zwiebeln, Special Sauce|11,90
+45|7 Dayz-Fresh Burger|Patty 150 g, Rucola und Avocadocreme|11,90
+46|7 Dayz-Big-Boom Burger|3 Pattys 150 g, 3x Cheddar, 3x Bacon, Zwiebeln, Bacon Jam und BBQ-Sauce|22,50
+47|7 Dayz-Low-Carb Burger|Belegung wie Basic, Salat statt Brötchen|10,90
+48|7 Dayz-Veggie Burger|Halloumi, gegrillte Champignons und eingelegte Zwiebeln|11,90
+49|7 Dayz-Kids Burger|Patty 100 g, Special Sauce, mit kleinem Softdrink und Pommes|10,90
+50|7 Dayz-Chicken Burger|Hähnchenbrustfilet, Spezialsauce|11,90
+50a|7 Dayz-Fischburger|mit Salat und Kräutersauce|13,90
+# Burger-Menüs (mit Pommes und Salatbeilage)
+51|Cheeseburger Menü||14,90
+51a|Fresh Menü||14,90
+52|Caprese Burger Menü||16,90
+52a|Fischburger Menü||17,50
+53|Basic Burger Menü||13,90
+54|7 Dayz-Big-Boom Menü||25,50
+55|7 Dayz-Spezial Menü|2 Pattys mit Käse|18,50
+55a|Chicken Burger Menü|paniert|15,90
+# Steaks vom Steingrill (250 g / 400 g)
+56|Steak mit Kräuterbutter|Roastbeef, mit gegrilltem Gemüse und Rosmarinkartoffeln|22,90/33,90
+57|Steak mit Zwiebeln|Roastbeef, mit gegrilltem Gemüse und Rosmarinkartoffeln|23,90/35,00
+58|Steak mit Pfeffersauce|Roastbeef, mit gegrilltem Gemüse und Rosmarinkartoffeln|23,90/35,00
+59|Steak mit Rotweinsauce|Roastbeef, mit gegrilltem Gemüse und Rosmarinkartoffeln|23,90/35,00
+60|Steak mit Rahmsauce|Roastbeef, mit gegrilltem Gemüse und Rosmarinkartoffeln|23,90/35,00
+61|T-Bone-Steak|Preis je 100 g|7,50
+# Aus der Gusseisenpfanne (mit Pommes und Salat)
+62|Pollo & Fajitas|mit Hähnchen, Paprika, Zwiebeln, Knoblauch, hausgemachten Fajitas und verschiedenen Saucen|19,90
+62a|Beef & Fajitas|mit Rumpsteak, Paprika, Zwiebeln, Knoblauch, hausgemachten Fajitas und verschiedenen Saucen|22,90
+63|Scampi & Fajitas|mit Scampi, Paprika, Zwiebeln, Knoblauch, hausgemachten Fajitas und verschiedenen Saucen|22,90
+64|7 Dayz Beef Spezial|mit Rumpsteak, frischen Tomaten, Paprika, Auberginen, Zwiebeln, Knoblauch in Tomatensoße, mit Käse überbacken|22,90
+65|7 Dayz Vegetaria|mit Paprika, Zwiebeln, Champignons, Auberginen, Zucchini in Tomatensoße, mit Käse überbacken|17,90
+66|Hähnchenfleisch in Sahnesoße|mit Hähnchenfleisch, Paprika, Zwiebeln, Champignons in Sahnesoße|19,50
+67|7 Dayz Polpettine Teller|mit Hackfleischröllchen, frischen Tomaten, Paprika, Zwiebeln, Zucchini, Kartoffeln in Tomatensoße, mit Käse überbacken|19,90
+# Tellergerichte (mit Pommes und Salat)
+68|7 Dayz Beef Teller|mit Rumpsteak, frischem Gemüse, Knoblauch-Joghurt|21,50
+69|7 Dayz Pollo Teller|mit Hähnchenfleisch, frischem Gemüse, Knoblauch-Joghurt|20,00
+# Schnitzel (mit Pommes und Salatbeilage)
+70|Schnitzel nach Wiener Art|vom Schwein|14,00
+70a|Hähnchenschnitzel||14,00
+71|Rahmsoße||2,90
+72|Jägersoße||2,90
+73|Paprikasoße nach Balkan Art||2,90
+# Ab 2 Personen (Preis pro Person)
+74|Mix-Platte nach Art des Hauses||25,00
+75|Mix-Platte nach Art des Hauses mit Fisch||29,90
+# Dessert
+76|Panna Cotta|mit Karamell und Sahne|4,00
+77|Tiramisu||5,00
+78|Muhallebi|türkischer Nachtisch, Milch-Sahne-Creme (enthält Eigelb)|4,00
+79|Hausgemachtes Soufflé|mit Eis und Sahne|8,90
+# Cocktail-Angebot
+|Cocktail nach Wahl 0,4 l|mittwochs ab 18 Uhr (außer an Feiertagen), Freitag und Samstag 22–23 Uhr|6,90

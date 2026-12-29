@@ -1,0 +1,152 @@
+seite 2026-02-26
+# Vorspeisen
+01|Zaziki|mit Brötchen|4,50
+02|Knoblauchcreme|mit Brötchen|4,50
+03|Schafskäse gebacken|dazu Tomaten und Zwiebeln|6,90
+04|Bruschetta|geröstete Baguettescheiben mit Knoblauch und frischen Tomaten|5,90
+05|Mini Frühlingsrollen|gefüllte Blätterteigrollen mit Gemüse, süß-sauer|5,50
+06|Heiße Peperoni|gebacken, mit Brötchen, dazu Knoblauchcreme|5,90
+07|Calamaris (Vorspeise)|mit Brötchen und Knoblauchcreme|7,90
+08|Sigara Böreği|mit Schafskäse gefüllte Blätterteigrollen, dazu Zaziki|6,50
+09|Gebratene frische Auberginen, frische Paprika|mit Zaziki und Brötchen|7,90
+10|Frische Champignons|in der Pfanne gebraten, mit Knoblauchsauce und Brötchen|6,50
+11|Buffalo|Büffelmozzarella, Basilikum, Balsamico und Brötchen|6,50
+# Suppen
+12|Brokkolisuppe|mit Brötchen|5,90
+13|Tomatensuppe|mit Brötchen|5,90
+# Salate (mit Joghurt-Dressing und Brötchen)
+21|Bauernsalat|gemischter Salat mit Peperoni, Schafskäse, Zwiebeln und Mais|10,90
+22|Insalata Capricciosa|gemischter Salat mit Käse, Mais, Schafskäse und Schinken|10,90
+23|Insalata Gyros|gemischter Salat mit Gyros frisch vom Drehspieß und Zwiebeln|13,50
+24|Insalata al Pollo|gemischter Salat mit gegrillten Hähnchenbrustfiletstreifen|13,50
+25|Caprese|gemischter Salat mit Büffelmozzarella, Basilikum, Oliven|11,90
+26|Tonno-Salat|gemischter Salat mit Thunfisch|14,90
+# Beilagen
+30|Pommes frites||4,90
+31|Reis||4,90
+32|Kroketten||4,50
+33|Salzkartoffeln||5,90
+|Beilagenänderung mit Pommes||1,50
+|Beilagenänderung mit Kroketten||1,50
+|Beilagenänderung mit Salzkartoffeln||2,90
+# Saucen
+40|Metaxa-Sahnesauce||4,90
+41|Champignon-Rahmsauce||4,90
+42|Gorgonzolasauce||4,90
+43|Pfeffersauce||4,90
+44|Scharfe Sauce||3,50
+|Ketchup & Mayonnaise||1,00
+# Burger (mit Pommes und Beilagensalat)
+45|Classic-Burger|mit gegrilltem Beef, Tomaten, Gurken, Zwiebeln|12,50
+46|Cheese-Burger|mit gegrilltem Beef, Cheddarkäse, Tomaten, Gurken, Zwiebeln|13,90
+47|Chicken-Burger|paniertes Hähnchenbrustfilet, Tomaten, Gurken, Zwiebeln|13,90
+48|Chili-Cheese-Burger|mit gegrilltem Beef, Cheddarkäse, Jalapeños, Rucola, Tomaten, Gurken, Zwiebeln|14,90
+# Spezialitäten vom Grill (mit gegrillten Tomaten, Peperoni und gemischtem Salat)
+65|Souvlaki|Fleischspieße vom Schwein, Pommes frites, gebratenes Gemüse, Zaziki|15,90
+66|Urfa-Spieß|pikante Hähnchenbrustfiletspieße, Pommes frites, gebratenes Gemüse, Zaziki|15,90
+67|Souzouki|Hacksteaks, Pommes frites, Zaziki|15,90
+68|Bifteki|Hackfleisch, gefüllt mit Schafskäse, Pommes frites und Zaziki|15,90
+69|Leber vom Rind|dünn geschnitten, mit gebratenen Zwiebeln, Pommes frites und Zaziki|14,90
+70|Schweinefiletmedaillons|mit Kräuterbutter, Pommes frites, gebratenem Gemüse und Zaziki|17,90
+71|Lammkoteletts à la Chef|mit Reis, gebratenem Gemüse und Zaziki|19,90
+72|Erbil-Teller|Lammspieße mit Reis, gebratenem Gemüse und Zaziki|19,90
+73|Alanya-Teller|Hähnchenbrustfilet, Reis, gebratenes Gemüse, Zaziki und Kräuterbutter|17,90
+74|Adana-Kebab|Hackfleischspieße, gebratenes Gemüse, Reis und Zaziki|18,90
+76|Istanbul-Teller|Adanaspieß, Lammkotelett, Hähnchenbrustfilet, Reis, gebratenes Gemüse, Zaziki|22,90
+77|Pascha-Teller|Adanaspieß, Hähnchenbrustspieß, Lammspieß, Reis, gebratenes Gemüse, Zaziki|22,90
+78|Peking-Teller|mit knuspriger Ente, Reis, Süß-sauer-Soße und gemischtem Salat|22,90
+# Gyrosgerichte (hausgemacht, frisch vom Drehspieß, mit Beilagensalat)
+85|Gyros-Teller|hausgewürzt, Grillpeperoni, Grilltomate, Pommes frites, Zaziki und gemischter Salat|14,50
+86|Athen-Teller|Gyros, Souzouki, Souvlaki, Reis, Grillpeperoni, Grilltomate, Zaziki und gemischter Salat|18,90
+87|Ouzo-Teller|Gyros, Souzouki, Leber, Schweinefiletmedaillons, Reis, Grilltomate, Grillpeperoni, Zaziki und gemischter Salat|20,90
+88|Leonidas-Teller|Gyros, Lammkotelett, Souzouki, Leber, Reis, Grilltomate, Grillpeperoni, Zaziki und gemischter Salat|19,90
+89|Herkules-Teller|Gyros, Bifteki, Souvlaki, Reis, Grilltomate, Grillpeperoni, Zaziki und gemischter Salat|19,90
+90|Alibaba-Teller|nach Art des Hauses|26,90
+# Steaks vom Grill (mit Pommes frites, Grilltomate, Grillpeperoni und gemischtem Salat)
+101|Argentinisches Rumpsteak mit Kräuterbutter|gebratene Champignons, Zwiebeln, Paprika und Zaziki|30,90
+102|Argentinisches Rumpsteak mit Champignon-Knoblauchsauce||30,90
+103|Argentinisches Rumpsteak mit Gorgonzola-Sahnesauce||30,90
+104|Argentinisches Rumpsteak mit grüner Pfeffersauce||30,90
+105|Argentinisches Rumpsteak mit Metaxa-Sahnesauce||30,90
+# Fischspezialitäten
+115|Calamaris|mit hausgemachter Knoblauchcreme, Salzkartoffeln und gemischtem Salat|18,90
+117|Lachsfilet vom Grill|mit Zitrone, Knoblauchcreme, Salzkartoffeln und gemischtem Salat|21,90
+# Spezialitäten mit Sauce (mit Pommes frites und gemischtem Salat)
+125|Schweinefiletmedaillons mit Pfeffersauce||18,90
+126|Schweinefiletmedaillons mit Gorgonzolasauce||18,90
+127|Schweinefiletmedaillons mit Metaxasauce||18,90
+128|Champignonschnitzel|paniertes Schweineschnitzel|16,50
+129|Schnitzel „Wiener Art“|paniertes Schnitzel, Zitrone|16,50
+130|Hähnchen-Schnitzel|paniertes Hähnchenschnitzel, Champignonsauce|16,50
+# Fleischplatte für 2 Personen
+150|Alibaba-Platte|nach Art des Hauses|59,90
+# Überbackene Gerichte
+151|Gyros-Spezial|mit Metaxa-Sahnesauce und Käse überbacken, dazu Pommes frites und gemischter Salat|15,50
+152|Gyros-Schafskäse|mit Metaxa-Sahnesauce und Schafskäse überbacken, dazu Pommes frites und gemischter Salat|16,50
+153|Gyros-Auflauf|mit Sahnesauce und Käse überbacken, dazu Pommes frites und gemischter Salat|15,50
+154|Brokkoli-Auflauf|mit Sahnesauce und Käse überbacken, dazu gemischter Salat|13,50
+155|Kartoffel-Auflauf|mit Sahnesauce und Käse überbacken, Putenschinken und gemischter Salat|13,50
+156|Hähnchenbrustfilet überbacken|mit Metaxa-Sahnesauce und Käse, Pommes frites und gemischter Salat|17,50
+157|Schweinefiletmedaillons überbacken|mit Metaxa-Sahnesauce und Käse, Pommes frites und gemischter Salat|17,50
+158|Schnitzel à la Hawaii|Schweineschnitzel mit Ananas, Sahne und Käse überbacken, Pommes frites und gemischter Salat|16,50
+159|Vegetarischer Auflauf|Champignons, Zwiebeln, Paprika, Brokkoli, mit Sahnesauce und Käse überbacken, dazu Brötchen|13,50
+# Nudelspezialitäten (mit Brötchen und gemischtem Salat)
+162|Tagliatelle Napoli|mit Tomatensauce|12,90
+163|Tagliatelle Pavo|mit Hühnerbrust, Zwiebeln, Paprika, Tomaten-Sahnesauce|15,90
+164|Tagliatelle Aioli|mit Basilikum, Kirschtomaten, Olivenöl, Zwiebeln, Knoblauch|13,90
+165|Tagliatelle Aioli Scampi|mit Scampi, Kirschtomaten, Zwiebeln, Knoblauch|16,90
+166|Tagliatelle Salmone|mit Lachsfilet in Sahnesauce, Knoblauch, Kirschtomaten|16,90
+167|Makkaroni Metaxa|mit Metaxasauce und Käse überbacken|13,50
+168|Makkaroni Pollo|Sahnesauce, gegrilltes Hühnerbrustfilet, Kirschtomaten, frische Champignons|15,90
+# Steinofen-Pizza (ca. 32 cm)
+180|Pizza Margherita|mit Tomatensauce|10,00
+181|Pizza Salami|mit Tomatensauce|12,50
+182|Pizza Schinken|mit Tomatensauce|12,50
+183|Pizza Funghi|mit Tomatensauce und Champignons|12,50
+184|Pizza Tonno|mit Thunfisch|12,50
+185|Pizza Gyros|mit Tomatensauce und Zwiebeln|13,90
+186|Pizza Buffalo|mit Tomatensauce, Büffelmozzarella und Kirschtomaten|13,90
+187|Pizza Mista|mit Salami, Schinken und Champignons|13,50
+188|Pizza Inferno|mit Salami und milden Peperoni|13,50
+189|Pizza Pavo|mit Hühnerbruststreifen, Paprika, Zwiebeln und Peperoni|13,90
+# Pide
+190|Pide Gyros||14,50
+191|Pide Thunfisch||13,50
+192|Pide Buffalo||14,00
+193|Pide Salami||13,50
+# Für unsere kleinen Gäste
+195|Micky Maus|Gyros und Pommes frites|7,00
+196|Nemo-Teller|Fischstäbchen und Pommes frites|7,00
+197|Eiskönigin|Chicken Nuggets und Pommes frites|7,00
+# Bier
+215|Bitburger vom Fass 0,3 l||3,50
+217|Alster / Radler 0,3 l||3,50
+219|Erdinger Hefeweizen hell 0,5 l||5,60
+220|Erdinger Hefeweizen dunkel 0,5 l||5,60
+221|Erdinger Hefeweizen alkoholfrei 0,5 l||5,60
+222|Köstritzer Schwarzbier 0,33 l||3,50
+223|Bitburger alkoholfrei 0,33 l||3,50
+224|Vita Malz 0,33 l||3,50
+# Alkoholfreie Getränke
+230|Gerolsteiner Mineralwasser medium 0,25 l||3,50
+231|Coca-Cola 0,3 l||3,50
+232|Coca-Cola Zero 0,3 l||3,50
+233|Fanta 0,3 l||3,50
+234|Sprite 0,3 l||3,50
+235|Spezi 0,3 l|Fanta-Cola-Mix|3,50
+236|Schweppes Bitter Lemon 0,3 l||3,80
+237|Schweppes Ginger Ale 0,3 l||3,80
+238|Apfelschorle 0,3 l||3,80
+239|Auricher Apfelsaft 0,3 l||3,80
+240|Auricher Orangensaft 0,3 l||3,80
+241|Auricher Kirschsaft 0,3 l||3,80
+242|Auricher Bananensaft 0,3 l||3,80
+243|Auricher KiBa 0,3 l|Kirsch-Bananensaft|3,80
+# Heiße Getränke
+250|Espresso||2,50
+251|Cappuccino||3,50
+252|Milchkaffee||3,50
+253|Latte Macchiato||3,50
+254|Tasse Kaffee||3,00
+255|Glas schwarzer Tee||3,00
+256|Glas Pfefferminztee||3,00

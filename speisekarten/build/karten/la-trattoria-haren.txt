@@ -1,0 +1,79 @@
+seite 2026-02-27
+# Antipasti – Vorspeisen
+1|Parmaschinken|mit Brot und Butter|12,50
+2|6 Weinbergschnecken mit Gorgonzola-Sahnesoße||9,00
+3|6 Weinbergschnecken mit Brot und Kräuterbutter||9,00
+4|Carpaccio|rohe Filetscheiben|13,50
+5|Insalata Caprese|mit Tomaten und Mozzarella|10,00
+6|Pizzabrot|mit Knoblauchsoße|7,00
+# Insalate – Salate
+11|Insalata Mista|gemischter Salat|7,50
+12|Insalata Exotica|grüner Salat, Tomaten, Gurken, Scampi, Lachs, Fetakäse, Rucola|16,50
+13|Insalata Sicilia|grüner Salat, Tomaten, Gurken, Ei, Oliven, Artischocken, Zwiebeln, Formvorderschinken, Peperoni, Mozzarella|11,50
+14|Insalata Fantasia|grüner Salat, Gurken, Tomaten, Ei, Thunfisch, Zwiebeln, Artischocken, Fetakäse|11,50
+15|Insalata Marco Polo|gemischter Salat, Ei, Oliven, Mozzarella, frische Paprika, Hähnchenstreifen|12,00
+# Für kleine Gäste
+16|Kleine Portion Linguini|mit Tomaten- oder Bolognesesoße|7,00
+17|Kleine Pizza Salami||7,00
+# Pesce – Fischgerichte
+19|Scampi al Pepe|Scampi ohne Schale in Pfeffer-Sahnesoße, mit Salat und Bratkartoffeln oder Pommes|25,00
+20|Scampi alla Panna|mit Sahne-Knoblauchsoße, mit Salat und Bratkartoffeln oder Pommes|25,00
+21|Scampi|mit Knoblauch, Weißweinsauce, frischen Tomaten, Rucola, mit Salat und Bratkartoffeln oder Pommes|25,00
+22|Lachsfilet|mit Pfeffer-Sahnesoße, mit Salat und Bratkartoffeln oder Pommes|25,00
+# Pizza
+23|Pizza Margherita|mit Tomatensoße und Käse|8,00
+24|Pizza Salame|mit Tomatensoße, Salami und Käse|9,00
+25|Pizza Prosciutto|mit Tomatensoße, Formvorderschinken und Käse|9,00
+26|Pizza Funghi|mit Tomatensoße, frischen Champignons und Käse|9,00
+27|Pizza Spinaci|mit Tomatensoße, Spinat, Knoblauch und Käse|9,00
+29|Pizza Napoli|mit Tomatensoße, Salami, Formvorderschinken und Käse|9,50
+30|Pizza Prosciutto Funghi|mit Tomatensoße, Formvorderschinken, frischen Champignons und Käse|9,50
+31|Pizza Salame Funghi|mit Tomatensoße, Salami, frischen Champignons und Käse|9,50
+32|Pizza Hawaii|mit Tomatensoße, Formvorderschinken, Ananas und Käse|9,50
+33|Pizza Inferno|mit Tomatensoße, Salami, Zwiebeln, Oliven, Peperoni, Sardellen, Käse, scharf|10,50
+34|Pizza Calzone|mit Tomatensoße, Formvorderschinken, frischen Champignons, Salami, Peperoni und Käse, dazu selbstgemachte grüne Soße|12,50
+35|Pizza Primavera|mit Tomatensoße, Formvorderschinken, Salami, Zwiebeln, Mais, frischer Paprika, Käse|10,50
+36|Pizza Rustica|mit Tomatensoße, Formvorderschinken, Salami, frischen Champignons, Käse|10,00
+37|Pizza Capricciosa|mit Tomatensoße, Formvorderschinken, frischen Champignons, Salami, Artischocke, Oliven, Käse|10,50
+38|Pizza Tonno|mit Tomatensoße, Thunfisch und Käse|10,00
+39|Pizza Marco Polo|mit Tomatensoße, Formvorderschinken, Salami, frischen Champignons, Ei, Peperoni, Zwiebeln und Käse|11,50
+40|Pizza della Casa|mit Tomatensoße, Käse, scharfer Salami, Rucola, Burrata|15,50
+41|Pizza Dali|mit Tomatensoße, Mozzarella, Parmaschinken, Rucola, Parmesan|11,50
+42|Pizza Pollo|mit Tomatensoße, Rucola, Hähnchenstreifen, Parmesan, Mozzarella|11,50
+43|Pizza Contadina|mit Tomatensoße, Scampi, Fetakäse, Rucola, Käse|13,00
+44|Pizza Bianca|mit Mascarpone, Käse, Rucola, Lachsstreifen, Spinat und Fetakäse|13,00
+45|Pizza Vegetariana|mit Tomatensoße, Zucchini, Fetakäse, frischer Paprika, Brokkoli und Käse|11,00
+# Pasta – Teigwaren
+46|Linguini Carbonara|breite Spaghetti mit Parmaschinken und Ei|10,00
+47|Linguini Aglio Olio Peperoncini|breite Spaghetti mit Fetakäse, Knoblauch, frischen Tomaten, Olivenöl und scharfen Peperoni|11,50
+48|Linguini della Casa|breite Spaghetti mit Knoblauch, Olivenöl, scharfen Peperoni, getrockneten Tomaten, Burrata, Walnuss|15,50
+49|Tagliatelle mit Lachs-Sahnesoße|Bandnudeln|12,00
+50|Tagliatelle mit Scampi|Bandnudeln mit frischen Tomaten, Rucola und Knoblauch|12,00
+51|Tortellini mit Formvorderschinken und Sahnesoße||10,50
+52|Penne Vegetarisch|mit frischen Tomaten, Rucola, Fetakäse und Zucchini|11,00
+53|Penne Pollo|mit Hähnchen-Sahnesoße|11,00
+# Pasta al Forno – im Ofen überbacken
+54|Lasagne al Forno|gefüllte breite Nudeln mit Fleischsoße, Sahne, Käse|12,00
+55|Tris di Paste|Lasagne, Rigatoni und Tortellini mit Käse und Fleischsahnesoße|12,00
+56|Tortellini mit Brokkoli|in Formvorderschinken, Sahnesoße, Käse|12,00
+57|Tortellini mit Spinat|in Gorgonzola-Sahnesoße und Käse|12,00
+58|Tortellini mit Thunfisch|Formvorderschinken, Sahnesoße, Käse|12,00
+59|Penne Pizzahut|Federnudeln mit Spinat, frischen Champignons, Tomatensahnesoße, mit Pizzateig und Käse zugedeckt|13,00
+# Schweinefiletmedaillons
+60|Scaloppine Gorgonzola|Filetmedaillon in Gorgonzola-Sahnesoße, mit Salat und Bratkartoffeln oder Pommes|19,50
+61|Scaloppine al Pepe|Filetmedaillon mit Sahnesoße und grünem Pfeffer, mit Salat und Bratkartoffeln oder Pommes|19,50
+62|Scaloppine Hawaii|Filetmedaillon mit Formvorderschinken, Käse, Ananas und Sahnesoße, mit Salat und Bratkartoffeln oder Pommes|19,50
+63|Scaloppine ai Funghi|Filetmedaillon mit frischen Champignons und Sahnesoße, mit Salat und Bratkartoffeln oder Pommes|19,50
+64|Scaloppine alla Valdostana|Filetmedaillon mit Sahne, Formvorderschinken und Käse überbacken, mit Salat und Bratkartoffeln oder Pommes|19,50
+65|Scaloppine Capri|Filetmedaillon mit frischen Tomatenscheiben, Mozzarella und Rucola, mit Salat und Bratkartoffeln oder Pommes|20,50
+# Rumpsteak (argentinisches Rind)
+67|Bistecca della Casa|Rumpsteak mit Rucola, frischen Tomaten und Parmesan, mit Salat und Bratkartoffeln oder Pommes|26,50
+68|Bistecca ai Funghi|Rumpsteak mit frischen Champignons und Sahnesoße, mit Salat und Bratkartoffeln oder Pommes|26,50
+69|Bistecca Fiorentina|Rumpsteak mit Zucchinisahnesoße, Honig, Balsamicocreme und scharfen Peperoni, mit Salat und Bratkartoffeln oder Pommes|26,50
+70|Bistecca al Pepe|Rumpsteak mit Sahnesoße und grünem Pfeffer, mit Salat und Bratkartoffeln oder Pommes|26,50
+# Filetsteaks (argentinisches Rind)
+71|Filetto alla Griglia|Filetsteak mit Kräuterbutter, mit Salat und Bratkartoffeln oder Pommes|30,00
+72|Filetto di Manzo con Funghi|Filetsteak mit frischen Champignons und Sahnesoße, mit Salat und Bratkartoffeln oder Pommes|32,00
+73|Filetto al Pepe|Filetsteak mit Sahnesoße und grünem Pfeffer, mit Salat und Bratkartoffeln oder Pommes|32,00
+74|Filetto Veneziana|Filetsteak mit Zwiebeln, frischen Champignons und Parmaschinken, mit Salat und Bratkartoffeln oder Pommes|32,00
+75|Filetto dello Chef|Filetsteak mit Scampi, frischem Knoblauch und Cognac-Sahnesoße, mit Salat und Bratkartoffeln oder Pommes|36,00

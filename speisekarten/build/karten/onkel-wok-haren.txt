@@ -1,0 +1,194 @@
+seite 2026-02-27
+# Vorspeisen
+1|Pekingsuppe|süß-sauer-scharf|3,00
+2|Wantan-Suppe||3,50
+2a|Gemüsesuppe|mit Glasnudeln und Gemüse|3,00
+2b|Hühnersuppe|mit Glasnudeln, Hühnerfleisch und Gemüse|3,00
+3a|Thai-Suppe mit Kokosmilch und Garnelen|scharf, mit Champignons, Zitronengras, Gemüse|5,00
+3b|Thai-Suppe mit Kokosmilch und Hühnerfleisch|scharf, mit Champignons, Zitronengras, Gemüse|4,50
+4a|Thai-Suppe mit Garnelen|scharf, mit Champignons, Zitronengras, Gemüse|5,00
+4b|Thai-Suppe mit Hühnerfleisch|scharf, mit Champignons, Zitronengras, Gemüse|4,50
+5|Minifrühlingsrollen (10 Stück)||3,50
+6|Vietnamesische Frühlingsrollen (3 Stück)||4,50
+7|Gemischter Salat||4,00
+8|Gemischter Salat mit Hühnerbrustfilet||5,00
+9|Krabbenchips||2,00
+9a|Gebackene Wantan (7 Stück)||4,50
+9b|Gebackene Garnelen (5 Stück)||4,50
+9c|Panierte Hühnerbrustfilets (2 Stück)||5,00
+# Gebratene Nudeln
+10|Gebratene Nudeln mit Gemüse|mit Ei und frischem Gemüse|7,00
+11|Gebratene Nudeln mit gebratenem Hühnerfleisch|mit Ei und frischem Gemüse|8,00
+12|Gebratene Nudeln mit paniertem Hühnerbrustfilet|mit Ei und frischem Gemüse|9,00
+13|Gebratene Nudeln mit knuspriger Hähnchenkeule|mit Ei und frischem Gemüse|10,00
+14|Gebratene Nudeln mit krosser Ente|mit Ei und frischem Gemüse|11,00
+15|Gebratene Nudeln mit Großgarnelen|mit Ei und frischem Gemüse|11,00
+16|Gebratene Nudeln mit Rindfleisch|mit Ei und frischem Gemüse|9,00
+17|Gebratene Nudeln mit knusprigen Garnelen|mit Ei und frischem Gemüse|11,00
+# Gebratener Reis
+20|Gebratener Reis mit Gemüse|mit Ei und frischem Gemüse|7,00
+21|Gebratener Reis mit gebratenem Hühnerfleisch|mit Ei und frischem Gemüse|8,00
+22|Gebratener Reis mit paniertem Hühnerbrustfilet|mit Ei und frischem Gemüse|9,00
+23|Gebratener Reis mit knuspriger Hähnchenkeule|mit Ei und frischem Gemüse|10,00
+24|Gebratener Reis mit krosser Ente|mit Ei und frischem Gemüse|11,00
+25|Gebratener Reis mit Großgarnelen|mit Ei und frischem Gemüse|11,00
+26|Gebratener Reis mit Rindfleisch|mit Ei und frischem Gemüse|9,00
+27|Gebratener Reis mit knusprigen Garnelen|mit Ei und frischem Gemüse|11,00
+# Süß-Sauer mit Reis
+30|Süß-Sauer mit Gemüse|mit Ananas, Bambus, Karotten, Paprika, dazu Reis|8,00
+30a|Süß-Sauer mit Gemüse und Tofu|mit Ananas, Bambus, Karotten, Paprika, dazu Reis|8,50
+31|Süß-Sauer mit gebratenem Hühnerfleisch|mit Ananas, Bambus, Karotten, Paprika, dazu Reis|9,00
+32|Süß-Sauer mit paniertem Hühnerbrustfilet|mit Ananas, Bambus, Karotten, Paprika, dazu Reis|9,00
+33|Süß-Sauer mit knuspriger Hähnchenkeule|mit Ananas, Bambus, Karotten, Paprika, dazu Reis|10,00
+34|Süß-Sauer mit krosser Ente|mit Ananas, Bambus, Karotten, Paprika, dazu Reis|11,00
+37|Süß-Sauer mit knusprigen Garnelen|mit Ananas, Bambus, Karotten, Paprika, dazu Reis|11,00
+38|Süß-Sauer mit gebackenen Schweinebällchen|mit Ananas, Bambus, Karotten, Paprika, dazu Reis|9,00
+# Pikante Sauce mit Reis
+50|Pikante Sauce mit Gemüse|mit frischem gebratenem Gemüse und Austernsauce, dazu Reis|8,00
+50a|Pikante Sauce mit Gemüse und Tofu|mit frischem gebratenem Gemüse und Austernsauce, dazu Reis|8,50
+51|Pikante Sauce mit gebratenem Hühnerfleisch|mit frischem gebratenem Gemüse und Austernsauce, dazu Reis|9,00
+52|Pikante Sauce mit paniertem Hühnerbrustfilet|mit frischem gebratenem Gemüse und Austernsauce, dazu Reis|9,00
+53|Pikante Sauce mit knuspriger Hähnchenkeule|mit frischem gebratenem Gemüse und Austernsauce, dazu Reis|10,00
+54|Pikante Sauce mit krosser Ente|mit frischem gebratenem Gemüse und Austernsauce, dazu Reis|11,00
+55|Pikante Sauce mit Großgarnelen|mit frischem gebratenem Gemüse und Austernsauce, dazu Reis|11,00
+56|Pikante Sauce mit Rindfleisch|mit frischem gebratenem Gemüse und Austernsauce, dazu Reis|10,00
+57|Pikante Sauce mit knusprigen Garnelen|mit frischem gebratenem Gemüse und Austernsauce, dazu Reis|11,00
+58|Pikante Sauce mit gebackenen Schweinebällchen|mit frischem gebratenem Gemüse und Austernsauce, dazu Reis|9,00
+59|Pikante Sauce mit Schweinefleisch|mit frischem gebratenem Gemüse und Austernsauce, dazu Reis|9,00
+# Thai-Curry mit Reis
+60|Thai-Curry mit Gemüse|mit Kokosmilch und frischem Gemüse, dazu Reis|8,00
+60a|Thai-Curry mit Gemüse und Tofu|mit Kokosmilch und frischem Gemüse, dazu Reis|8,50
+61|Thai-Curry mit gebratenem Hühnerfleisch|mit Kokosmilch und frischem Gemüse, dazu Reis|9,00
+62|Thai-Curry mit paniertem Hühnerbrustfilet|mit Kokosmilch und frischem Gemüse, dazu Reis|9,00
+63|Thai-Curry mit knuspriger Hähnchenkeule|mit Kokosmilch und frischem Gemüse, dazu Reis|10,00
+64|Thai-Curry mit krosser Ente|mit Kokosmilch und frischem Gemüse, dazu Reis|11,00
+65|Thai-Curry mit Großgarnelen|mit Kokosmilch und frischem Gemüse, dazu Reis|11,00
+66|Thai-Curry mit Rindfleisch|mit Kokosmilch und frischem Gemüse, dazu Reis|10,00
+67|Thai-Curry mit knusprigen Garnelen|mit Kokosmilch und frischem Gemüse, dazu Reis|11,00
+68|Thai-Curry mit gebackenen Schweinebällchen|mit Kokosmilch und frischem Gemüse, dazu Reis|9,00
+69|Thai-Curry mit Schweinefleisch|mit Kokosmilch und frischem Gemüse, dazu Reis|9,00
+# Gelbes Curry mit Reis
+70|Gelbes Curry mit Gemüse|mit Kokosmilch und frischem Gemüse, dazu Reis|8,00
+70a|Gelbes Curry mit Gemüse und Tofu|mit Kokosmilch und frischem Gemüse, dazu Reis|8,50
+71|Gelbes Curry mit gebratenem Hühnerfleisch|mit Kokosmilch und frischem Gemüse, dazu Reis|9,00
+72|Gelbes Curry mit paniertem Hühnerbrustfilet|mit Kokosmilch und frischem Gemüse, dazu Reis|9,00
+73|Gelbes Curry mit knuspriger Hähnchenkeule|mit Kokosmilch und frischem Gemüse, dazu Reis|10,00
+74|Gelbes Curry mit krosser Ente|mit Kokosmilch und frischem Gemüse, dazu Reis|11,00
+75|Gelbes Curry mit Großgarnelen|mit Kokosmilch und frischem Gemüse, dazu Reis|11,00
+76|Gelbes Curry mit Rindfleisch|mit Kokosmilch und frischem Gemüse, dazu Reis|10,00
+77|Gelbes Curry mit knusprigen Garnelen|mit Kokosmilch und frischem Gemüse, dazu Reis|11,00
+78|Gelbes Curry mit gebackenen Schweinebällchen|mit Kokosmilch und frischem Gemüse, dazu Reis|9,00
+79|Gelbes Curry mit Schweinefleisch|mit Kokosmilch und frischem Gemüse, dazu Reis|9,00
+# Erdnuss-Sauce mit Reis
+80|Erdnuss-Sauce mit Gemüse|mit Kokosmilch und frischem Gemüse, dazu Reis|8,00
+80a|Erdnuss-Sauce mit Gemüse und Tofu|mit Kokosmilch und frischem Gemüse, dazu Reis|8,50
+81|Erdnuss-Sauce mit gebratenem Hühnerfleisch|mit Kokosmilch und frischem Gemüse, dazu Reis|9,00
+82|Erdnuss-Sauce mit paniertem Hühnerbrustfilet|mit Kokosmilch und frischem Gemüse, dazu Reis|9,00
+83|Erdnuss-Sauce mit knuspriger Hähnchenkeule|mit Kokosmilch und frischem Gemüse, dazu Reis|10,00
+84|Erdnuss-Sauce mit krosser Ente|mit Kokosmilch und frischem Gemüse, dazu Reis|11,00
+85|Erdnuss-Sauce mit Großgarnelen|mit Kokosmilch und frischem Gemüse, dazu Reis|11,00
+86|Erdnuss-Sauce mit Rindfleisch|mit Kokosmilch und frischem Gemüse, dazu Reis|10,00
+87|Erdnuss-Sauce mit knusprigen Garnelen|mit Kokosmilch und frischem Gemüse, dazu Reis|11,00
+88|Erdnuss-Sauce mit gebackenen Schweinebällchen|mit Kokosmilch und frischem Gemüse, dazu Reis|9,00
+89|Erdnuss-Sauce mit Schweinefleisch|mit Kokosmilch und frischem Gemüse, dazu Reis|9,00
+# Scharfe Sauce mit Knoblauch und Reis
+90|Scharfe Knoblauchsauce mit Gemüse|mit frischem gebratenem Gemüse und Hoisinsauce, dazu Reis|8,00
+90a|Scharfe Knoblauchsauce mit Gemüse und Tofu|mit frischem gebratenem Gemüse und Hoisinsauce, dazu Reis|8,50
+91|Scharfe Knoblauchsauce mit gebratenem Hühnerfleisch|mit frischem gebratenem Gemüse und Hoisinsauce, dazu Reis|9,00
+92|Scharfe Knoblauchsauce mit paniertem Hühnerbrustfilet|mit frischem gebratenem Gemüse und Hoisinsauce, dazu Reis|9,00
+93|Scharfe Knoblauchsauce mit knuspriger Hähnchenkeule|mit frischem gebratenem Gemüse und Hoisinsauce, dazu Reis|10,00
+94|Scharfe Knoblauchsauce mit krosser Ente|mit frischem gebratenem Gemüse und Hoisinsauce, dazu Reis|11,00
+95|Scharfe Knoblauchsauce mit Großgarnelen|mit frischem gebratenem Gemüse und Hoisinsauce, dazu Reis|11,00
+96|Scharfe Knoblauchsauce mit Rindfleisch|mit frischem gebratenem Gemüse und Hoisinsauce, dazu Reis|10,00
+97|Scharfe Knoblauchsauce mit knusprigen Garnelen|mit frischem gebratenem Gemüse und Hoisinsauce, dazu Reis|11,00
+98|Scharfe Knoblauchsauce mit gebackenen Schweinebällchen|mit frischem gebratenem Gemüse und Hoisinsauce, dazu Reis|9,00
+99|Scharfe Knoblauchsauce mit Schweinefleisch|mit frischem gebratenem Gemüse und Hoisinsauce, dazu Reis|9,00
+# Mango-Sauce mit Reis
+100|Mango-Sauce mit Gemüse|mit Kokosmilch und frischem gebratenem Gemüse, dazu Reis|8,00
+100a|Mango-Sauce mit Gemüse und Tofu|mit Kokosmilch und frischem gebratenem Gemüse, dazu Reis|8,50
+101|Mango-Sauce mit gebratenem Hühnerfleisch|mit Kokosmilch und frischem gebratenem Gemüse, dazu Reis|9,00
+102|Mango-Sauce mit paniertem Hühnerbrustfilet|mit Kokosmilch und frischem gebratenem Gemüse, dazu Reis|9,00
+103|Mango-Sauce mit knuspriger Hähnchenkeule|mit Kokosmilch und frischem gebratenem Gemüse, dazu Reis|10,00
+104|Mango-Sauce mit krosser Ente|mit Kokosmilch und frischem gebratenem Gemüse, dazu Reis|11,00
+105|Mango-Sauce mit Großgarnelen|mit Kokosmilch und frischem gebratenem Gemüse, dazu Reis|11,00
+106|Mango-Sauce mit Rindfleisch|mit Kokosmilch und frischem gebratenem Gemüse, dazu Reis|10,00
+107|Mango-Sauce mit knusprigen Garnelen|mit Kokosmilch und frischem gebratenem Gemüse, dazu Reis|11,00
+108|Mango-Sauce mit gebackenen Schweinebällchen|mit Kokosmilch und frischem gebratenem Gemüse, dazu Reis|9,00
+109|Mango-Sauce mit Schweinefleisch|mit Kokosmilch und frischem gebratenem Gemüse, dazu Reis|9,00
+# Gebratene Reisbandnudeln (vietnamesisch)
+A1|Pho Xao Dau o. Rau mit Gemüse|mit frischem Gemüse|9,00
+A1a|Pho Xao Dau o. Rau mit Gemüse und Tofu|mit frischem Gemüse|9,50
+A2|Pho Xao Ga mit Hühnerfleisch|mit frischem Gemüse|10,00
+A3|Pho Xao Bo mit Rindfleisch|mit frischem Gemüse|10,00
+A4|Pho Xao Ga Gion mit gebackener Hühnerbrust|mit frischem Gemüse|10,00
+A5|Pho Xao Ga Dui mit knuspriger Hähnchenkeule|mit frischem Gemüse|11,00
+A6|Pho Xao Vit Gion mit knuspriger Ente|mit frischem Gemüse|11,50
+A7|Pho Xao Tom mit Großgarnelen|mit frischem Gemüse|11,50
+A8|Pho Xao Tom Gion mit knusprigen Garnelen|mit frischem Gemüse|11,50
+# Wok-Spezialitäten
+C5|Wok in pikanter Sauce (Chop-Suey)|Rindfleisch, Hühnerfleisch und Garnelen mit frischem Gemüse und Reis|11,00
+C6|Wok in Thai-Curry-Sauce|Rindfleisch, Hühnerfleisch und Garnelen mit frischem Gemüse und Reis|11,00
+C7|Wok in gelber Curry-Sauce|Rindfleisch, Hühnerfleisch und Garnelen mit frischem Gemüse und Reis|11,00
+C8|Wok in Erdnuss-Sauce|Rindfleisch, Hühnerfleisch und Garnelen mit frischem Gemüse und Reis|11,00
+C9|Wok in scharfer Sauce mit Knoblauch (Hoisin)|Rindfleisch, Hühnerfleisch und Garnelen mit frischem Gemüse und Reis|11,00
+C10|Wok in Mango-Sauce|Rindfleisch, Hühnerfleisch und Garnelen mit frischem Gemüse und Reis|11,00
+# Sushi Nigiri (1 Stück)
+202|Nigiri Avocado||1,90
+205|Nigiri Sake|mit Lachs|2,60
+207|Nigiri Ebi|mit Scampi|2,60
+209|Nigiri Surimi|mit Krebsfleischimitat|2,60
+# Sushi Nori Maki (8 Röllchen)
+210|Kappa Maki|mit Gurke|3,50
+211|Avocado Maki||3,50
+212|Sake Maki|mit Lachs|4,50
+214|Shinko Maki|mit Rettich|3,50
+215|Kampyo Maki|mit Kürbis|3,50
+216|Tekka Maki|mit Thunfisch|5,00
+217|Kani Maki|mit Krebsfleisch|3,50
+218|Paprika Maki||3,50
+218a|Garnelen Maki||4,50
+# Sushi Inside Out Maki (8 Röllchen)
+219|Horenso Gomaae Maki|mit Garnelen, Avocado und Sesam|8,00
+220|Avocado Philadelphia|mit Frischkäse, Avocado und Sesam|6,50
+221|Kappa Philadelphia|mit Frischkäse, Gurke und Sesam|6,50
+222|Salmon Philadelphia|mit Frischkäse, Lachs, Gurke und Sesam|7,50
+222a|Lachs Philadelphia|mit Frischkäse, gebratenem Lachs, Gurke und Sesam|8,50
+223|Alaska mit Sesam|mit Lachs, Avocado|7,50
+223a|Lachs Alaska|mit gebratenem Lachs, Avocado und Sesam|8,50
+224|Alaska mit Fischrogen|mit Lachs, Avocado|8,00
+225|California mit Sesam|mit Surimi, Avocado|7,00
+226|California mit Fischrogen|mit Surimi, Avocado|8,00
+227|Garnelen mit Sesam|mit Avocado|7,00
+228|Garnelen mit Fischrogen|mit Avocado|8,00
+229|Alaska in Avocado|mit Lachs, Avocado, außen Avocado|9,00
+230|California in Avocado|mit Surimi, Avocado, außen Avocado|9,00
+231|Garnelen in Avocado|mit Avocado, außen Avocado|9,00
+# Happy Roll (8 Röllchen)
+232|Happy Roll Alaska, gebacken|mit Lachs, Avocado, Gurke|9,00
+233|Happy Roll California, gebacken|mit Surimi, Avocado, Gurke|9,00
+234a|Happy Roll Garnelen, gebacken|mit Garnelen, Avocado, Gurke|9,00
+235|Happy Roll Chicken, gebacken|mit Hähnchen, Frischkäse, Gurke|9,00
+236|Happy Roll Chicken mit Sesam|mit Hähnchen, Gurke, Frischkäse|7,50
+237|Happy Roll Ente mit Gurke|mit Ente, Gurke, Frischkäse, außen Sesam|9,00
+238|Happy Roll Ente mit Avocado|mit Ente und Avocado, außen Sesam|9,00
+# Sushi-Menüs
+M01|Menü 1 Maki (vegetarisch)|24 Röllchen: 8 Rettich, 8 Kürbis, 8 Gurke|10,50
+M02|Menü 2 (vegetarisch)|24 Röllchen: 4 Rettich, 4 Kürbis, 8 Avocado, 8 Gurke|10,50
+M03|Menü 3 (vegetarisch)|24 Röllchen: 8 Gurke, 8 Avocado, 8 Avocado mit Frischkäse|10,50
+M04|Menü 4 Maki|16 Röllchen: 4 Garnelen, 4 Gurke, 4 Lachs, 4 Avocado|9,00
+M05|Menü 5 Maki|24 Röllchen: 8 Lachs, 8 Avocado, 8 Gurke|10,90
+M06|Menü 6 Maki|24 Röllchen: 8 Lachs, 8 Garnelen, 8 Gurke|11,90
+M07|Menü 7 Maki|24 Röllchen: 8 Lachs, 8 Garnelen, 8 Surimi|12,90
+M10|Menü 10 Maki|32 Röllchen: 8 Lachs, 8 Garnelen, 8 Avocado, 8 Gurke|14,90
+M11|Menü 11 Inside Out|24 Röllchen: 8 California, 8 Alaska, 8 Garnelen|19,00
+M12|Menü 12 Maki|24 Röllchen Lachs|12,50
+M13|Menü 13 Inside Out|24 Röllchen Hähnchen mit Gurke, Frischkäse und Sesam|19,00
+M14|Menü 14 Inside Out|24 Röllchen Garnelen mit Avocado und Sesam|20,00
+M15|Menü 15 Nigiri|5 Stück Ebi mit Scampi|11,50
+M16|Menü 16 Nigiri|5 Stück Sake mit Lachs|11,50
+# Mittagsangebot
+|Schüler-Box (klein / groß)|gebratene Nudeln mit paniertem Hühnerbrustfilet und vegetarischer Minifrühlingsrolle|4,50/5,00
+# Nachtisch & Extras
+|Gebackene Banane mit Honig||3,50
+|Aufpreis gebratene Nudeln oder Reis||2,50
+|Extra Sauce||2,50

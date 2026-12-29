@@ -1,0 +1,98 @@
+seite 2026-02-27
+# Pizza (20 cm / 28 cm)
+1|Pizza Margherita|Tomaten, Käse|4,50/6,00
+1a|Pizza Margherita con Salsa di Panna|Käse, Sahnesoße|5,00/7,00
+2|Pizza Salami|Tomaten, Käse, Salami|5,00/7,00
+3|Pizza Prosciutto|Tomaten, Käse, Schinken|5,00/7,00
+4|Pizza Funghi|Tomaten, Käse, Pilze|5,00/7,00
+4a|Pizza Funghi freschi|Tomaten, Käse, frische Champignons|5,50/7,50
+5|Pizza Cipolle|Tomaten, Käse, Zwiebeln|5,00/7,00
+6|Pizza Paprica|Tomaten, Käse, Paprika|5,00/7,00
+7|Pizza Tonno|Tomaten, Käse, Thunfisch|5,50/7,50
+7a|Pizza Tonno e Mais|Tomaten, Käse, Thunfisch, Mais|5,50/8,00
+7b|Pizza Tonno e Piselli|Tomaten, Käse, Thunfisch, Erbsen|5,50/8,00
+8|Pizza Mozzarella|Tomaten, Käse, Mozzarella|5,50/7,50
+8a|Pizza Salmone|Tomaten, Mozzarella, Lachs, Porree|6,00/9,00
+9|Pizza Tonno e Cipolle|Tomaten, Käse, Thunfisch, Zwiebeln|5,50/8,00
+10|Pizza Prosciutto e Funghi|Tomaten, Käse, Schinken, Pilze|5,00/7,50
+11|Pizza Funghi e Salami|Tomaten, Käse, Pilze, Salami|5,00/7,50
+11a|Pizza Rucola|Tomaten, Käse, Rucola, Parmaschinken, Parmesan|6,50/10,50
+12|Pizza Italia|Tomaten, Käse, Paprika, Zwiebeln, Pilze|5,50/8,00
+13|Pizza Calzone (geschlossen)|Tomaten, Käse, Schinken, Pilze, Artischocken, Ei; nur 28 cm|8,50
+14|Pizza Quattro Stagioni|Tomaten, Käse, Schinken, Pilze, Zwiebeln, Salami|6,00/8,50
+15|Pizza Hawaii|Tomaten, Käse, Schinken, Ananas|5,50/8,00
+15a|Pizza Hollandaise|Tomaten, Käse, Schinken, Sauce Hollandaise|5,50/8,50
+16|Pizza Vegetaria|Tomaten, Käse, Paprika, Zwiebeln, Artischocken, Spargel, Pilze|6,00/8,50
+17|Pizza Frutti di Mare|Tomaten, Käse, Meeresfrüchte, Knoblauch, Sardellen|6,00/9,00
+18|Pizza Gamberetti|Tomaten, Käse, Krabben|6,00/9,00
+19|Pizza Sardegna|Tomaten, Käse, Spinat, Oliven, Artischocken, Paprika|6,00/8,50
+19a|Pizza Spinaci e Salmone|Tomaten, Käse, Spinat, Lachs|6,00/9,00
+19b|Pizza Salmone di Feta di Spinaci|Tomaten, Käse, Spinat, Lachs, Feta, Knoblauch|6,50/9,50
+20|Pizza Piccola|Tomaten, Käse, Salami, Pilze, Ei, Schinken, Paprika, Zwiebeln, Artischocken, Peperoni|6,00/9,00
+20a|Pizza Napoli|Tomaten, Käse, Kapern, Sardellen|6,00/9,00
+21|Pizza Mammamia|Tomaten, Käse, Salami, Paprika, Knoblauch, scharfe Peperoni, Pilze|5,50/8,50
+21a|Pizza Signore|Tomaten, Käse, Paprika, Schweinemedaillon; nur 28 cm|9,00
+22|Pizza Quattro Formaggi|Tomaten, 4 Käsesorten|6,00/8,50
+22a|Pizza Primavera|Tomaten, Käse, Brokkoli, Pilze, Gorgonzola|6,00/8,50
+22b|Pizza Broccoli|Tomaten, Käse, Brokkoli, Mais|5,50/8,00
+23|Pizza Bolognese|Tomaten, Käse, Schinken, Fleischsoße|5,50/8,00
+23a|Pizza Calamari|Tomaten, Käse, Tintenfisch; nur 28 cm|9,00
+24|Pizza Mario|Tomaten, Käse, Schinken, Salami, Thunfisch, Paprika|6,00/8,50
+24a|Pizza Estate|Tomaten, Käse, frische Tomaten, Mozzarella, Basilikum|6,00/8,50
+25|Pizza Spaghetti|Tomaten, Käse, Spaghetti|5,50/8,00
+25a|Pizza Stella Marina|Tomaten, Käse, Lachsscheiben, Krabben, Thunfisch|6,00/9,00
+26|Pizza Gyros|Tomaten, Käse, Paprika, Gyros, Zwiebeln|6,00/9,00
+26a|Pizza Gorgonzola|Tomaten, Käse, Gorgonzola|5,50/8,00
+# Nudeln
+27|Spaghetti Napoli|in Tomatensoße|7,00
+27a|Spaghetti Salmone|mit Lachs und Spinat in Sahnesoße|9,00
+28|Spaghetti Bolognese|in Fleischsoße|7,00
+28a|Spaghetti Tonno e Gamberetti|mit Thunfisch und Krabben in Tomaten-Sahnesoße|9,00
+29|Spaghetti Carbonara|mit Speck, Ei, Zwiebeln in Sahnesoße|8,00
+29a|Rigatoni „la Piccola“|mit Schinken, Pilzen, Erbsen, Zwiebeln in Tomaten-Sahnesoße|8,50
+29b|Rigatoni Vegetaria|mit Tomaten, Aubergine, Zucchini und Paprika|9,00
+30|Spaghetti Tonno|mit Thunfisch in Tomaten-Sahnesoße|8,00
+30a|Spaghetti Marinara|mit Meeresfrüchten in Tomaten-Sahnesoße|9,00
+31|Rigatoni al Peperone|mit Paprika in Tomatensoße, scharf|8,00
+31a|Rigatoni con Broccoli e Gorgonzola|mit Brokkoli und Gorgonzola in Sahnesoße|8,50
+32|Tortellini alla Panna|mit Schinken in Sahnesoße|8,00
+32a|Tortellini Bolognese|in Fleischsoße|8,00
+33|Tortellini al Forno|mit Thunfisch in Sahnesoße, mit Käse überbacken|8,50
+34|Lasagne al Forno|mit Schinken oder Gemüse in Fleischsoße, mit Käse überbacken|8,50
+34a|Gnocchi con Broccoli|mit Brokkoli und Gorgonzola in Sahnesoße|8,50
+34b|Gnocchi Gorgonzola|in Sahnesoße|8,00
+34c|Gnocchi con Pollo|mit Brokkoli, Champignons und Hähnchenbrustfilet in Sahnesoße|9,00
+44|Spaghetti con Aglio e Peperoncini|mit Knoblauch, Peperoni, Tomaten in Öl|8,00
+44a|Rigatoni al Forno|mit Schinken, Pilzen in Bolognese-Sahnesoße, mit Käse überbacken|9,00
+45|Cannelloni al Forno|gefüllte Nudeln in Bolognese-Sahnesoße, mit Käse überbacken|8,50
+45a|Rigatoni Quattro Formaggi|mit 4 Käsesorten in Sahnesoße|9,00
+46|Tagliatelle verdi al Forno|grüne Bandnudeln mit Pilzen, Schinken in Bolognese-Sahnesoße, mit Käse überbacken|9,00
+|Aufpreis Hollandaise|zu überbackenen Nudelgerichten|1,00
+# Pfannengerichte
+47|Funghi in Salsa di Panna|Champignons in Sahnesoße mit Knoblauch|8,50
+48|Gyros Padella|Gyrosfleisch mit Brokkoli und Pilzen in Tomatensahnesoße, überbacken|9,50
+# Vorspeisen
+49|Pizzabrot|mit Tomatensoße und Knoblauchöl|5,00
+50|Caprese|Mozzarella mit Tomaten und Basilikum|7,00
+51|Knoblauchsoße mit Brötchen||4,00
+# Suppen
+52|Gulaschsuppe||3,50
+53|Hühnersuppe||3,50
+54|Tomatensuppe||3,50
+# Fisch
+40|Calamari al Sugo|Tintenfisch in pikanter Soße mit Salat und Brot|14,50
+42|Gamberoni alla Griglia|gegrillte Riesengarnelen mit Salat und Brot|23,50
+43|Gamberoni „la Piccola“|Riesengarnelen in Tomatensoße mit Salat und Brot|24,00
+# Salate
+35|Insalata Mista|gemischter Salat mit Zwiebeln|4,50
+35a|Insalata di Pomodori|Tomatensalat mit Zwiebeln|5,00
+36|Insalata al Tonno|gemischter Salat, Thunfisch, Zwiebeln|5,50
+36a|Insalata di Pomodori con Tonno|Tomatensalat mit Thunfisch und Zwiebeln|6,50
+37|Insalata Sardegna|gemischter Salat, Zwiebeln, Weichkäse, Paprika, Ei, Mozzarella|8,00
+37a|Insalata con Pollo|gemischter Salat, Zwiebeln, Paprika, Weichkäse, Hähnchenbrustfilet|9,00
+38|Insalata Piccola|gemischter Salat, Zwiebeln, Paprika, Thunfisch, Spargel, Ei, Oliven, Artischocken, Schinken/Käse gerollt|9,00
+39|Insalata Tonno e Gamberetti|gemischter Salat, Thunfisch, Krabben|8,50
+39a|Insalata Contadina|gemischter Salat, Zwiebeln, Mais, Weichkäse, Ei|8,00
+# Angebote
+|Nudel-Tag am Dienstag|ein Nudelgericht nach Wahl und ein kleiner gemischter Salat, nicht an Feiertagen|7,50
+|Pizza-Tag am Mittwoch|eine Pizza nach Wahl und ein kleiner gemischter Salat, nicht an Feiertagen|7,50

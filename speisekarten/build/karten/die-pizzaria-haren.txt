@@ -1,0 +1,63 @@
+stand 2026-09-01
+seite 2026-09-22
+# Pizza (24 cm / 28 cm)
+1|Pizza Margherita|mit Tomatensauce und Käse|6,50/7,50
+2|Pizza Salami|mit Tomatensauce und Käse|7,50/9,00
+3|Pizza Schinken|mit Tomatensauce und Käse|7,50/9,00
+4|Pizza Thunfisch|Thunfisch, Zwiebeln|7,50/9,00
+5|Pizza Kebab|mit Tomatensauce und Käse|7,50/9,00
+6|Pizza Funghi|mit Tomatensauce und Käse|7,50/9,00
+7|Pizza Vegetarisch|Broccoli, Pilze, Zwiebeln, Paprika, Oliven|8,50/10,50
+8|Pizza Sucuk|mit Tomatensauce und Käse|7,50/9,00
+9|Pizza Hawaii|Schinken, Ananas|8,00/9,50
+10|Pizza Meeresfrüchte|mit Tomatensauce und Käse|8,00/10,00
+11|Pizza Original|Rucola, Schinken, Mozzarella|8,50/10,50
+12|Pizza Spinat|Spinat, Knoblauch|8,00/10,00
+13|Pizza Haren|Kebab, Broccoli, Zwiebeln, Hollandaise|9,00/11,00
+14|Pizza Chef|Sucuk, Kebab, Jalapeños|8,50/10,50
+15|Pizza Scharf|Chilisauce, Salami, Jalapeños, Zwiebeln|8,50/10,50
+15a|Falafel Pizza|Pizza Margherita mit Falafel|8,50/10,50
+|Extra Belag|je Belag|0,50/1,00
+# Kebab & Rollen (klein / groß)
+16|Kebabrolle mit Steakdöner|Steakdöner, Tzatziki, Zwiebeln, Rucolasalat, Rotkraut, Weißkraut, Tomate, Gurke|9,50/11,00
+16a|Kebabrolle|Fleisch vom Drehspieß, Tzatziki, Zwiebeln, Rucolasalat, Rotkraut, Weißkraut, Tomate, Gurke|7,50/9,00
+17|Hähnchenrolle|Hähnchenkebab, Tzatziki, Zwiebeln, Rucolasalat, Rotkraut, Tomate, Gurke|8,00/9,50
+18|Sucukrolle|Sucuk, Tzatziki, Zwiebeln, Rucolasalat, Rotkraut, Tomate, Gurke|8,00/9,50
+19|Thunfischrolle|Thunfisch, Tzatziki, Zwiebeln, Rucolasalat, Rotkraut, Tomate, Gurke|8,00/9,50
+20|Falafelrolle|Falafel, Tzatziki, Zwiebeln, Rucolasalat, Rotkraut, Tomate, Gurke|7,50/9,50
+20a|Vegetarische Rolle|Tzatziki, Zwiebeln, Rucolasalat, Rotkraut, Weißkraut, Tomate, Gurke|7,50/9,00
+|Extra Käse|für Kebab- und Hähnchenrolle|1,00
+# Tellergerichte
+21|Falafel Teller|Falafel, Salat, Pommes, Sauce|11,00
+22|Kebab Teller|Kebabfleisch, Salat, Pommes, Sauce|12,00
+23|Hähnchen Teller|Hähnchenkebab, Salat, Pommes, Sauce|12,00
+# Calzone (28 cm)
+25|Kebab Calzone|Kebabfleisch, Zwiebeln, Paprika, Pilze|11,00
+26|Hähnchen Calzone|Hähnchenkebab, Zwiebeln, Paprika, Pilze|11,00
+27|Thunfisch Calzone|Thunfisch, Zwiebeln, Paprika, Pilze|11,00
+28|Sucuk Calzone|Sucuk, Zwiebeln, Paprika, Pilze|11,00
+29|Vegetarische Calzone|Zwiebeln, Paprika, Pilze, Oliven|11,00
+# Salate
+30|Gemischter Salat|Mischsalat, Tomaten, Gurken, Zwiebeln, Paprika, Mais|7,50
+31|Thunfisch Salat|Mischsalat, Tomaten, Gurken, Zwiebeln, Paprika, Mais, Thunfisch|8,50
+32|Kebab Salat|Mischsalat, Tomaten, Gurken, Zwiebeln, Paprika, Mais, Kebab|8,50
+33|Rucola Salat|Rucolasalat, Tomaten, Gurken, Zwiebeln, Paprika, Mais, Pinienkerne|9,50
+34|Falafel Salat|Falafel, Tomaten, Gurken, Zwiebeln, Paprika, Mais|8,50
+# Snacks
+|Pommes||3,50
+|Wedges||4,50
+|Pizzabrot||3,50
+|Pizzabrot mit Käse überbacken||4,50
+|Thymian-Sesam-Brot|mit Olivenöl|4,50
+|Pommdöner Box|Pommes, Kebab, Sauce|7,50
+|Nuggets mit Pommes|5 Stück|6,50
+|Mozzarella Sticks||6,50
+# Schülerangebot
+|Kleines Gericht für Schüler|Pizza 1 bis 6, 8 und 9, Rolle 16a, 20 und 20a; ohne / mit Getränk nach Wahl|6,00/8,00
+# Extrasauce
+|Mayonnaise oder Ketchup||0,50
+|Extrasauce|Tzatziki, Joghurt, Honig-Senf, Aioli, Knoblauch oder Soja-Joghurt (vegan)|1,50
+# Getränke
+|Coca-Cola, Fanta, Mezzo Mix, Sprite oder Fuze Tea|0,33 l|3,00
+|Wasser|0,25 l|2,50
+|Ayran||2,50
