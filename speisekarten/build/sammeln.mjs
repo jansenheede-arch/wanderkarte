@@ -5,7 +5,7 @@ import { chromium } from 'playwright-core';
 import { execFile } from 'node:child_process'; import { promisify } from 'node:util';
 import dns from 'node:dns/promises'; import fs from 'node:fs/promises'; import os from 'node:os'; import path from 'node:path';
 import { holen, aufbereiten, kurz, MITTE, ARTEN } from './orte.mjs';
-import { gerichte, pdfZeilen, kartenLinks, vergleichen, erlaubt, taugt, anzahl, preise } from './karte.mjs';
+import { gerichte, pdfZeilen, kartenLinks, vergleichen, erlaubt, taugt, anzahl, preise, guete, ocrSieben } from './karte.mjs';
 
 const lauf = promisify(execFile), HEUTE = new Date().toISOString().slice(0, 10), KENNUNG = 'SpeisekartenApp/1.0';
 const TMP = await fs.mkdtemp(path.join(os.tmpdir(), 'karte-')), PARALLEL = 6, FRIST = 170e3, NUR = process.env.NUR && new RegExp(process.env.NUR, 'i');
@@ -16,8 +16,8 @@ let alt = { orte: [] };
 try { const r = process.env.ALTE_DATEN && await fetch(process.env.ALTE_DATEN); alt = r?.ok ? await r.json() : await json('../daten.json'); } catch { console.log('Keine früheren Daten'); }
 const altNach = new Map(alt.orte.map(o => [o.id, o]));
 
-const elemente = await holen();
-let orte = elemente ? aufbereiten(elemente, await json('zusatz.json')) : alt.orte.map(({ karte, problem, ...o }) => o);
+const elemente = await holen(), zusatz = await json('zusatz.json'); // zusatz: Korrekturen je Betrieb (web, art, weg); web "" heißt: Adresse gehört nicht mehr dem Betrieb
+let orte = elemente ? aufbereiten(elemente, zusatz) : alt.orte.map(({ karte, problem, ...o }) => o);
 if (!orte.length) throw new Error('Keine Betriebe gefunden');
 if (NUR) orte = orte.filter(o => NUR.test(o.name));
 
@@ -70,6 +70,8 @@ async function laden(url, typ) {
 let ocrBelegt = Promise.resolve();
 const schlange = fn => { const p = ocrBelegt.then(fn, fn); ocrBelegt = p.catch(() => {}); return p; };
 async function ocr(f) {
+  // Kleine Bilder vergrößern, sonst verliert tesseract Ziffern
+  await lauf('convert', [f + '[0]', '-colorspace', 'Gray', '-resize', '2400x2400<', '-density', '200', f + '.gross.png'], { timeout: 60e3 }).then(() => { f += '.gross.png'; }, () => {});
   // TSV mit Positionen wäre genauer, die Spalten-Erkennung von tesseract (psm 4) genügt hier
   const { stdout } = await schlange(() => lauf('tesseract', [f, '-', '-l', 'deu+nld', '--psm', '4', '-c', 'preserve_interword_spaces=1'], { timeout: 60e3, maxBuffer: 2e7 }));
   return stdout;
@@ -87,7 +89,8 @@ async function pdf(url) {
   // Einmal in Spalten getrennt, einmal in Lesereihenfolge: es zählt, was mehr Gerichte ergibt
   if (PROBE) roh.push({ url, text });
   let g = gerichte(pdfZeilen(text));
-  if (!perBild) { const g2 = gerichte((await lauf('pdftotext', ['-l', '40', f, '-'], { maxBuffer: 2e7 })).stdout.split('\n').map(t => ({ t }))); if (anzahl(g2) > anzahl(g) * 1.4) g = g2; }
+  if (!perBild) { const g2 = gerichte((await lauf('pdftotext', ['-l', '40', f, '-'], { maxBuffer: 2e7 })).stdout.split('\n').map(t => ({ t }))); if (guete(g2) > guete(g) * 1.15) g = g2; }
+  else g = ocrSieben(g);
   return { g, datum, ocr: perBild };
 }
 
@@ -104,9 +107,9 @@ async function lesen(o, startUrl, frist) {
       liste.sort((a, b) => b.w - a.w); const z = liste.shift();
       if (besucht.has(norm(z.url)) || z.w < 4 && funde.length) continue;
       besucht.add(norm(z.url));
-      if (!await darf(z.url)) { gesperrt = true; continue; }
+      if (!await darf(z.url)) { gesperrt = true; if (PROBE) console.log('   · robots', z.url.slice(0, 150)); continue; }
       try {
-        if (z.pdf) { const r = await pdf(z.url); geladen++; if (taugt(r.g)) funde.push({ url: z.url, w: z.w, ...r }); continue; }
+        if (z.pdf) { const r = await pdf(z.url); geladen++; if (taugt(r.g)) funde.push({ url: z.url, w: Math.min(z.w, 20), ...r }); continue; }
         if (z.bild) { bilder.set(z.url, 9); geladen++; continue; }
         const antwort = await seite.goto(z.url, { waitUntil: 'domcontentloaded', timeout: 30e3 });
         if (antwort && antwort.status() >= 400) throw new Error('HTTP ' + antwort.status());
@@ -116,20 +119,26 @@ async function lesen(o, startUrl, frist) {
         for (const rahmen of seite.frames()) {
           const haupt = rahmen === seite.mainFrame(); if (!haupt && /google|facebook|youtube|cookie|consent|recaptcha/.test(rahmen.url())) continue;
           const d = await rahmen.evaluate(auslesen).catch(() => null); if (!d) continue;
+          // Aufgegebene Domains landen oft bei Glücksspiel oder Domainhändlern
+          if (z.w === 99 && haupt && (d.zeilen.map(x => x.t).join(' ').match(/casino|sportwetten|krypto|freispiele|domain (kaufen|for sale)|domein te koop/gi) || []).length > 3) return { funde: [], fehler: 'uebernommen' };
           const g = gerichte(d.zeilen);
           if (PROBE) roh.push({ url: z.url, o: o.id, w: z.w, ...(preise(d.zeilen.map(x => x.t).join(' \n ')).p.length > 2 ? { zeilen: d.zeilen } : { l: d.links.map(l => l.href + ' ' + l.t.slice(0, 30)).slice(0, 60), b: d.bilder.map(b => b.url).slice(0, 12), n: d.zeilen.length }) });
           if (taugt(g)) funde.push({ url: z.url, w: z.w, g });
           const tief = z.w === 99 ? 0 : 1;
           for (const l of kartenLinks(d.links, rahmen.url().startsWith('http') ? rahmen.url() : z.url)) if (!besucht.has(norm(l.url)) && !fremd.test(new URL(l.url).pathname) && (l.w >= 6 || !tief) && !(tief > 1)) liste.push(l);
-          for (const b of d.bilder) { const s = decodeURI2(b.t).toLowerCase(); const w = /karte|menu|menü|kaart|speise|preis|prijs|flyer/.test(s) ? 8 : z.w >= 8 && z.w < 99 && b.hoch ? 4 : 0; if (w && b.url.startsWith('http')) bilder.set(b.url, Math.max(w, bilder.get(b.url) || 0)); }
+          for (const b of d.bilder) { const s = decodeURI2(b.t).toLowerCase(); const w = /karte|menu|menü|kaart|speise|preis|prijs|flyer/.test(s) ? 8 : z.w >= 6 && z.w < 99 && b.hoch ? 4 : 0; if (w && b.url.startsWith('http')) bilder.set(b.url, Math.max(w, bilder.get(b.url) || 0)); }
         }
-      } catch (e) { if (z.w === 99) fehler = String(e.message).split('\n')[0].slice(0, 120); }
+      } catch (e) { if (PROBE && z.w > 5) console.log('   ·', z.url.slice(0, 150), String(e.message).split('\n')[0].slice(0, 90)); if (z.w === 99) fehler = String(e.message).split('\n')[0].slice(0, 120); }
       await new Promise(r => setTimeout(r, 700));           // die kleinen Seiten nicht überrennen
     }
     // Gibt es keine lesbare Karte, werden fotografierte Karten per Texterkennung gelesen
-    if (!funde.length) for (const [url] of [...bilder].sort((a, b) => b[1] - a[1]).slice(0, 6)) {
-      if (Date.now() > frist || !await darf(url)) continue;
-      try { const { f } = await laden(url); const t = await ocr(f); if (PROBE) roh.push({ url, text: t, bild: 1 }); const g = gerichte(pdfZeilen(t)); if (taugt(g)) funde.push({ url, w: 1, g, ocr: true }); } catch {}
+    if (!funde.length) {
+      const teile = [], quellen = [], namen = new Set();
+      for (const [url] of [...bilder].sort((a, b) => b[1] - a[1]).slice(0, 12)) {
+        const n = url.split('?')[0].replace(/-\d+x\d+(?=\.\w+$)|-scaled/g, ''); if (namen.has(n) || Date.now() > frist || !await darf(url)) continue; namen.add(n);
+        try { const { f } = await laden(url), t = await ocr(f); if (PROBE) roh.push({ url, text: t, bild: 1 }); const g = ocrSieben(gerichte(pdfZeilen(t))); if (anzahl(g) >= 2) { teile.push(...g); quellen.push(url); } } catch {}
+      }
+      if (anzahl(teile) >= 8 && taugt(teile)) funde.push({ url: quellen[0], w: 1, g: teile, ocr: true });
     }
   } finally { await ctx.close(); }
   return { funde, fehler: geladen ? '' : gesperrt ? 'robots' : fehler || 'leer' };
@@ -138,6 +147,10 @@ const decodeURI2 = s => { try { return decodeURIComponent(s); } catch { return s
 
 /** Mehrere Quellen eines Betriebs zusammenführen; dieselbe Karte ein zweites Mal (PDF und Seite) zählt nicht. */
 function vereinen(funde) {
+  // Uralte Dateien sagen nichts mehr über Preise; die Startseite zählt nur, wenn es keine richtige Karte gibt
+  funde = funde.filter(f => !f.datum || tage(f.datum, HEUTE) < 5 * 365);
+  if (funde.some(f => f.w < 99 && f.w >= 6 && anzahl(f.g) >= 10)) funde = funde.filter(f => f.w < 99);
+  if (funde.some(f => !f.datum || tage(f.datum, HEUTE) < 2 * 365)) funde = funde.filter(f => !f.datum || tage(f.datum, HEUTE) < 3 * 365);
   funde.sort((a, b) => (a.ocr || 0) - (b.ocr || 0) || (b.datum || '9').localeCompare(a.datum || '9') || anzahl(b.g) - anzahl(a.g));
   const da = new Set(), gruppen = [], quellen = [];
   for (const f of funde) {
@@ -180,11 +193,12 @@ async function arbeiter() {
     const v = altNach.get(o.id); let meldung = '';
     try {
       if (!o.web && v?.webGefunden) { o.web = v.web; o.webGefunden = true; }
-      if (!o.web && (!v || !v.gesucht || tage(v.gesucht, HEUTE) >= 28)) { o.web = await suchen(o); if (o.web) o.webGefunden = true; else o.gesucht = HEUTE; } else if (!o.web) o.gesucht = v.gesucht;
-      if (o.web && !/facebook\.com|instagram\.com/.test(o.web)) {
+      if (!o.web && !zusatz[o.id] && (!v || !v.gesucht || tage(v.gesucht, HEUTE) >= 28)) { o.web = await suchen(o); if (o.web) o.webGefunden = true; else o.gesucht = HEUTE; } else if (!o.web) o.gesucht = v.gesucht;
+      if (o.web && !/facebook\.com|instagram\.com|mcdonalds|dominos\.|subway\./.test(o.web)) {
         let r = await lesen(o, o.web, Date.now() + FRIST);
         if (!r.funde.length && !r.fehler && new URL(o.web).pathname.length > 1 && !/\.pdf/i.test(o.web)) r = await lesen(o, new URL('/', o.web).href, Date.now() + FRIST);
-        else if (r.fehler && r.fehler !== 'robots') { const u = new URL(o.web); if (u.pathname.length > 1) r = await lesen(o, u.origin + '/', Date.now() + FRIST); else if (u.protocol === 'http:') { u.protocol = 'https:'; r = await lesen(o, u.href, Date.now() + FRIST); } }
+        else if (r.fehler && !/robots|uebernommen/.test(r.fehler)) { const u = new URL(o.web); if (u.pathname.length > 1) r = await lesen(o, u.origin + '/', Date.now() + FRIST); else if (u.protocol === 'http:') { u.protocol = 'https:'; r = await lesen(o, u.href, Date.now() + FRIST); } }
+        if (r.fehler === 'uebernommen') o.web = '';
         const { gruppen, quellen } = vereinen(r.funde), n = anzahl(gruppen), vorher = v?.karte ? anzahl(v.karte.gruppen) : 0;
         if (n && !(n < vorher * .4 && tage(v.karte.geprueft, HEUTE) < 21)) {
           const geaendert = vergleichen(gruppen, v?.karte?.gruppen, HEUTE), daten = quellen.map(q => q.datum).filter(Boolean).sort();

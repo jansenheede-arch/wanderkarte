@@ -54,3 +54,9 @@ test('Art und Doppelte', () => {
   const e = { type: 'node', id: 1, lat: 52.98, lon: 7.25, tags: { name: 'A B', amenity: 'pub' } }; assert.equal(aufbereiten([e, { ...e, id: 2 }, { ...e, id: 3, lat: 54 }]).length, 1);
 });
 test('Taugt und Putzen', () => { assert.equal(taugt(gerichte(z('Fahrt 1 10,00 €', 'Fahrt 2 12,00 €', 'Fahrt 3 13,00 €', 'Fahrt 4 15,00 €'))), false); assert.equal(putzen('Pizza Salami A,C,G'), 'Pizza Salami'); });
+test('Uhrzeiten, Daten, Pfand und Füllmengen', () => {
+  assert.deepEqual(flach(gerichte(z('Küche 17.00 - 21.00 Uhr', 'Lunch tot 17.00 uur geserveerd', 'Urlaub 28.12. bis 31.12.', 'Montag 11.30 - 14.00'))), []);
+  const g = gerichte(z('Tomatensoep', '€ 7,50', 'incl. statiegeld (€ 0,00)', 'Uiensoep', '€ 7,50', 'Apfelsaft 0,2 2,90 0,4 4,90', 'Pizza Napoli € 15,00 € 15,00'));
+  assert.deepEqual(flach(g).map(x => x.slice(1)), [['Tomatensoep', '7.5'], ['Uiensoep', '7.5'], ['Apfelsaft', '2.9/4.9'], ['Pizza Napoli', '15']]);
+});
+test('Oberbegriff ist kein Gericht', () => assert.deepEqual(flach(gerichte(z('Voorgerechten', 'Broodplank', '€ 7,95'))), [['Voorgerechten', 'Broodplank', '7.95']]));

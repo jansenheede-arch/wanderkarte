@@ -1,11 +1,18 @@
 // Liest aus Textzeilen einer Webseite oder PDF die Gerichte mit Preisen. Reine Funktionen, siehe karte.test.mjs.
 
-const ZAHL = String.raw`\d{1,3}[.,]\d{2}(?!\d|[.,]\d|\s*(?:%|uhr|km|kg|ml|cl|liter|ltr|l\b|g\b|h\b|m\b))`;
+const ZAHL = String.raw`\d{1,3}[.,]\d{2}(?!\d|[.,]\d|\s*(?:%|uhr|uur|u\b|km|kg|ml|cl|liter|ltr|l\b|g\b|h\b|m\b))`;
 const WAEHR = String.raw`(?:€|euro?\b)`;
 const PREIS = new RegExp(String.raw`${WAEHR}\s*(\d{1,3}(?:[.,]\d{1,2})?)(?:,?\s?[-–]+)?(?![\d.,]*\d)|(?<![\d.,:/])(\d{1,3}(?:[.,]\d{1,2})?)(?:,?[-–]+)?\s*${WAEHR}|(?<![\d.,:/+])(${ZAHL})|(?<![\d.,:/])(\d{1,3}),[-–]+`, 'gi');
-export const NICHT = /zimmer|übernacht|overnacht|\bnacht\b|kamer\b|gutschein|cadeau|warenkorb|winkelw|liefer(kosten|geb|zeit)|bezorgkosten|mindest(bestell)?|minim(um|ale)|bestellwert|versand|gesamt|zwischensumme|totaal|subtota|\bmiete|verhuur|\bhuur|stellplatz|camping|fahrrad|parken|kurtaxe|endreinigung|haustier|gratis ab|gratis vanaf|öffnungszeit|openingstijd|telefon|steuernummer|copyright|©|stundenlohn|stunde\b|\bper uur|tickets?\b|eintritt|entree\b|spenden|iban/i;
-const FUELL = /^(ab|vanaf|v\.?a\.?|je|à|nur|preis|prijs|euro?|eur|€|portion|stück|p\.?\s?p\.?|pro person|per persoon|klein|groß|gross|groot|normal|inkl\.?|\W*)$/i;
+export const NICHT = /zimmer|geschlossen|gesloten|geöffnet|geopend|reservier|reserver|bezorg|verloopt|preisvergleich|booking\.com|expedia|social deal|teilnehmer|deelnemer|räumlichkeit|aufpreis|meerprijs|aufschlag|toeslag|alle preise|alle prijzen|anmeldung|aanmeld|(?:bruiloft|hochzeit)s?(?:paket|arrang)|urlaub\b|vakantie|wochen?tag|^(?:[\W\d]*)(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag|januar|februar|feiertag)|übernacht|overnacht|\bnacht\b|kamer\b|gutschein|cadeau|warenkorb|winkelw|liefer(kosten|geb|zeit)|bezorgkosten|mindest(bestell)?|minim(um|ale)|bestellwert|versand|gesamt|zwischensumme|totaal|subtota|\bmiete|verhuur|\bhuur|stellplatz|camping|fahrrad|parken|kurtaxe|endreinigung|haustier|gratis ab|gratis vanaf|öffnungszeit|openingstijd|telefon|steuernummer|copyright|©|stundenlohn|stunde\b|\bper uur|tickets?\b|eintritt|entree\b|spenden|iban/i;
+const FUELL = /^(ab|vanaf|v\.?a\.?|je|à|nur|preis|prijs|euro?|eur|€|portion|stück|p\.?\s?p\.?|pers\.?|personen|p\. ?p\.?|pro pers\.?|pro person|per persoon|klein|groß|gross|groot|normal|inkl\.?|\W*)$/i;
 const GRUPPE = /^(vorspeisen?|voorgerecht|hauptgericht|hoofdgerecht|nachspeise|nachtisch|dessert|nagerecht|suppen?|soepen?|salate?\b|salades?\b|pizza|pizzen|pasta|nudel|schnitzel|fisch|vis\b|visgerecht|fleisch|vlees|steaks?|burger|hamburger|döner|dürüm|grill|gyros|vegetari|vegan|vegetarisch|kinder|getränke|drank|alkoholfreie|heiße getränke|warme dranken|wein|wijn|bier|snacks?\b|beilagen|bijgerecht|saucen|soßen|sauzen|frühstück|ontbijt|lunch|brunch|mittag|kuchen|gebak|eis|ijs|aufl[aä]uf|überbacken|tapas|pannenkoek|pfannkuchen|flammkuchen|menüs?\b|menu|baguette|broodje|belegte|tellergerichte|spezialit|specialiteit|sushi|maki|nigiri|reis|rijst|bami|nasi|mihoen|ente|huhn|hähnchen|kip|rind|schwein|lamm|extras|klassiker|saison|empfehlung|borrel|friet|pommes|patat)/i;
+
+// Bedienelemente und Hinweise der Bestellseiten, die kein Teil der Karte sind
+const STOER = /\(?(?:inkl\.?|incl\.?|zzgl\.?)?\s*(?:pfand|statiegeld)\s*\(?\s*(?:€\s*)?\d+[.,]\d+\s*€?\s*\)?\)?|\bhinzufügen\b|\btoevoegen( aan (winkel(wagen|mand)|bestelling))?\b|in den warenkorb|<[^>]*>/gi;
+// Uhrzeiten („11.30 - 14.00 Uhr“) und Daten („28.12.“) sehen sonst aus wie Preise
+const ZEIT = /\b\d{1,2}[.:]\d{2}\s*(?:uhr|uur|u\.?|h)?\s*(?:[-–]|bis|tot|t\/m|und|en)\s*\d{1,2}[.:]\d{2}\s*(?:uhr|uur|u\b|h\b)|\b\d{1,2}[.:]\d{2}\s*(?:uhr|uur|u\b|h\b)|\b(?:ab|vanaf|von|van|bis|tot|vom|zum|am)\s+\d{1,2}[.:]00\b(?!\s*€)|\b[0-3]?\d\.[01]?\d\.(?:\s*(?:20)?\d\d\b)?(?:\s*[-–]\s*[0-3]?\d\.[01]?\d\.(?:\s*(?:20)?\d\d\b)?)?/gi;
+const MENGE = new Set([.1, .2, .25, .3, .33, .4, .5, .7, .75, 1]);
+export const saeubern = s => s.replace(STOER, ' ').replace(ZEIT, m => /€/.test(m) ? m : ' ').replace(/\s+/g, ' ').trim();
 
 export function preise(zeile) {
   const p = [], rest = zeile.replace(PREIS, (g, a, b, c, d) => {
@@ -13,17 +20,23 @@ export function preise(zeile) {
     if (!(w >= .3 && w <= 250)) return g;
     p.push(w); return ' \u0001 ';
   });
-  return { p, rest };
+  // Füllmengen („0,33 / 0,5“) neben echten Preisen und doppelt angezeigte Preise weglassen
+  const q = p.length > 1 && p.some(x => x > 1) ? p.filter((x, i) => !MENGE.has(x) && (i === 0 || x !== p[i - 1])) : p;
+  return { p: q.length ? q : p.slice(0, 1), rest: q.length ? rest : zeile };
 }
 
 export function putzen(s) {
   return s.replace(/\u0001/g, ' ').replace(/[.…_·]{3,}/g, ' ').replace(/[\u200b-\u200f\ufeff\u00ad]/g, '')
     .replace(/\(\s*(?:[a-z]{1,2}|\d{1,2})(?:\s*[,;/+.\s]\s*(?:[a-z]{1,2}|\d{1,2}))*\s*,?\s*\)/gi, m => /[a-zäöü]{3}/i.test(m) ? m : ' ')     // Allergene in Klammern
     .replace(/(?:\s|^)(?:[A-Za-z]|\d{1,2})(?:\s?[,/]\s?(?:[A-Za-z]|\d{1,2}))+\s*$/g, ' ')                                           // … und ohne Klammern am Ende
-    .replace(/\b(?:in|je)?\s*(?:€|EUR|Euro)\s*$/i, ' ').replace(/[\s|–\-:/,;*=]+$/, '').replace(/^[\s|–\-:/,;*=•›»✓]+/, '').replace(/\s+/g, ' ').trim();
+    .replace(/\b(?:in|je)?\s*(?:€|EUR|Euro)\s*$/i, ' ').replace(/[\s|–\-:/,;*=+(°]+$/, '').replace(/^[\s|–\-:/,;*=•›»✓).+&]+/, '').replace(/\s+/g, ' ').trim();
 }
-const nummer = s => { const m = s.match(/^(?:Nr\.?\s*)?([A-Z]?\d{1,3}[a-z]?)\s*[.):]?\s+(?=\D{3})(?!x\b|er\b|cm\b|g\b|ml\b|cl\b|l\b|Stk|Stück|st\.|Kugel|Scheibe|Personen|persone)/i); return m ? [m[1], s.slice(m[0].length)] : ['', s]; };
-export const beschreibt = s => /^[a-zäöü(]/.test(s) && !/^[a-z][A-Z]/.test(s) || /^(mit|met|dazu|serviert|geserveerd|aus|auf|inkl|und|in |wahlweise|keuze|tomaten(sauce|saus|soße),)/i.test(s) || (s.match(/,/g) || []).length >= 2 || s.length > 70;
+const nummer = s => { const m = s.match(/^(?:Nr\.?\s*)?([A-Z]?\d{1,3}[a-z]?)\s*(?:[.):]\s*|\s+)(?=\D{3}|\d+[.,]?\d*\s*pers)(?!x\b|er\b|cm\b|g\b|ml\b|cl\b|l\b|Stk|Stück|st\.|Kugel|Scheibe|Personen|persone)/i); return m ? [m[1], s.slice(m[0].length)] : ['', s]; };
+const istZutaten = s => (s.match(/\s(?:[I|~·]|l)\s/g) || []).length >= 2;
+export const beschreibt = s => istZutaten(s) || /^[a-zäöü(]/.test(s) && !/^[a-z][A-Z]/.test(s) || /^(mit|met|dazu|serviert|geserveerd|aus|auf|inkl|und|in |wahlweise|keuze|tomaten(sauce|saus|soße),)/i.test(s) || (s.match(/,/g) || []).length >= 2 || s.length > 70;
+const MUELL = /^(zoeken|suchen?|filters?|sortieren|sorteren|speisekarten?|menukaart|unsere (speise)?karte|hier klicken.*|titel|prijs|preisliste|beliebt|nieuw|neu!?|home|gallery|mehr|meer|lees meer|mehr lesen|details|allergene.*|zusatzstoffe.*|contact|kontakt|checkboxen|alle|info.*|bestellen|online bestellen|bestel( nu)?)$/i;
+// Nur ein Oberbegriff („Voorgerechten“, „Heißgetränke“), kein Gericht
+const REIN = /^(voorgerechten|hoofdgerechten|nagerechten|vorspeisen|hauptgerichte|desserts?|nachspeisen|soepen|suppen|salades|salate|snacks|heißgetränke|warme getränke|softgetränke|getränke|dranken|frisdranken|warme dranken|koude dranken|koud|warm|kalt|kalte vorspeisen|warme vorspeisen|wraps|burgers|unsere .{3,20}|pizza'?s|pizzen|pasta'?s|türkische klassiker|street snacks|side dishes|kindergerichte|kindermenu'?s|beilagen|bijgerechten)$/i;
 const echt = s => (s.match(/[a-zäöüéèß]/gi) || []).length >= 3;
 
 /** zeilen: [{t, g (Schriftgröße), f (fett), h (Überschrift), a (Absatz davor)}] → [{name, gerichte:[{n, b, p, nr}]}] */
@@ -35,14 +48,14 @@ export function gerichte(zeilen) {
   const lege = (n, b, p) => {
     let [nr, name] = nummer(putzen(n)); name = putzen(name); b = putzen(b || '');
     if (name.length > 90) { const m = name.match(/^(.{4,70}?)(?:\s[-–]\s|,\s|:\s|\s(?=mit |met ))(.*)$/); if (m) { name = m[1]; b = (m[2] + ' ' + b).trim(); } }
-    if (!echt(name) || name.length > 110 || NICHT.test(name) || FUELL.test(name)) return false;
+    if (!echt(name) || name.length > 110 || NICHT.test(name) || FUELL.test(name) || MUELL.test(name) || !p.length) return false;
     if (!akt) gruppe('');
     akt.gerichte.push(letztes = { n: name, p: p.slice(0, 5), ...(b && echt(b) ? { b: b.slice(0, 300) } : {}), ...(nr ? { nr } : {}) });
     return true;
   };
   for (const z of zeilen) {
-    const roh = z.t.replace(/\s+/g, ' ').trim(); if (!roh) continue;
-    if (roh.length > 600) { puffer = []; continue; }
+    const roh = saeubern(z.t); if (!roh || MUELL.test(putzen(roh))) continue;
+    if (roh.length > 600 || roh.length > 170 && preise(roh).p.length === 1 && /[.!?]\s+[A-ZÄÖÜ]/.test(roh) && !/^.{3,70}?\d\s*€?\s*$/.test(roh)) { puffer = []; continue; }
     const { p, rest } = preise(roh);
     if (!p.length) { puffer.push({ ...z, t: roh }); if (puffer.length > 8) puffer.shift(); continue; }
     if (NICHT.test(roh) && !/schnitzel|suppe|salat|pizza/i.test(roh)) { puffer = []; letztes = null; continue; }
@@ -61,7 +74,7 @@ export function gerichte(zeilen) {
     } else {
       // Preis steht allein: Der Name steht in einer der Zeilen davor.
       let q = puffer.filter(x => !FUELL.test(putzen(x.t)) && (echt(x.t) || /^[A-Z]?\d{1,3}[a-z]?\.?$/.test(x.t)));
-      if (!q.length) { if (letztes && letztes.p.length < 5 && !letztes.fertig) letztes.p.push(...p); puffer = []; continue; }
+      if (!q.length) { if (letztes && letztes.p.length < 5 && !letztes.fertig) letztes.p.push(...p.filter(x => !letztes.p.includes(x) && !MENGE.has(x))); puffer = []; continue; }
       let i = q.length - 1; const max = Math.max(...q.slice(-4).map(gewicht));
       // Name = schwerste Zeile, die am nächsten am Preis steht; bei Gleichstand die erste, die nicht nach Beschreibung klingt
       const vorne = Math.max(0, q.length - 5); let wahl = -1;
@@ -71,6 +84,8 @@ export function gerichte(zeilen) {
       if (wahl < 0) { for (let j = q.length - 1; j >= vorne; j--) if (echt(q[j].t) && !beschreibt(q[j].t)) { wahl = j; if (j === q.length - 1 || q[j].a || gewicht(q[j]) > gewicht(q[j + 1] || {})) break; } }
       if (wahl < 0) wahl = q.findLastIndex(x => echt(x.t));
       if (wahl < 0) { puffer = []; continue; }
+      // Ein reiner Oberbegriff ist kein Gericht, wenn danach noch ein Name folgt
+      while (wahl < q.length - 1 && REIN.test(putzen(q[wahl].t)) && echt(q[wahl + 1].t) && !/^[a-zäöü(]/.test(q[wahl + 1].t)) wahl++;
       const vor = q.slice(0, wahl), k = vor.findLastIndex(x => istGruppe(x, q[wahl]));
       if (k >= 0) { gruppe(putzen(vor[k].t)); letztes = null; } else if (vor.length) beschreiben(vor.filter(x => beschreibt(x.t)).map(x => x.t).join(' '));
       const nr = wahl > 0 && /^[A-Z]?\d{1,3}[a-z]?\.?$/.test(q[wahl - 1].t) ? q[wahl - 1].t.replace('.', '') + '. ' : '';
@@ -91,9 +106,9 @@ export function gerichte(zeilen) {
 }
 function istGruppe(x, name) {
   const t = putzen(x.t);
-  if (!echt(t) || t.length > 60 || NICHT.test(t) || /[.!?]$/.test(t) && t.length > 25) return false;
+  if (!echt(t) || t.length > 60 || MUELL.test(t) || istZutaten(t) || NICHT.test(t) || /[.!?]$/.test(t) && t.length > 25) return false;
   const w = z => (z.g || 0) + (z.f ? 2 : 0) + (z.h ? 4 : 0);
-  return GRUPPE.test(t) && !beschreibt(t) || x.h && !beschreibt(t) || w(x) > w(name) + 1 && !beschreibt(t) || /^[A-ZÄÖÜ &\-/]{4,40}$/.test(t) && !/^[A-ZÄÖÜ &\-/]+$/.test(name.t);
+  return (GRUPPE.test(t) || REIN.test(t)) && !beschreibt(t) || x.h && !beschreibt(t) || w(x) > w(name) + 1 && !beschreibt(t) || /^[A-ZÄÖÜ &\-/]{4,40}$/.test(t) && !/^[A-ZÄÖÜ &\-/]+$/.test(name.t);
 }
 
 /** Ausgabe von „pdftotext -layout“: Spalten an großen Lücken trennen und jede Spalte für sich lesen. */
@@ -129,6 +144,18 @@ export function taugt(g) {
   return alle.length >= 4 && alle.filter(x => ESSEN.test(x)).length / alle.length >= .35;
 }
 
+/** Bewertet ein Leseergebnis: sauber klingende, verschiedene Namen zählen, abgehackte nicht. */
+export function guete(g) {
+  const n = g.flatMap(x => x.gerichte.map(y => y.n));
+  return new Set(n.filter(x => /^["„“']?[A-ZÄÖÜ0-9]/.test(x) && x.length > 3 && !/\s(und|mit|met|en|de|der|die|das|für|von|van|1|2|im|in|als|auf)$|[.,]$/i.test(x) && !/^(scheibe|variante|pers|inklusive|exklusi)/i.test(x))).size - n.length * .3;
+}
+/** Texterkennung: verstümmelte Zeilen verwerfen. */
+export function ocrSieben(g) {
+  return g.map(x => ({ ...x, gerichte: x.gerichte.map(y => ({ ...y, n: y.n.replace(/\S*([nserv])\1{2,}\S*/gi, ' ').replace(/(\s+\S{1,2}|\s+\d{2,})+$/, '').replace(/\s+/g, ' ').trim() }))
+    .filter(y => y.n.length > 3 && !/[a-zäöü]{22,}|[|{}\\_=]/i.test(y.n) && (y.n.match(/[a-zäöüéèß ]/gi) || []).length / y.n.length > .85 && /[aeiouäöü]/i.test(y.n) && /^[A-ZÄÖÜ]/.test(y.n) && y.p.every(p => p >= 1 && Math.round(p * 100) % 5 === 0 || Math.round(p * 100) % 10 === 9))
+    .map(({ b, ...y }) => b && (b.match(/[a-zäöüéèß ,]/gi) || []).length / b.length > .9 && !/\b[A-Z]{2,3}\b|(.)\1{3}/.test(b) ? { ...y, b } : y) })).filter(x => x.gerichte.length);
+}
+
 /** Links einer Seite, die zur Speisekarte führen könnten, beste zuerst. */
 export function kartenLinks(links, basis) {
   const host = new URL(basis).hostname.replace(/^www\./, ''), aus = new Map();
@@ -137,7 +164,7 @@ export function kartenLinks(links, basis) {
     if (!/^https?:$/.test(u.protocol)) continue; u.hash = '';
     const pdf = /\.pdf($|\?)/i.test(u.href), bild = /\.(jpe?g|png|webp)($|\?)/i.test(u.href), s = decodeURIComponentSicher(u.pathname + ' ' + t).toLowerCase();
     if (/facebook|instagram|google\.|tripadvisor|lieferando|thuisbezorgd|speisekarte\.(de|menu)|restaurantguru|whatsapp|booking\.com|youtube|ubereats|takeaway/.test(u.hostname)) continue;
-    if (/impressum|datenschutz|privacy|agb|voorwaarden|cookie|kontakt|contact|jobs|karriere|vacature|login|account|galerie|foto|zimmer|kamers|gutschein|cadeau|allergen/.test(s) && !/karte|menu|kaart/.test(s)) continue;
+    if (/impressum|datenschutz|privacy|agb|voorwaarden|cookie|kontakt|contact|jobs|karriere|vacature|login|account|galerie|foto|zimmer|kamers|gutschein|cadeau|allergen|kalender|hochzeit|catering|partyservice|arrangement|tagung|pauschal|bruiloft|feest|familienfeier|vergader/.test(s) && !/karte|menu|kaart/.test(s)) continue;
     let w = 0;
     if (/speise-?_?n?\s?-?karte|speisenkarte|menukaart|menu-?kaart|menükarte|spijskaart/.test(s)) w = 10;
     else if (/\bmen[uü]s?\b|\bkaart(en)?\b|dinerkaart|lunchkaart|\bkarten?\b|abendkarte|mittagskarte|dinnerkaart/.test(s)) w = 8;
