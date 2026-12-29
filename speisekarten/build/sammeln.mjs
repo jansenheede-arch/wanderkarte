@@ -5,7 +5,7 @@ import { chromium } from 'playwright-core';
 import { execFile } from 'node:child_process'; import { promisify } from 'node:util';
 import dns from 'node:dns/promises'; import fs from 'node:fs/promises'; import os from 'node:os'; import path from 'node:path';
 import { holen, aufbereiten, kurz, MITTE, ARTEN } from './orte.mjs';
-import { gerichte, pdfZeilen, kartenLinks, vergleichen, erlaubt, taugt, emsland, abschrift, anzahl, preise, guete, ocrSieben } from './karte.mjs';
+import { gerichte, pdfZeilen, nummeriert, kartenLinks, vergleichen, erlaubt, taugt, emsland, abschrift, anzahl, preise, guete, ocrSieben } from './karte.mjs';
 
 const lauf = promisify(execFile), HEUTE = new Date().toISOString().slice(0, 10), KENNUNG = 'SpeisekartenApp/1.0';
 const TMP = await fs.mkdtemp(path.join(os.tmpdir(), 'karte-')), PARALLEL = 6, FRIST = 170e3, NUR = process.env.NUR && new RegExp(process.env.NUR, 'i');
@@ -89,8 +89,8 @@ async function pdf(url) {
   }
   // Einmal in Spalten getrennt, einmal in Lesereihenfolge: es zählt, was mehr Gerichte ergibt
   if (PROBE) roh.push({ url, text });
-  let g = gerichte(pdfZeilen(text));
-  if (!perBild) { const g2 = gerichte((await lauf('pdftotext', ['-l', '40', f, '-'], { maxBuffer: 2e7 })).stdout.split('\n').map(t => ({ t }))); if (guete(g2) > guete(g) * 1.15) g = g2; }
+  const num = !perBild && nummeriert(text); let g = num || gerichte(pdfZeilen(text));
+  if (!perBild && !num) { const g2 = gerichte((await lauf('pdftotext', ['-l', '40', f, '-'], { maxBuffer: 2e7 })).stdout.split('\n').map(t => ({ t }))); if (guete(g2) > guete(g) * 1.15) g = g2; }
   else g = ocrSieben(g);
   return { g, datum, ocr: perBild };
 }

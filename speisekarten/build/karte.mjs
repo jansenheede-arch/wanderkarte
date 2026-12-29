@@ -127,6 +127,47 @@ export function pdfZeilen(text) {
   }
   return aus;
 }
+/** Nummerierte Karten mit mehreren Spalten: Stehen Gerichtnummern mehrfach an denselben Stellen untereinander, beginnt dort jeweils eine Spalte. */
+function nachNummern(zeilen) {
+  const wo = new Map(); for (const z of zeilen) for (const m of z.matchAll(/(?<=^|\s\s)\d{1,3}\.? ?(?:[a-z]\.)?\s?(?=[A-ZÄÖÜ][a-zäöü])/g)) wo.set(m.index, (wo.get(m.index) || 0) + 1);
+  const spalten = []; for (const [x, n] of [...wo].sort((a, b) => a[0] - b[0])) { const s = spalten.at(-1); if (s && x - s.x < 6) s.n += n; else spalten.push({ x, n }); }
+  const k = spalten.filter(s => s.n >= 5); if (k.length < 3 || k.some((s, i) => i && s.x - k[i - 1].x < 30)) return null;
+  return k.map((s, i) => zeilen.map(z => z.slice(i ? s.x : 0, k[i + 1]?.x)));
+}
+const KENN = '(?:\\d|[A-Z])(?:,(?:\\d|[A-Z]))*', NUR_KENN = new RegExp(`^${KENN}(?:,?\\s+${KENN})*,?$`), ANGEKLEBT = new RegExp(`(?<=[a-zäöüß])(?:\\dx\\b|${KENN})(?=[\\sA-Z,]|$)`, 'g'), LOSE = new RegExp(`(?<=^|[\\s,])(?:[A-Z]|${KENN.replace(/\*$/, '+')})(?=[\\s,]|$)|,\\d(?=\\s|$)`, 'g');
+const DEUTSCH = /(?<!\b(?:in|oder|und|mit))\s+(?=(Tomatensoße|Eisbergsalat|Rumpsteak|Hähnchenbrustfilet|Tomatensuppe|Fischsuppe|Zwiebelsuppe|Fleischmedaillons|Tintenfisch|Gyrosfleisch|Gemischter|Gefüllte|Gebacken\S*|Gebraten\S*|Gegrillte|Teigrolle|geröstetes|Pizzaboden|Nudeln nach Wahl|Pizza mit|(Penne|Spaghetti|Tagliatelle|Maccheroni|Tortellini) (in|mit))\s?)/;
+const BEIWERK = /www\.|\bTel\b|wir reichen|^PS:|nerstag|öffnungszeit|kennzahl|^stand|weiteren belag|^für die|^die |^\.\.\.|^nudeln nach wahl heißt|\bzum dippen|angebot|port\. nudeln|^\d mit |geschwärzt|meister\b|autoservice|\b\d{5} |alle nudel/i;
+/** Mehrspaltige PDF-Karte mit nummerierten Gerichten: Alles bis zur nächsten Nummer gehört zu einem Gericht. Sonst null. */
+export function nummeriert(text) {
+  const aus = []; let g = null;
+  for (const seite of text.split('\f')) for (const spalte of nachNummern(seite.split('\n')) || []) {
+    const liste = []; let x = null;
+    for (const roh of spalte) {
+      const z = roh.trim().replace(/(?<=€)\s{3,}[A-ZÄÖÜa-z].*|(?<!,)\s{12,}[A-ZÄÖÜa-z][^€]+$/, ''); if (!z || NUR_KENN.test(z)) continue;
+      const m = z.match(/^(\d{1,3}) ?([a-z])?\.\s?(?=\S)/);
+      if (m) liste.push(x = { nr: m[1] + (m[2] || ''), t: [], p: [], g, zu: false });
+      else if (/^[A-ZÄÖÜ][A-ZÄÖÜ &/\-]{3,40}(\s{2}|$)/.test(z)) { const w = z.split(/\s{2}/)[0].toLowerCase(); g = w.replace(/(^|[\s/&-])([a-zäöü])/g, (_, a, b) => a + b.toUpperCase()); x = null; continue; }
+      else if (/^für die kleinen/i.test(z)) { g = 'Für die Kleinen'; x = null; continue; }
+      if (!x) continue;
+      const rest = m ? z.slice(m[0].length) : z, i = rest.search(/\d{1,3},\d\d(\s*€|\s+\d|$)/), pr = i < 0 ? [] : [...rest.slice(i).matchAll(/(\d{1,3}),(\d\d)/g)].map(y => +(y[1] + '.' + y[2]));
+      if (pr.length) x.p.push({ pr, allein: i === 0 });
+      if (BEIWERK.test(rest) && !m) x.zu = true;
+      const s = (i < 0 ? rest : rest.slice(0, i)).trim(); if (s && !x.zu && x.t.length < 4) x.t.push(s);
+    }
+    // Steht der Preis im PDF etwas höher als sein Gericht, landet er beim vorigen: weitergeben
+    liste.forEach((y, i) => { const v = liste[i - 1]; if (!y.p.length && v?.p.length > 1) y.p.push(v.p.pop()); });
+    const zwei = liste.filter(y => y.p[0]?.pr.length > 1).length > liste.length * .3;
+    for (const y of liste) {
+      const p = [...new Set(zwei ? y.p.flatMap(q => q.pr).slice(0, 2) : y.p[0]?.pr.slice(0, 1))]; if (!p.length) continue;
+      const rein = s => s.replace(ANGEKLEBT, ' ').replace(LOSE, '').replace(/(\s\d){2,}(?=\s|$)|(?<=[a-z,])\s\d$|(?<=,)\s\d(?=\s[A-ZÄÖÜ])/g, '').replace(/\s+,/g, ',').replace(/,(?=\S)/g, ', ').replace(/(,\s*)+/g, ', ').replace(/\s+/g, ' ').replace(/^[\s,]+|[\s,]+$/g, '');
+      const alles = y.t.map(rein).filter(Boolean), kopf = alles[0]?.split(' ').length < 2 && alles[1] ? alles.splice(0, 2).join(' ') : alles.shift() || '', k = kopf.search(DEUTSCH);
+      const n = (k > 0 ? kopf.slice(0, k) : kopf).trim(), b = [k > 0 ? kopf.slice(k).trim() : '', ...alles].filter(Boolean).join(' ').replace(/(Käse|Tomatensoße|Gurken|Pilze|Salami) (?=[A-ZÄÖÜ])/g, '$1, ').slice(0, 160); if (n.length < 3) continue;
+      let gr = aus.find(q => q.name === (y.g || 'Speisekarte')); if (!gr) aus.push(gr = { name: y.g || 'Speisekarte', gerichte: [] });
+      gr.gerichte.push({ nr: y.nr, n, p, ...(b ? { b } : {}) });
+    }
+  }
+  return anzahl(aus) >= 20 ? aus : null;
+}
 function teile(zeilen, breite) {
   // Zweispaltig, wenn es in der Mitte eine Lücke gibt, links davon Preise stehen und rechts davon wieder Namen
   const voll = zeilen.filter(z => z.trim());
