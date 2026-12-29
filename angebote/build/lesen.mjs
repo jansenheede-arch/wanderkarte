@@ -19,7 +19,7 @@ const GRUPPEN = [
 export const gruppe = (n, b = '') => GRUPPEN.find(([, r]) => r.test(n))?.[0] || GRUPPEN.find(([, r]) => r.test(b))?.[0] || 'Sonstiges';
 /** Ein Angebot prüfen und einheitlich machen; Unbrauchbares ergibt null. */
 export function angebot({ n, b, p, alt, e, von, bis, url, app, r, g }) {
-  n = rein(n).slice(0, 110); b = rein(b).slice(0, 220); r = rein(r).slice(0, 60); p = Math.round(+p * 100) / 100 || 0; alt = Math.round(+alt * 100) / 100;
+  n = rein(n).replace(/^(\S.{2,30}?)\s+\1(?=\s|$)/i, '$1').slice(0, 110); b = rein(b).slice(0, 220); r = rein(r).slice(0, 60); p = Math.round(+p * 100) / 100 || 0; alt = Math.round(+alt * 100) / 100;
   if (n.length < 3 || !/[a-zäöü]{2}/i.test(n) || !(p > .04 && p < 3000) && !r) return null;
   return { n, ...(b && b !== n ? { b } : {}), ...(p ? { p } : {}), ...(r ? { r } : {}), ...(p && alt > p && alt < p * 6 ? { alt } : {}), ...(e ? { e: rein(e).slice(0, 60) } : {}), ...(von ? { von } : {}), ...(bis ? { bis } : {}), ...(url ? { url } : {}), ...(app ? { app: true } : {}), g: g || gruppe(n, b) };
 }
@@ -38,7 +38,7 @@ export function aldi(html, basis) {
   return aus.filter(Boolean);
 }
 // Niederländische Aktionen auf Deutsch
-export const aktion = s => { const k = x => x.trim().toLowerCase(); let m; const t = rein(s); if ((m = k(t).match(/^(\d+) voor €? ?([\d.,]+)/))) return `${m[1]} für ${komma(zahl(m[2]))} €`; if ((m = k(t).match(/(\d+) ?\+ ?(\d+) ?gratis/))) return `${m[1]} + ${m[2]} gratis`; if (/2e halve prijs/i.test(t)) return '2. zum halben Preis'; if (/2e gratis/i.test(t)) return '2. gratis'; if ((m = k(t).match(/(\d+) ?% ?korting/))) return `${m[1]} % Rabatt`; if ((m = k(t).match(/([\d.,]+) korting/))) return `${komma(zahl(m[1]))} € Rabatt`; return t.toLowerCase().replace('gratis', 'gratis').replace('korting', 'Rabatt').replace('halve prijs', 'halber Preis'); };
+export const aktion = s => { const k = x => x.trim().toLowerCase(); let m; const t = rein(s); if ((m = k(t).match(/^(\d+) voor$/))) return `${m[1]} zum Aktionspreis`; if ((m = k(t).match(/^(\d+) voor €? ?([\d.,]+)/))) return `${m[1]} für ${komma(zahl(m[2]))} €`; if ((m = k(t).match(/(\d+) ?\+ ?(\d+) ?gratis/))) return `${m[1]} + ${m[2]} gratis`; if (/2e halve prijs/i.test(t)) return '2. zum halben Preis'; if (/2e gratis/i.test(t)) return '2. gratis'; if ((m = k(t).match(/(\d+) ?% ?korting/))) return `${m[1]} % Rabatt`; if ((m = k(t).match(/([\d.,]+) korting/))) return `${komma(zahl(m[1]))} € Rabatt`; return t.toLowerCase().replace('gratis', 'gratis').replace('korting', 'Rabatt').replace('halve prijs', 'halber Preis'); };
 const datum = s => { if (!s) return ''; if (/^\d{4}-\d\d-\d\d(T00:00:00)?$/.test(s)) return s.slice(0, 10); const d = new Date(s); return isNaN(d) ? '' : d.toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' }); };
 
 /** Kaufland: Daten der Übersicht; Kundenkartenpreise zusätzlich als eigenes Angebot */
@@ -90,14 +90,14 @@ export function poiesz(html) {
 export function plus(json) {
   const da = new Set();
   return sammle(json, x => 'NewPrice' in x && (x.ProductName || x.Brand)).filter(x => { const k = x.Slug || x.ProductName; return !da.has(k) && da.add(k); }).map(x => {
-    const stumpf = /(^| )(van|en|of|met|de|het)$/i.test([x.Brand, x.ProductName].filter(Boolean).join(' ').trim()) && !/^\d/.test(x.Slug || '0') ? x.Slug.replace(/-\d+$/, '').replace(/-/g, ' ').replace(/^plus /, 'PLUS ') : '', n = stumpf || [x.Brand, x.ProductName].filter(Boolean).join(' '), doppelt = x.Brand && (x.ProductName || '').toLowerCase().includes(x.Brand.toLowerCase()), r = x.DisplayInfo_Label;
+    const stumpf = /(^| )(van|en|of|met|de|het)$/i.test([x.Brand, x.ProductName].filter(Boolean).join(' ').trim()) && !/^\d/.test(x.Slug || '0') ? x.Slug.replace(/-\d+$/, '').replace(/-/g, ' ').replace(/^uit de keuken van /, '').replace(/^plus /, 'PLUS ') : '', n = stumpf || [x.Brand, x.ProductName].filter(Boolean).join(' '), doppelt = x.Brand && (x.ProductName || '').toLowerCase().includes(x.Brand.toLowerCase()), r = x.DisplayInfo_Label;
     return angebot({ n: doppelt ? x.ProductName : n, b: [x.Subtitle, x.PromotionPackage].filter(Boolean).join(', '), p: x.NewPrice, alt: Math.max(+x.PriceOriginal || 0, +x.PriceOriginal_Lowest || 0), r: r ? aktion(r) : '', von: x.StartDate, bis: x.EndDate, url: 'https://www.plus.nl/' + (x.IsProduct ? 'product/' : 'aanbiedingen/') + x.Slug });
   }).filter(Boolean);
 }
 export function lidlNl(html) {
   return [...html.matchAll(/data-grid-data="([^"]*)"/g)].map(m => {
     let x; try { x = JSON.parse(m[1].replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')); } catch { return null; }
-    const c = Object.values(x.regionsPrices || {})[0]?.currentPrice || x.price; if (!c?.price) return null;
+    const c = Object.values(x.regionsPrices || {})[0]?.currentPrice || x.price; if (!c?.price || c.endDate > '2100') return null;   // ohne Ende: normaler Preis
     return angebot({ n: x.fullTitle || x.title, b: c.packaging?.text, p: c.price, alt: c.oldPrice, e: c.basePrice?.text, von: datum(c.startDate), bis: datum(c.endDate), url: x.canonicalUrl ? 'https://www.lidl.nl' + x.canonicalUrl : '' });
   }).filter(Boolean);
 }
@@ -129,7 +129,7 @@ export function lidlPdf(xml, f) {
       }
       const name = kopf.filter(l => l.h > start.h * 1.12).map(l => l.t.replace(/\b(Tiefpreis|Garantie)\b/g, '').trim()).join(' ').replace(/\u00ad ?/g, ''); if (!name) continue;
       const alt = alte.filter(a => a.p > c.p && a.p < c.p * 4 && nah(a, c) < 60).sort((a, q) => nah(a, c) - nah(q, c))[0];
-      aus.push(angebot({ n: laut(name), b: (kopf.filter(l => l.h <= start.h * 1.12).map(l => l.t).join(' ') + ' ' + text.slice(text.search(/\bJe /)).split(';')[0]).slice(0, 160).replace(/\s*1 (?:kg|l) ?= ?[\d.,\/ ]+/gi, ''), p: c.p, alt: alt?.p, e: `1 ${gp[1].toLowerCase()} = ${gp[2].replace('.', ',')} €`, von: f.offerStartDate?.slice(0, 10), bis: f.offerEndDate?.slice(0, 10), app: plus.some(w => w.y < c.y + 5 && nah(w, c) < 45) }));
+      aus.push(angebot({ n: laut(name), b: (kopf.filter(l => l.h <= start.h * 1.12).map(l => l.t).join(' ') + ' ' + text.slice(text.search(/\bJe /)).split(';')[0]).slice(0, 160).replace(/\s*1 (?:kg|l) ?= ?[\d.,\/ ]+/gi, '').replace(/\s*Normalpreis:.*$/, '').replace(/([a-zäöü])(Standardpackung|Entspricht)/g, '$1. $2'), p: c.p, alt: alt?.p, e: `1 ${gp[1].toLowerCase()} = ${gp[2].replace('.', ',')} €`, von: f.offerStartDate?.slice(0, 10), bis: f.offerEndDate?.slice(0, 10), app: plus.some(w => w.y < c.y + 5 && nah(w, c) < 45) }));
     }
   }
   const da = new Set(); return aus.filter(x => x && !da.has(x.n + x.p) && da.add(x.n + x.p));

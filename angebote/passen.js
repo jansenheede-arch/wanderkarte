@@ -10,7 +10,7 @@
   const istKiste = t => /\b(kasten|kiste|krat|kist)\b|\b(?:1\d|2\d|30)\s*(?:x|×|\*|flaschen)\s*(?:à|a)?\s*\d*[.,]?\d+\s*-?\s*(?:l\b|liter|cl|ml)/i.test(t || '') || /kasten\b/i.test(t || '');
   function fastGleich(a, b) {
     // Ein Tippfehler: ein Zeichen anders, zu viel, zu wenig oder zwei vertauscht
-    if (a === b) return true; if (Math.abs(a.length - b.length) > 1 || a.length < 5 || a[0] !== b[0]) return false;
+    if (a === b) return true; if (Math.abs(a.length - b.length) > 1 || Math.max(a.length, b.length) < 7 || a[0] !== b[0]) return false;
     let i = 0; while (i < a.length && a[i] === b[i]) i++;
     return a.slice(i + 1) === b.slice(i + 1) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i) || a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2);
   }

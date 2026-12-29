@@ -53,7 +53,7 @@ let alt = null;
 try { const r = process.env.ALTE_DATEN && await fetch(process.env.ALTE_DATEN); if (r?.ok) alt = await r.json(); } catch {}
 const elemente = await holen(), maerkte = elemente ? ordnen(elemente) : alt?.maerkte; if (!maerkte?.length) throw new Error('Keine Märkte gefunden');
 const da = new Set(maerkte.map(m => m.kette)), ketten = {}, angebote = [];
-for (const k of Object.keys(KETTEN)) if (da.has(k)) ketten[k] = { name: KETTEN[k][0], prospekt: SEITE[k], ...(LESEN[k] ? { liest: true } : {}) };
+for (const k of Object.keys(KETTEN)) if (da.has(k)) ketten[k] = { name: KETTEN[k][0], prospekt: SEITE[k], ...(LESEN[k] ? { liest: true } : {}), ...(k === 'combi' ? { shop: true } : {}) };   // shop: Preise stammen aus dem Onlineshop
 let gelesen = 0; const sollen = Object.keys(LESEN).filter(k => ketten[k] && (!NUR || NUR.includes(k)));
 await Promise.all(sollen.map(async k => {
   let l = []; try { l = await LESEN[k](); } catch (e) { console.log(k, '!', e.message.split('\n')[0]); }
