@@ -59,7 +59,7 @@
   const trifft = (x, ws) => imNamen(x, ws) || ws.some(y => x.length >= 3 && y.startsWith(x) || x.length >= 5 && y.includes(x));
   function lesen(eingabe) {
     const alle = worte(eingabe), { pack, rest: ohne } = packwunsch(alle), rest = ohne.filter(x => !FUELL.has(x)), marke = rest.filter(x => !ART.has(x));
-    return { pack, kiste: pack === 'kiste', muss: marke.length ? marke : rest };
+    return { pack, kiste: pack === 'kiste', muss: marke.length && marke.join() !== 'kinder' ? marke : rest };   // „Kinder“ allein träfe auch Stiefel
   }
   function passt(liebling, a) {
     const { pack, muss } = lesen(liebling); if (!muss.length) return false;

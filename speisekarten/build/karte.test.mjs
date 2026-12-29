@@ -51,7 +51,7 @@ test('robots.txt', () => {
 test('Art und Doppelte', () => {
   assert.equal(art({ amenity: 'restaurant', cuisine: 'italian' }), 'Italienisch & Pizza'); assert.equal(art({ amenity: 'restaurant', name: 'Gasthof Tepe', cuisine: 'german' }), 'Deutsch & Regional');
   assert.equal(art({ amenity: 'fast_food', name: 'Dön King' }), 'Türkisch & Döner'); assert.equal(art({ amenity: 'cafe', name: 'Musswessels' }), 'Café & Eis');
-  const e = { type: 'node', id: 1, lat: 52.98, lon: 7.25, tags: { name: 'A B', amenity: 'pub' } }; assert.equal(aufbereiten([e, { ...e, id: 2 }, { ...e, id: 3, lat: 54 }]).length, 1);
+  const e = { type: 'node', id: 1, lat: 52.98, lon: 7.25, tags: { name: 'A B', amenity: 'pub' } }; assert.equal(aufbereiten([e, { ...e, id: 2 }, { ...e, id: 3, lat: 54 }, { ...e, id: 4, lat: 52.95, lon: 7.05 }, { ...e, id: 5, lat: 52.86, lon: 7.35, tags: { name: 'C', amenity: 'pub', 'addr:country': 'NL' } }]).length, 1);
 });
 test('Taugt und Putzen', () => { assert.equal(taugt(gerichte(z('Fahrt 1 10,00 €', 'Fahrt 2 12,00 €', 'Fahrt 3 13,00 €', 'Fahrt 4 15,00 €'))), false); assert.equal(putzen('Pizza Salami A,C,G'), 'Pizza Salami'); });
 test('Uhrzeiten, Daten, Pfand und Füllmengen', () => {
@@ -76,5 +76,5 @@ test('Ersatzkarten: Strukturdaten, Abschriften und eigene Betriebe', async () =>
   assert.deepEqual(k, { gruppen: [{ name: 'Suppen & Mehr', gerichte: [{ n: 'Gulaschsuppe mit Brot', p: [4.5], b: 'pikant' }, { nr: '30', n: 'Pizza Kebap', p: [9, 11], b: 'klein / groß' }, { n: 'Scholle', p: [11.2], b: 'paniert, mit Remoulade' }, { n: 'Scholle', p: [14], b: 'mit Bratkartoffeln' }] }], datum: '2026-03-04' });
   const z = JSON.parse(await fs.readFile(new URL('zusatz.json', import.meta.url), 'utf8'));
   for (const f of await fs.readdir(new URL('karten/', import.meta.url))) { const a = abschrift(await fs.readFile(new URL('karten/' + f, import.meta.url), 'utf8')); assert.ok(anzahl(a.gruppen) > 50 && a.seite, f); assert.ok(Object.values(z).some(x => x.emsland === f.replace('.txt', '')), f); }
-  const o = aufbereiten([], z); assert.equal(o.length, z.neu.length); assert.ok(o.every(x => x.id.startsWith('x') && x.ort === 'Dörpen' && !x.nl && x.km < 8)); assert.equal(o.find(x => x.name === 'Istanbul Grill').art, 'Türkisch & Döner');
+  const o = aufbereiten([], z); assert.equal(o.length, z.neu.length); assert.ok(o.every(x => x.id.startsWith('x') && x.ort === 'Dörpen' && x.km < 8)); assert.equal(o.find(x => x.name === 'Istanbul Grill').art, 'Türkisch & Döner');
 });

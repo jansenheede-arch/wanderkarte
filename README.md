@@ -50,7 +50,7 @@ Das Wichtigste der letzten 24 Stunden aus Emsland, Deutschland, Russland, Indien
 
 Eigenständige Web-App im Ordner `speisekarten/`: https://jansenheede-arch.github.io/wanderkarte/speisekarten/
 
-Speisekarten mit Preisen im Umkreis von 25 km um Neuheede, gegliedert nach Art der Küche. Suche über alle Betriebe (Gericht, Restaurant oder Ort, Deutsch findet auch Niederländisch; `speisekarten/suche.js`) und in jeder einzelnen Karte.
+Speisekarten mit Preisen im Umkreis von 25 km um Neuheede, gegliedert nach Art der Küche. Suche über alle Betriebe (Gericht, Restaurant oder Ort; `speisekarten/suche.js`), nur Betriebe in Deutschland, und in jeder einzelnen Karte.
 
 `.github/workflows/speisekarten.yml` prüft montags und donnerstags alle Karten (`speisekarten/build/sammeln.mjs`): Betriebe aus OpenStreetMap, Gerichte und Preise von der Website des Betriebs (Seiten, PDF und per Texterkennung auch Bilder, robots.txt wird beachtet). Fehlt die Website in OpenStreetMap, werden naheliegende Domains probiert. Das Ergebnis liegt im Zweig `speisekarten-daten`; geänderte Preise zeigt die App 90 Tage lang mit dem alten Preis. Lässt sich eine Karte nicht lesen, bleibt der letzte Stand mit seinem Prüfdatum höchstens 60 Tage stehen. Das läuft erst, wenn die Datei auf `main` liegt.
 
@@ -62,7 +62,7 @@ Eigenständige Web-App im Ordner `angebote/`: https://jansenheede-arch.github.io
 
 Supermarkt-Angebote im Umkreis von 25 km um Neuheede, nach Betreiber gebündelt. Lieblingsmarken („Kiste Becks Bier“, „Nutella“) werden nur im Browser gespeichert; beim Öffnen steht oben, wo sie im Angebot sind (Vergleich: `angebote/passen.js`).
 
-`.github/workflows/angebote.yml` liest jeden Morgen ALDI, Lidl, Combi, Kaufland, Jumbo, PLUS und Poiesz (`angebote/build/sammeln.mjs`, Leser je Händler in `lesen.mjs`, robots.txt wird beachtet) und legt das Ergebnis im Zweig `angebote-daten` ab. EDEKA, Netto, Marktkauf, Albert Heijn und weitere weisen Programme ab oder zeigen keine lesbaren Preise, dort steht nur ein Link. Das läuft erst, wenn die Datei auf `main` liegt. Märkte und Ketten: `angebote/build/maerkte.mjs`. Getränkesorten und Größen (Kiste, 6er-Träger, große Flasche) für die Filter erkennt `getraenk` in `angebote/passen.js`. Prüfen mit `npm test` in `angebote/build`. Nach Änderungen an der App `V` in `angebote/sw.js` erhöhen.
+`.github/workflows/angebote.yml` liest jeden Morgen ALDI, Lidl, Combi und Kaufland (`angebote/build/sammeln.mjs`, Leser je Händler in `lesen.mjs`, robots.txt wird beachtet) und legt das Ergebnis im Zweig `angebote-daten` ab. EDEKA, Netto, Marktkauf und weitere weisen Programme ab oder zeigen keine lesbaren Preise, dort steht nur ein Link. Das läuft erst, wenn die Datei auf `main` liegt. Märkte und Ketten: `angebote/build/maerkte.mjs`. Getränkesorten und Größen (Kiste, 6er-Träger, große Flasche) für die Filter erkennt `getraenk` in `angebote/passen.js`. Vorschläge beim Eintippen einer Lieblingsmarke: `angebote/vorschlag.js`. Märkte in den Niederlanden bleiben außen vor. Prüfen mit `npm test` in `angebote/build`. Nach Änderungen an der App `V` in `angebote/sw.js` erhöhen.
 
 Daten Paddsööker: © OpenStreetMap-Mitwirkende, waymarkedtrails.org, BRouter, FOSSGIS-OSRM, Nominatim, Wikipedia.
 

@@ -51,7 +51,7 @@ function filter() {
 }
 const SEITEN = {
   angebote: () => `${hinweis()}<section><h2>Alle Angebote</h2><label class="nur-vorlesen" for="suche">Angebote durchsuchen</label><input id="suche" type="search" placeholder="Produkt oder Marke suchen" value="${e(text)}" autocomplete="off" autocapitalize="off" enterkeyhint="search"><div id="filter">${filter()}</div><div id="liste">${liste()}</div></section>`,
-  lieblinge: () => `<section><h2>Lieblingsmarken</h2><form id="neu"><label for="marke">Marke oder Artikel</label><div><input id="marke" maxlength="60" placeholder="z. B. Kiste Becks" autocomplete="off" enterkeyhint="done"><button class="taste">Merken</button></div><p id="fehler" role="alert">${e(meldung)}</p></form>
+  lieblinge: () => `<section><h2>Lieblingsmarken</h2><form id="neu"><label for="marke">Marke oder Artikel</label><div><input id="marke" maxlength="60" placeholder="z. B. Kiste Becks" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done"><button class="taste">Merken</button></div><ul id="vor" aria-label="Vorschläge" aria-live="polite"></ul><p id="fehler" role="alert">${e(meldung)}</p></form>
     <p class="klein">Es geht auch genauer: „Kiste Bier“, „6er Träger Cola“, „große Flasche Whisky“. Die Liste bleibt auf diesem Gerät.</p></section>${lieblinge.map((l, i) => { const t = treffer(l); return `<section class="liebling"><h2>${e(l)} <button data-weg="${i}" aria-label="${e(l)} entfernen">Entfernen</button></h2>${t.length ? t.map(karte).join('') : '<p class="nichts">Zurzeit nicht im Angebot.</p>'}</section>`; }).join('')}`,
   maerkte: () => { const ketten = Object.keys(daten.ketten).filter(naechster).sort((a, b) => naechster(a).km - naechster(b).km);
     return `<section><h2>Märkte und Prospekte</h2>${ketten.map(k => { const c = kette(k), m = daten.maerkte.filter(x => x.kette === k), n = gueltig().filter(a => a.k === k).length, u = sicher(c.prospekt);
@@ -67,17 +67,24 @@ function zeichnen() {
 const nurListe = () => { const l = [...document.querySelectorAll('#filter .wahl')].map(x => x.scrollLeft); $('#filter').innerHTML = filter(); const z = [...document.querySelectorAll('#filter .wahl')]; z.forEach((x, i) => { const w = l.length === z.length ? l[i] : x.getAttribute('aria-label') === 'Getränke schnell finden' ? l[0] : 0, b = x.querySelector('[aria-pressed=true]'); x.scrollLeft = w || 0; if (b && (b.offsetLeft < x.scrollLeft || b.offsetLeft + b.offsetWidth > x.scrollLeft + x.clientWidth)) x.scrollLeft = b.offsetLeft - 60; }); $('#liste').innerHTML = liste(); };
 addEventListener('hashchange', () => { meldung = ''; zeichnen(); scrollTo(0, 0); });
 let warte;
-inhalt.oninput = ev => { if (ev.target.id === 'suche') { clearTimeout(warte); warte = setTimeout(() => { text = ev.target.value; anzahl = 60; if ($('#liste')) nurListe(); }, 120); } };
-inhalt.onkeydown = ev => { if (ev.target.id === 'suche' && ev.key === 'Enter') ev.target.blur(); };
-inhalt.onsubmit = ev => {
-  ev.preventDefault(); const w = $('#marke').value.replace(/\s+/g, ' ').trim();
+const vorschlaege = s => { const g = gueltig(); return Vorschlag.finde(s, daten.angebote, lieblinge).map(x => { const n = g.filter(a => Passen.passt(x, a)).length; return `<li><button type="button" data-vor="${e(x)}">${e(x)}${n ? ` <small>${n}-mal im Angebot</small>` : ''}</button></li>`; }).join(''); };
+function merken(roh) {
+  const w = roh.replace(/\s+/g, ' ').trim();
   if (!Passen.lesen(w).muss.length) meldung = w ? 'Bitte auch die Marke oder den Artikel nennen, zum Beispiel „Kiste Becks“.' : 'Bitte eine Marke oder einen Artikel eintragen.';
   else if (lieblinge.some(l => Passen.flach(l) === Passen.flach(w))) meldung = `„${w}“ steht schon auf deiner Liste.`;
   else { lieblinge.unshift(w); meldung = schreib('angebote-lieblinge', lieblinge) ? '' : 'Dein Browser erlaubt kein Speichern. Die Liste gilt nur, bis du die App schließt.'; }
-  zeichnen(); $('#marke').focus();
+  zeichnen();
+}
+inhalt.oninput = ev => {
+  if (ev.target.id === 'marke' && daten) { $('#vor').innerHTML = vorschlaege(ev.target.value); $('#fehler').textContent = meldung = ''; }
+  if (ev.target.id === 'suche') { clearTimeout(warte); warte = setTimeout(() => { text = ev.target.value; anzahl = 60; if ($('#liste')) nurListe(); }, 120); } };
+inhalt.onkeydown = ev => { if (ev.target.id === 'suche' && ev.key === 'Enter') ev.target.blur(); };
+inhalt.onsubmit = ev => {
+  ev.preventDefault(); merken($('#marke').value); $('#marke').focus();
 };
 inhalt.onclick = ev => {
   const b = ev.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.vor) return merken(d.vor);
   if (d.weg) { lieblinge.splice(+d.weg, 1); schreib('angebote-lieblinge', lieblinge); return zeichnen(); }
   if (d.leer) { wahl.sorte = wahl.pack = ''; anzahl = 60; schreib('angebote-wahl', wahl); }
   else if (d.schnell) { const [, s, p] = SCHNELL[d.schnell], an = wahl.sorte === s && wahl.pack === p; Object.assign(wahl, { sorte: an ? '' : s, pack: an ? '' : p, gruppe: '' }); anzahl = 60; schreib('angebote-wahl', wahl); }
@@ -85,7 +92,8 @@ inhalt.onclick = ev => {
   nurListe();
 };
 const hole = u => fetch(u).then(r => r.ok ? r.json() : null).then(d => Array.isArray(d?.maerkte) && Array.isArray(d.angebote) ? d : null).catch(() => null);
-const nimm = d => { if (d && (!daten || d.stand > daten.stand)) { const tippt = document.activeElement?.id === 'marke'; daten = d; if (!tippt) zeichnen(); } };
+const nimm = d => { if (d && (!daten || d.stand > daten.stand)) { const tippt = document.activeElement?.id === 'marke'; // Ältere Stände enthalten noch niederländische Märkte
+  d.maerkte = d.maerkte.filter(m => !m.nl); const da = new Set(d.maerkte.map(m => m.kette)); d.angebote = d.angebote.filter(a => da.has(a.k)); daten = d; if (!tippt) zeichnen(); } };
 Promise.all([hole('daten.json').then(nimm), hole(QUELLE).then(nimm)]).then(() => { if (!daten) { $('#stand').textContent = 'Keine Daten'; inhalt.innerHTML = '<p class="nichts">Die Angebote konnten nicht geladen werden. Bitte die Internetverbindung prüfen und die Seite neu öffnen.</p>'; } });
 // Bleibt die App im Hintergrund offen, beim Zurückkehren neu nachsehen
 document.addEventListener('visibilitychange', () => { if (!document.hidden && daten) hole(QUELLE).then(nimm); });

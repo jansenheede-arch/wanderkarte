@@ -2,7 +2,7 @@
 export const MITTE = { lat: 52.9813, lon: 7.2423, km: 25 }; // Neuheede-Siedlung, Heede
 const SERVER = ['https://overpass-api.de', 'https://overpass.private.coffee', 'https://overpass.kumi.systems', 'https://overpass.openstreetmap.fr'];
 
-export const ARTEN = ['Deutsch & Regional', 'Niederländisch', 'Italienisch & Pizza', 'Griechisch & Balkan', 'Türkisch & Döner', 'Asiatisch', 'Steak & Grill', 'Fisch', 'International', 'Imbiss & Burger', 'Café & Eis', 'Kneipe & Bar', 'Weitere Restaurants'];
+export const ARTEN = ['Deutsch & Regional', 'Italienisch & Pizza', 'Griechisch & Balkan', 'Türkisch & Döner', 'Asiatisch', 'Steak & Grill', 'Fisch', 'International', 'Imbiss & Burger', 'Café & Eis', 'Kneipe & Bar', 'Weitere Restaurants'];
 
 // Grobe Lage der Staatsgrenze, nur für Einträge ohne Land, Telefon oder Website
 const grenze = lat => lat < 52.86 ? 7.075 : lat < 52.93 ? 7.075 + (lat - 52.86) * 1.78 : 7.207;
@@ -27,19 +27,17 @@ const NAME = [
 ];
 const treffer = (liste, text) => liste.find(([r]) => r.test(text))?.[1];
 export function art(t) {
-  const land = t.nl;
   if (/^(ice_cream)$/.test(t.amenity)) return 'Café & Eis';
   const kueche = (t.cuisine || '').toLowerCase().split(';').map(s => s.trim());
   const mischung = kueche.length > 3;                       // „alles Mögliche“ sagt wenig aus: nur das Erste zählt
   const k = mischung ? treffer(KUECHE, kueche[0]) : treffer(KUECHE, kueche.join(';'));
   if (t.amenity === 'cafe') return k && !/Imbiss/.test(k) ? k : 'Café & Eis';
-  if (/regional|german/.test(kueche[0]) && t.amenity !== 'fast_food') return land ? 'Niederländisch' : 'Deutsch & Regional';
+  if (/regional|german/.test(kueche[0]) && t.amenity !== 'fast_food') return 'Deutsch & Regional';
   const n = k || treffer(NAME, t.name || '');
   if (n) return n;
   if (t.amenity === 'fast_food') return 'Imbiss & Burger';
   if (/^(pub|bar|biergarten)$/.test(t.amenity)) return 'Kneipe & Bar';
   if (/international/.test(kueche.join())) return 'International';
-  if (land) return 'Niederländisch';
   if (/gast(hof|haus|st[äa]tte)|landg|landhaus|hof\b|zu[mr] |m[üu]hle|krug|schleuse|hotel|^alte/i.test(t.name || '')) return 'Deutsch & Regional';
   return 'Weitere Restaurants';
 }
@@ -59,10 +57,11 @@ export function aufbereiten(elemente, zusatz = {}) {
     if (z.weg) continue;
     const tel = z.tel || t.phone || t['contact:phone'] || '';
     const nl = t['addr:country'] ? t['addr:country'] === 'NL' : /^\+31|^0031/.test(tel) || /^\d{4} ?[A-Z]{2}$/.test(t['addr:postcode'] || '') || /\.nl(\/|$)/.test(t.website || t['contact:website'] || '') || !/\.de(\/|$)|^\+49/.test((t.website || t['contact:website'] || '') + ' ' + tel) && !/^\+49|^0049/.test(tel) && lon < grenze(lat);
+    if (nl) continue;                                        // Betriebe in den Niederlanden bleiben außen vor
     let web = z.web ?? (t['website:menu'] || t['menu:url'] || t.website || t['contact:website'] || '');
     if (web && !/^https?:/i.test(web)) web = 'https://' + web;
     orte.push({
-      id, name: (z.name || t.name).replace(/\s+/g, ' ').trim(), art: z.art || art({ ...t, nl }), km: Math.round(km * 10) / 10, lat: +lat.toFixed(5), lon: +lon.toFixed(5), nl,
+      id, name: (z.name || t.name).replace(/\s+/g, ' ').trim(), art: z.art || art(t), km: Math.round(km * 10) / 10, lat: +lat.toFixed(5), lon: +lon.toFixed(5),
       ort: t['addr:city'] || t['addr:village'] || '', str: z.str || [t['addr:street'], t['addr:housenumber']].filter(Boolean).join(' '), plz: t['addr:postcode'] || '',
       tel, zeiten: z.zeiten || t.opening_hours || '', web, ...(e.ungefaehr ? { ungefaehr: true } : {}),
     });
@@ -79,7 +78,7 @@ export function aufbereiten(elemente, zusatz = {}) {
   // Fehlt der Ort, gilt der des nächstgelegenen Betriebs mit Adresse (höchstens 3 km entfernt).
   for (const o of aus) if (!o.ort) {
     let best = 3;
-    for (const p of aus) if (p.ort && !p.geraten) { const d = Math.hypot((p.lat - o.lat) * 111, (p.lon - o.lon) * 67); if (d < best && p.nl === o.nl) { best = d; o.ort = p.ort; o.geraten = true; } }
+    for (const p of aus) if (p.ort && !p.geraten) { const d = Math.hypot((p.lat - o.lat) * 111, (p.lon - o.lon) * 67); if (d < best) { best = d; o.ort = p.ort; o.geraten = true; } }
   }
   return aus;
 }

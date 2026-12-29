@@ -9,7 +9,7 @@ const tag = d => new Date(d + (d.length === 10 ? 'T12:00' : '')).toLocaleDateStr
 const zahl = o => o.karte ? o.karte.gruppen.reduce((s, g) => s + g.gerichte.length, 0) : 0;
 const sicher = u => /^https?:\/\//i.test(u || '') ? e(u) : '';
 const merk = { lies: () => { try { return JSON.parse(localStorage.speisekarten || '{}'); } catch { return {}; } }, schreib() { try { localStorage.speisekarten = JSON.stringify(wahl); } catch {} } };
-const wahl = { art: '', land: '', nur: true, folge: 'nah', ...merk.lies() };
+const wahl = { art: '', nur: true, folge: 'nah', ...merk.lies() };
 let daten = null, text = '', hoehe = 0, offen = {}, voll = false;
 
 const symbol = { karte: '<path d="M12 21s-7-6-7-11.500a7 7 0 0 1 14 0C19 15 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/>', tel: '<path d="M6 3h3.500l1.500 5-2.500 1.500a12 12 0 0 0 6 6L16 13l5 1.500V18a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/>', netz: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/>', lupe: '<circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/>' };
@@ -31,7 +31,7 @@ function spanne(o) {
   const p = o.karte.gruppen.flatMap(g => g.gerichte.map(x => x.p[0])).sort((a, b) => a - b), m = p[Math.floor(p.length / 2)];
   return p.length > 7 ? `, meist um ${Math.round(m)} €` : '';
 }
-const auswahl = () => daten.orte.filter(o => (!wahl.land || (wahl.land === 'nl') === !!o.nl) && (!wahl.nur || o.karte));
+const auswahl = () => daten.orte.filter(o => !wahl.nur || o.karte);
 const knopf = (n, w, t, zusatz = '') => `<button data-${n}="${e(w)}" aria-pressed="${String(wahl[n]) === String(w)}">${e(t)}${zusatz}</button>`;
 
 function uebersicht() {
@@ -39,8 +39,8 @@ function uebersicht() {
   const arten = daten.arten.filter(a => jeArt[a]);
   if (wahl.art && !jeArt[wahl.art] && !text) wahl.art = '';
   let h = `<div class="wahl" role="group" aria-label="Art der Küche">${knopf('art', '', 'Alle', ` <small>${orte.length}</small>`)}${arten.map(a => knopf('art', a, a, ` <small>${jeArt[a].length}</small>`)).join('')}</div>
-    <div class="wahl klein" role="group" aria-label="Filter">${knopf('nur', 'true', 'Mit Speisekarte')}${knopf('nur', 'false', 'Alle Betriebe')}${knopf('land', '', 'Beide Länder')}${knopf('land', 'de', 'Deutschland')}${knopf('land', 'nl', 'Niederlande')}</div>`;
-  if (text.trim()) h += treffer(daten.orte.filter(o => (!wahl.land || (wahl.land === 'nl') === !!o.nl) && (!wahl.art || o.art === wahl.art))); // auch Betriebe ohne Karte, sonst wirken sie wie vergessen
+    <div class="wahl klein" role="group" aria-label="Filter">${knopf('nur', 'true', 'Mit Speisekarte')}${knopf('nur', 'false', 'Alle Betriebe')}</div>`;
+  if (text.trim()) h += treffer(daten.orte.filter(o => !wahl.art || o.art === wahl.art)); // auch Betriebe ohne Karte, sonst wirken sie wie vergessen
   else {
     const zeigen = wahl.art ? [wahl.art] : arten;
     h += zeigen.map(a => { const l = jeArt[a] || [], kurz = !wahl.art && !offen[a] && l.length > 8 ? l.slice(0, 6) : l;
@@ -50,7 +50,7 @@ function uebersicht() {
 }
 function treffer(orte) {
   const r = Suche.suchen(orte, text), mit = r.filter(x => x.gerichte.length && !(x.betrieb && x.gerichte.length === zahl(x.o))), namen = r.filter(x => x.betrieb).sort((a, b) => !!b.o.karte - !!a.o.karte), n = mit.reduce((s, x) => s + x.gerichte.length, 0);
-  if (!r.length) return `<p class="leer">Nichts gefunden für „${e(text)}“.${wahl.art || wahl.land ? ' Vielleicht hilft ein weiterer Filter oben.' : ''}</p>`;
+  if (!r.length) return `<p class="leer">Nichts gefunden für „${e(text)}“.${wahl.art ? ' Vielleicht hilft ein weiterer Filter oben.' : ''}</p>`;
   let h = '';
   if (namen.length) h += `<section><h2>Betriebe <small>${namen.length}</small></h2><div class="betriebe">${namen.slice(0, voll ? 999 : 40).map(x => zeile(x.o)).join('')}</div></section>`;
   if (n) {
@@ -69,7 +69,7 @@ function treffer(orte) {
 function betrieb(o) {
   const k = o.karte, ziel = `https://www.google.com/maps/dir/?api=1&destination=${o.ungefaehr ? encodeURIComponent([o.name, o.str, o.plz + ' ' + o.ort].join(', ')) : o.lat + ',' + o.lon}`, web = sicher(o.web), tel = (o.tel || '').split(';')[0].trim();
   let h = `<div class="angaben"><p>${e(o.art)} · ${km(o.km)}</p><p>${e([o.str, [o.plz, o.ort].filter(Boolean).join(' ')].filter(Boolean).join(', '))}</p>${o.zeiten ? `<p>Geöffnet: ${e(zeiten(o.zeiten))}</p>` : ''}</div>
-    <div class="tasten"><a href="${ziel}" target="_blank" rel="noopener">${svg('karte')}Route</a>${tel ? `<a href="tel:${e(tel.replace(/[^\d+]/g, ''))}">${svg('tel')}Anrufen</a>` : ''}${web ? `<a href="${web}" target="_blank" rel="noopener">${svg('netz')}Website</a>` : ''}${k ? '' : `<a href="https://www.google.com/search?q=${encodeURIComponent(o.name + ' ' + o.ort + (o.nl ? ' menukaart' : ' Speisekarte'))}" target="_blank" rel="noopener">${svg('lupe')}Karte suchen</a>`}</div>`;
+    <div class="tasten"><a href="${ziel}" target="_blank" rel="noopener">${svg('karte')}Route</a>${tel ? `<a href="tel:${e(tel.replace(/[^\d+]/g, ''))}">${svg('tel')}Anrufen</a>` : ''}${web ? `<a href="${web}" target="_blank" rel="noopener">${svg('netz')}Website</a>` : ''}${k ? '' : `<a href="https://www.google.com/search?q=${encodeURIComponent(o.name + ' ' + o.ort + ' Speisekarte')}" target="_blank" rel="noopener">${svg('lupe')}Karte suchen</a>`}</div>`;
   if (!k) {
     const grund = { 'nicht erreichbar': 'Die Website des Betriebs war bei der letzten Prüfung nicht erreichbar.', 'gesperrt': 'Die Website des Betriebs erlaubt kein automatisches Auslesen.', 'keine Preise': 'Auf der Website des Betriebs wurde keine lesbare Karte mit Preisen gefunden.', unvollstaendig: 'Die Karte ließ sich diesmal nicht vollständig lesen.' }[o.problem] || 'Für diesen Betrieb ist keine eigene Website bekannt.';
     return h + `<div class="hinweis"><b>Keine Speisekarte vorhanden</b>${grund} Beim nächsten Durchlauf wird wieder nachgesehen.</div>`;
@@ -120,13 +120,13 @@ inhalt.onclick = ev => {
   const b = ev.target.closest('button'); if (!b) return; const d = b.dataset;
   if (d.zu) return document.getElementById(d.zu)?.scrollIntoView();
   if (d.mehr) offen[d.mehr] = true; else if (d.voll) voll = true;
-  else for (const n of ['art', 'land', 'nur', 'folge']) if (n in d) { wahl[n] = n === 'nur' ? d[n] === 'true' : d[n]; merk.schreib(); }
+  else for (const n of ['art', 'nur', 'folge']) if (n in d) { wahl[n] = n === 'nur' ? d[n] === 'true' : d[n]; merk.schreib(); }
   zeichnen();
 };
 
 // Mitgelieferter Stand sofort, danach der neueste aus dem Netz
 const hole = u => fetch(u).then(r => r.ok ? r.json() : null).then(d => Array.isArray(d?.orte) && d.orte.length ? d : null).catch(() => null);
-const nimm = d => { if (d && (!daten || d.stand > daten.stand)) { daten = d; vorher === null ? wechsel() : zeichnen(); } };
+const nimm = d => { if (d && (!daten || d.stand > daten.stand)) { d.orte = d.orte.filter(o => !o.nl); daten = d; vorher === null ? wechsel() : zeichnen(); } };
 Promise.all([hole('daten.json').then(nimm), hole(QUELLE).then(nimm)]).then(() => { if (!daten) { $('#stand').textContent = 'Keine Daten'; inhalt.innerHTML = '<p class="leer">Die Speisekarten konnten nicht geladen werden. Bitte die Internetverbindung prüfen und die Seite neu öffnen.</p>'; } });
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js');
 }

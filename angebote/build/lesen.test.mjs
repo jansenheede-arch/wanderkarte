@@ -1,6 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import * as L from './lesen.mjs';
 test('Zahlen und Gruppen', () => { assert.equal(L.zahl('1,49 €'), 1.49); assert.equal(L.zahl('1.299,00'), 1299); assert.equal(L.zahl('0.99*'), .99); assert.equal(L.gruppe("Beck's Pils"), 'Bier, Wein & Spirituosen'); assert.equal(L.gruppe('Ferrero nutella'), 'Süßes & Knabbern'); });
-test('Aktionen', () => { assert.equal(L.aktion('1+1 GRATIS'), '1 + 1 gratis'); assert.equal(L.aktion('2 voor 5,99'), '2 für 5,99 €'); assert.equal(L.aktion('2e HALVE PRIJS'), '2. zum halben Preis'); assert.equal(L.aktion('25 % KORTING'), '25 % Rabatt'); });
 test('Unbrauchbares', () => { assert.equal(L.angebot({ n: 'Milch', p: 0 }), null); assert.equal(L.angebot({ n: 'Milch', p: 1, alt: .9 }).alt, undefined); assert.equal(L.angebot({ n: 'Ben & Jerry’s', r: '1 + 1 gratis' }).r, '1 + 1 gratis'); });
 test('Combi', () => {
   const k = (alt) => `<li\nclass="product-card " ><a href="/becks_4504012542.html" class="product-card__poster__link"></a><a href="/x.html" class="product-card__name__link"> Beck&#039;s Pils </a><small class="product-card__weight">24 x 0,33 l</small><div class="product-card__price--current" > <strong> 9,99 € </strong> </div>${alt}<div class="product-card__bulk-price"> 1,26 €/1 l </div></li>`;

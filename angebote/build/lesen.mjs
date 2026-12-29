@@ -25,7 +25,7 @@ export function angebot({ n, b, p, alt, e, von, bis, url, app, r, g }) {
 }
 const laut = s => s && s === s.toUpperCase() && s.length > 4 ? s.toLowerCase().replace(/(^|[\s\-/&.])([a-zäöü])/g, (m, a, c) => a + c.toUpperCase()) : s || '';
 
-/** ALDI Nord und Niederlande: eingebettete Daten der Angebotsseite */
+/** ALDI Nord: eingebettete Daten der Angebotsseite */
 export function aldi(html, basis) {
   const m = html.match(/__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/); if (!m) return [];
   const roh = JSON.parse(m[1]).props?.pageProps?.apiData; if (!roh) return [];
@@ -37,8 +37,6 @@ export function aldi(html, basis) {
   }
   return aus.filter(Boolean);
 }
-// Niederländische Aktionen auf Deutsch
-export const aktion = s => { const k = x => x.trim().toLowerCase(); let m; const t = rein(s); if ((m = k(t).match(/^(\d+) voor$/))) return `${m[1]} zum Aktionspreis`; if ((m = k(t).match(/^(\d+) voor €? ?([\d.,]+)/))) return `${m[1]} für ${komma(zahl(m[2]))} €`; if ((m = k(t).match(/(\d+) ?\+ ?(\d+) ?gratis/))) return `${m[1]} + ${m[2]} gratis`; if (/2e halve prijs/i.test(t)) return '2. zum halben Preis'; if (/2e gratis/i.test(t)) return '2. gratis'; if ((m = k(t).match(/(\d+) ?% ?korting/))) return `${m[1]} % Rabatt`; if ((m = k(t).match(/([\d.,]+) korting/))) return `${komma(zahl(m[1]))} € Rabatt`; return t.toLowerCase().replace('gratis', 'gratis').replace('korting', 'Rabatt').replace('halve prijs', 'halber Preis'); };
 const datum = s => { if (!s) return ''; if (/^\d{4}-\d\d-\d\d(T00:00:00)?$/.test(s)) return s.slice(0, 10); const d = new Date(s); return isNaN(d) ? '' : d.toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' }); };
 
 /** Kaufland: Daten der Übersicht; Kundenkartenpreise zusätzlich als eigenes Angebot */
@@ -60,48 +58,6 @@ export function ausschnitt(s, i) {
   for (let j = i; j < s.length; j++) { const c = s[j]; if (text) { if (c === '\\') j++; else if (c === '"') text = false; } else if (c === '"') text = true; else if (c === '{') tiefe++; else if (c === '}' && !--tiefe) return JSON.parse(s.slice(i, j + 1)); }
   return null;
 }
-/** Nuxt legt Daten als Liste mit Verweisen ab; hier wieder zusammensetzen */
-export function nuxt(html) {
-  const m = html.match(/__NUXT_DATA__"[^>]*>([\s\S]*?)<\/script>/); if (!m) return null;
-  const a = JSON.parse(m[1]), da = new Map();
-  return (function r(i) {
-    if (typeof i !== 'number' || i < 0) return null; if (da.has(i)) return da.get(i);
-    const v = a[i]; if (v === null || typeof v !== 'object') return v;
-    if (Array.isArray(v)) { if (typeof v[0] === 'string') return v.length > 1 && typeof v[1] === 'number' ? r(v[1]) : null; const o = []; da.set(i, o); for (const x of v) o.push(r(x)); return o; }
-    const o = {}; da.set(i, o); for (const k in v) o[k] = r(v[k]); return o;
-  })(0);
-}
-const sammle = (wurzel, passt) => { const aus = [], da = new Set(); (function w(x) { if (!x || typeof x !== 'object' || da.has(x)) return; da.add(x); if (passt(x)) aus.push(x); for (const k in x) w(x[k]); })(wurzel); return aus; };
-export function jumbo(html) {
-  const da = new Set();
-  return sammle(nuxt(html), x => x.id && x.title && Array.isArray(x.tags) && x.start?.iso).filter(x => x.active !== false && !x.hidden && !da.has(x.id) && da.add(x.id)).map(x => {
-    const tag = x.tags.find(t => t && !t.inverse)?.text || '', fest = tag.match(/^voor\s+([\d.,]+)/i), online = x.tags.some(t => /alleen online/i.test(t?.text || ''));
-    return tag && !/\?$/.test(x.title) ? angebot({ n: x.title, b: [x.subtitle, online ? 'nur online' : ''].filter(Boolean).join(', '), p: fest ? zahl(fest[1]) : 0, r: fest ? '' : aktion(tag), von: datum(x.start.iso), bis: datum(x.end?.iso), url: x.url ? 'https://www.jumbo.com' + x.url : '' }) : null;
-  }).filter(Boolean);
-}
-export function poiesz(html) {
-  const da = new Set();
-  return sammle(nuxt(html), x => x.id && x.title && x.validFrom && x.price && 'offerFrom' in x.price).filter(x => !da.has(x.id) && da.add(x.id)).map(x => {
-    const z = x.price, eins = z.offerFrom === z.offerTo && z.regularFrom === z.regularTo, marke = x.products?.[0]?.brand;
-    const r = x.mechanism && /\+|halve|gratis|korting|voor/i.test(x.mechanism.line1 + x.mechanism.line2) ? aktion([x.mechanism.line1, x.mechanism.line2].filter(Boolean).join(' ')) : '';
-    return angebot({ n: marke && !x.title.toLowerCase().includes(marke.toLowerCase()) && x.products.every(p => p.brand === marke) ? laut(marke) + ' ' + x.title : x.title, b: [x.subtitle, x.packaging].filter(Boolean).join(', '), p: eins ? z.offerFrom : 0, alt: z.regularFrom, r: r || (eins ? '' : z.offerFrom ? `ab ${komma(z.offerFrom)} €` : ''), von: datum(x.validFrom), bis: datum(x.validUntil), url: 'https://webwinkel.poiesz-supermarkten.nl/aanbiedingen/' + x.id });
-  }).filter(Boolean);
-}
-export function plus(json) {
-  const da = new Set();
-  return sammle(json, x => 'NewPrice' in x && (x.ProductName || x.Brand)).filter(x => { const k = x.Slug || x.ProductName; return !da.has(k) && da.add(k); }).map(x => {
-    const stumpf = /(^| )(van|en|of|met|de|het)$/i.test([x.Brand, x.ProductName].filter(Boolean).join(' ').trim()) && !/^\d/.test(x.Slug || '0') ? x.Slug.replace(/-\d+$/, '').replace(/-/g, ' ').replace(/^uit de keuken van /, '').replace(/^plus /, 'PLUS ') : '', n = stumpf || [x.Brand, x.ProductName].filter(Boolean).join(' '), doppelt = x.Brand && (x.ProductName || '').toLowerCase().includes(x.Brand.toLowerCase()), r = x.DisplayInfo_Label;
-    return angebot({ n: doppelt ? x.ProductName : n, b: [x.Subtitle, x.PromotionPackage].filter(Boolean).join(', '), p: x.NewPrice, alt: Math.max(+x.PriceOriginal || 0, +x.PriceOriginal_Lowest || 0), r: r ? aktion(r) : '', von: x.StartDate, bis: x.EndDate, url: 'https://www.plus.nl/' + (x.IsProduct ? 'product/' : 'aanbiedingen/') + x.Slug });
-  }).filter(Boolean);
-}
-export function lidlNl(html) {
-  return [...html.matchAll(/data-grid-data="([^"]*)"/g)].map(m => {
-    let x; try { x = JSON.parse(m[1].replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')); } catch { return null; }
-    const c = Object.values(x.regionsPrices || {})[0]?.currentPrice || x.price; if (!c?.price || c.endDate > '2100') return null;   // ohne Ende: normaler Preis
-    return angebot({ n: x.fullTitle || x.title, b: c.packaging?.text, p: c.price, alt: c.oldPrice, e: c.basePrice?.text, von: datum(c.startDate), bis: datum(c.endDate), url: x.canonicalUrl ? 'https://www.lidl.nl' + x.canonicalUrl : '' });
-  }).filter(Boolean);
-}
-
 /** Lidl-Prospekt: Artikel mit eigener Seite im Onlineshop */
 export const lidlShop = f => Object.values(f.products || {}).map(x => angebot({ n: x.title, p: x.price, von: f.offerStartDate?.slice(0, 10), bis: f.offerEndDate?.slice(0, 10), url: x.url?.split('?')[0] })).filter(Boolean);
 /** Lidl-Prospekt als PDF (pdftotext -bbox-layout). Ein Preis zählt nur, wenn Menge mal Grundpreis ihn bestätigt. */

@@ -14,6 +14,7 @@ const tage = (a, b) => (Date.parse(b) - Date.parse(a)) / 864e5;
 
 let alt = { orte: [] };
 try { const r = process.env.ALTE_DATEN && await fetch(process.env.ALTE_DATEN); alt = r?.ok ? await r.json() : await json('../daten.json'); } catch { console.log('Keine früheren Daten'); }
+alt.orte = alt.orte.filter(o => !o.nl); // ältere Stände enthalten noch niederländische Betriebe
 const altNach = new Map(alt.orte.map(o => [o.id, o]));
 
 const elemente = await holen(), zusatz = await json('zusatz.json'); // zusatz: Korrekturen je Betrieb (web, art, weg); web "" heißt: Adresse gehört nicht mehr dem Betrieb, karte false: Karte ist nicht verlässlich lesbar; name, str, tel, zeiten: berichtigte Angaben; emsland: Seite bei speisen.emsland.app, falls der Betrieb selbst keine Karte zeigt; neu: Betriebe, die in OpenStreetMap fehlen
@@ -95,12 +96,12 @@ async function pdf(url) {
 }
 
 async function lesen(o, startUrl, frist) {
-  const ctx = await browser.newContext({ userAgent: ua, locale: o.nl ? 'nl-NL' : 'de-DE', viewport: { width: 1280, height: 1600 } });
+  const ctx = await browser.newContext({ userAgent: ua, locale: 'de-DE', viewport: { width: 1280, height: 1600 } });
   const seite = await ctx.newPage(); seite.setDefaultTimeout(20e3);
   await seite.route('**/*', r => /^(media|font)$/.test(r.request().resourceType()) || /googletagmanager|google-analytics|doubleclick|facebook\.net/.test(r.request().url()) ? r.abort() : r.continue());
   const besucht = new Set(), funde = [], bilder = new Map(); let fehler = '', gesperrt = false, geladen = 0;
   const norm = u => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
-  const fremd = new RegExp(o.nl ? '/(en|de|fr|pl)(/|$)' : '/(en|nl|fr|pl|ru)(/|$)');
+  const fremd = /\/(en|nl|fr|pl|ru)(\/|$)/;
   const liste = [{ url: startUrl, w: 99, pdf: /\.pdf($|\?)/i.test(startUrl), bild: /\.(jpe?g|png|webp)$/i.test(startUrl) }];
   try {
     while (liste.length && besucht.size < 16 && Date.now() < frist) {
@@ -169,7 +170,7 @@ async function suchen(o) {
   const w = umlaut(o.name).replace(/&/g, ' ').split(/[^a-z0-9]+/).filter(Boolean), ort = umlaut(o.ort.replace(/\(.*/, '')).split(/[^a-z0-9]+/).filter(Boolean);
   const kern = w.filter(x => !/^(restaurant|gaststaette|hotel|gasthof|pizzeria|cafetaria|snackbar|eiscafe|cafe|imbiss|zur|zum|de|het|der|die|t)$/.test(x)), namen = new Set([w.join('-'), w.join('')]);
   if (kern.length && kern.join('').length >= 4) { namen.add(kern.join('-')); namen.add(kern.join('')); if (/restaurant|taverna|steak/i.test(o.name) || /Griech|Ital|Asiat/.test(o.art)) namen.add('restaurant-' + kern.join('-')); if (/Ital/.test(o.art)) namen.add('pizzeria-' + kern.join('-')); }
-  const end = o.nl ? '.nl' : '.de', kand = new Set();
+  const end = '.de', kand = new Set();
   for (const n of namen) { if (!w.join('').includes(ort.join(''))) { kand.add(n + '-' + ort.join('-') + end); kand.add(n.replace(/-/g, '') + ort.join('') + end); } if (n.length >= 6) kand.add(n + end); }
   for (const h of [...kand].slice(0, 14)) {
     if (!await dns.lookup(h).catch(() => null)) continue;
