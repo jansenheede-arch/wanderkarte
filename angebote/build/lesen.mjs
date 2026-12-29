@@ -23,7 +23,7 @@ export function angebot({ n, b, p, alt, e, von, bis, url, app, r, g }) {
   if (n.length < 3 || !/[a-zäöü]{2}/i.test(n) || !(p > .04 && p < 3000) && !r) return null;
   return { n, ...(b && b !== n ? { b } : {}), ...(p ? { p } : {}), ...(r ? { r } : {}), ...(p && alt > p && alt < p * 6 ? { alt } : {}), ...(e ? { e: rein(e).slice(0, 60) } : {}), ...(von ? { von } : {}), ...(bis ? { bis } : {}), ...(url ? { url } : {}), ...(app ? { app: true } : {}), g: g || gruppe(n, b) };
 }
-const laut = s => s && s === s.toUpperCase() && s.length > 4 ? s.toLowerCase().replace(/(^|[\s\-/&.'’])([a-zäöü])/g, (m, a, c) => a + c.toUpperCase()) : s || '';
+const laut = s => s && s === s.toUpperCase() && s.length > 4 ? s.toLowerCase().replace(/(^|[\s\-/&.])([a-zäöü])/g, (m, a, c) => a + c.toUpperCase()) : s || '';
 
 /** ALDI Nord und Niederlande: eingebettete Daten der Angebotsseite */
 export function aldi(html, basis) {

@@ -1,5 +1,6 @@
 // Liest täglich die Angebote von den Seiten der Händler und schreibt aus/daten.json.
-// Braucht Google Chrome und pdftotext (poppler-utils). Einzelne Ketten: NUR=lidl,combi node sammeln.mjs
+// Braucht Google Chrome und pdftotext (poppler-utils). Lidl sendet sehr große Kopfdaten, daher --max-http-header-size.
+// Einzelne Ketten: NUR=lidl,combi node --max-http-header-size=262144 sammeln.mjs
 // Händler, die Programme abweisen (EDEKA, Netto, Marktkauf, Albert Heijn …), werden nicht gelesen; die App verlinkt dort die Angebotsseite.
 import { execFile } from 'node:child_process'; import { promisify } from 'node:util'; import fs from 'node:fs/promises'; import os from 'node:os'; import path from 'node:path';
 import { holen, ordnen, KETTEN, MITTE } from './maerkte.mjs'; import { erlaubt } from '../../speisekarten/build/karte.mjs'; import * as L from './lesen.mjs';
@@ -67,4 +68,4 @@ if (gelesen < sollen.length / 3) throw new Error('Zu wenig gelesen – Daten ble
 await fs.mkdir(new URL('aus/', import.meta.url), { recursive: true });
 const text = JSON.stringify({ stand: new Date().toISOString(), mitte: MITTE, ketten, maerkte, angebote }); await fs.writeFile(new URL('aus/daten.json', import.meta.url), text);
 if (process.env.PROBE) { const { brotliCompressSync } = await import('node:zlib'), z = brotliCompressSync(text).toString('base64'); for (let i = 0; i < z.length; i += 8000) console.log('DATEN: ' + z.slice(i, i + 8000)); }
-process.exit(0);
+process.stdout.write("\n", () => process.exit(0));
