@@ -1,5 +1,5 @@
 // Speisekarten offline: Netz zuerst, sonst der zuletzt geladene Stand. Räumt nur eigene Speicher auf.
-const V = 'speisekarten-v1';
+const V = 'speisekarten-v2';
 const DATEIEN = ['./', 'index.html', 'impressum.html', 'style.css', 'suche.js', 'app.js', 'daten.json', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'vendor/archivo.woff2'];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(DATEIEN)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('speisekarten-') && k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())));

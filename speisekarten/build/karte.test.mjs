@@ -69,3 +69,12 @@ test('Gerichtnummern und Aufpreise sind keine Preise', () => {
   assert.deepEqual(sieben([8.5, 10.5], 'Pizza'), [8.5, 10.5]);
   assert.deepEqual(sieben([24, 2.8], 'Riesling'), [24, 2.8]);
 });
+test('Ersatzkarten: Strukturdaten, Abschriften und eigene Betriebe', async () => {
+  const { emsland, abschrift, anzahl } = await import('./karte.mjs'), fs = await import('node:fs/promises');
+  const art = (n, b, p, li = '') => `<article class="x"><h4>${n}</h4>${b ? `<p>${b}</p>` : ''}${p ? `<div><span data-preis="true">${p}</span></div>` : ''}${li && `<ul>${li}</ul>`}</article>`, li = (n, p) => `<li><span>${n}</span><span>${p} €</span></li>`;
+  const k = emsland(`<section data-category-id="1"><h3>SUPPEN &amp; MEHR</h3>${art('GULASCHSUPPE MIT BROT', 'pikant i,2,1', '4,50 €')}${art('ohne', '', '')}${art('30 – Pizza Kebap', '', 'ab <!-- -->9,00 €', li('klein', '9,00') + li('groß', '11,00'))}${art('SCHOLLE', '', 'ab 11,20 €', li('paniert, mit Remoulade', '11,20') + li('mit Bratkartoffeln', '14,00'))}</section><p>Karte zuletzt geändert am <!-- -->4. März 2026</p>`);
+  assert.deepEqual(k, { gruppen: [{ name: 'Suppen & Mehr', gerichte: [{ n: 'Gulaschsuppe mit Brot', p: [4.5], b: 'pikant' }, { nr: '30', n: 'Pizza Kebap', p: [9, 11], b: 'klein / groß' }, { n: 'Scholle', p: [11.2], b: 'paniert, mit Remoulade' }, { n: 'Scholle', p: [14], b: 'mit Bratkartoffeln' }] }], datum: '2026-03-04' });
+  const z = JSON.parse(await fs.readFile(new URL('zusatz.json', import.meta.url), 'utf8'));
+  for (const f of await fs.readdir(new URL('karten/', import.meta.url))) { const a = abschrift(await fs.readFile(new URL('karten/' + f, import.meta.url), 'utf8')); assert.ok(anzahl(a.gruppen) > 50 && a.seite, f); assert.ok(Object.values(z).some(x => x.emsland === f.replace('.txt', '')), f); }
+  const o = aufbereiten([], z); assert.equal(o.length, z.neu.length); assert.ok(o.every(x => x.id.startsWith('x') && x.ort === 'Dörpen' && !x.nl && x.km < 8)); assert.equal(o.find(x => x.name === 'Istanbul Grill').art, 'Türkisch & Döner');
+});

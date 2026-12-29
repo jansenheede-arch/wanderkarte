@@ -54,7 +54,7 @@ Speisekarten mit Preisen im Umkreis von 25 km um Neuheede, gegliedert nach Art d
 
 `.github/workflows/speisekarten.yml` prüft montags und donnerstags alle Karten (`speisekarten/build/sammeln.mjs`): Betriebe aus OpenStreetMap, Gerichte und Preise von der Website des Betriebs (Seiten, PDF und per Texterkennung auch Bilder, robots.txt wird beachtet). Fehlt die Website in OpenStreetMap, werden naheliegende Domains probiert. Das Ergebnis liegt im Zweig `speisekarten-daten`; geänderte Preise zeigt die App 90 Tage lang mit dem alten Preis. Lässt sich eine Karte nicht lesen, bleibt der letzte Stand mit seinem Prüfdatum höchstens 60 Tage stehen. Das läuft erst, wenn die Datei auf `main` liegt.
 
-Betrieb berichtigen, umsortieren oder ausblenden: `speisekarten/build/zusatz.json` (Kennung aus der Adresszeile der App, z. B. `"n123": {"web": "https://…", "art": "Fisch", "weg": true}`). `speisekarten/daten.json` ist nur der mitgelieferte Anfangsstand. Prüfen mit `npm test` in `speisekarten/build`. Nach Änderungen an der App `V` in `speisekarten/sw.js` erhöhen.
+Betrieb berichtigen, umsortieren oder ausblenden: `speisekarten/build/zusatz.json` (Kennung aus der Adresszeile der App, z. B. `"n123": {"web": "https://…", "art": "Fisch", "weg": true}`). Fehlende Betriebe stehen dort unter `neu`. Hat ein Betrieb keine eigene Karte im Netz, liest `"emsland": "…"` seine Seite bei speisen.emsland.app; stehen dort nur Fotos, gilt die Abschrift in `speisekarten/build/karten/`. Meldet der Lauf „NEUE FOTOS“, die Abschrift erneuern. `speisekarten/daten.json` ist nur der mitgelieferte Anfangsstand. Prüfen mit `npm test` in `speisekarten/build`. Nach Änderungen an der App `V` in `speisekarten/sw.js` erhöhen.
 
 ## Angebote der Umgebung
 

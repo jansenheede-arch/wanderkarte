@@ -187,6 +187,42 @@ export function kartenLinks(links, basis) {
 }
 const decodeURIComponentSicher = s => { try { return decodeURIComponent(s); } catch { return s; } };
 
+/** speisen.emsland.app: Karte aus den Artikeln der Seite (die Strukturdaten nennen nur den kleinsten Preis), dazu das Datum der letzten Änderung */
+export function emsland(html) {
+  const flach = s => (s || '').replace(/<!--.*?-->/g, '').replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+  const klein = s => /[A-ZÄÖÜ]{4}/.test(s) ? s.split(' ').map(w => /[A-ZÄÖÜ]{3}/.test(w) && w === w.toUpperCase() ? /^(MIT|UND|ODER|VOM|VON|AUS|DER|DIE|DAS|AUF|ZUM)$/.test(w) ? w.toLowerCase() : w.toLowerCase().replace(/(^|[-/("„])([a-zäöü])/g, (m, a, c) => a + c.toUpperCase()) : w).join(' ') : s;
+  const euro = s => [...flach(s).matchAll(/(\d{1,3}(?:[.,]\d\d)?)\s*€/g)].map(m => +m[1].replace(',', '.')).filter(p => p > 0 && p < 400);
+  const gruppen = [], h = html.replace(/<script[\s\S]*?<\/script>/g, '');
+  for (const t of h.split(/<section(?=[^>]*data-category-id)/).slice(1)) {
+    const name = klein(flach(t.match(/<h3[^>]*>([\s\S]*?)<\/h3>/)?.[1])).replace(/^./, c => c.toUpperCase()), l = [];
+    for (const [, x] of t.matchAll(/<article[^>]*>([\s\S]*?)<\/article>/g)) {
+      const [, nr, n] = klein(flach(x.match(/<h4[^>]*>([\s\S]*?)<\/h4>/)?.[1])).match(/^(?:(\d{1,3}[a-z]?)\s*[–-]\s+)?(.*)$/), b = klein(flach(x.match(/<p[^>]*>([\s\S]*?)<\/p>/)?.[1])).replace(/(^|\s)(?:Weizen|[a-n]|\d{1,2})(?:,\s?(?:Weizen|[a-n]|\d{1,2}))*$/, ''); // ohne Kennziffern für Zusatzstoffe
+      const sorten = [...x.matchAll(/<li[^>]*>\s*<span[^>]*>([\s\S]*?)<\/span>([\s\S]*?)<\/li>/g)].map(m => [flach(m[1]), euro(m[2])[0]]).filter(s => s[1]), p = sorten.length ? sorten.map(s => s[1]) : euro(x.match(/<span data-preis[^>]*>([\s\S]*?)<\/span>/)?.[1]);
+      if (!n || !p.length) continue;
+      // „klein/groß“ passt als Preispaar in eine Zeile, längere Angaben werden eigene Einträge
+      if (sorten.length > 1 && sorten.some(s => s[0].length > 12)) for (const [s, q] of sorten) l.push({ ...(nr ? { nr } : {}), n, p: [q], b: [s, b].filter(Boolean).join(', ') });
+      else { const text = [b, sorten.length > 1 ? sorten.map(s => s[0]).join(' / ') : ''].filter(Boolean).join(' · '); l.push({ ...(nr ? { nr } : {}), n, p, ...(text ? { b: text } : {}) }); }
+    }
+    if (l.length) gruppen.push({ name, gerichte: l });
+  }
+  const MON = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+  const d = html.replace(/<!--.*?-->/g, '').replace(/<[^>]+>/g, ' ').match(/zuletzt geändert am\s+(\d{1,2})\.\s+([A-Zä-ü][a-zä]+)\s+(20\d\d)/);
+  return { gruppen, datum: d && MON.includes(d[2]) ? `${d[3]}-${String(MON.indexOf(d[2]) + 1).padStart(2, 0)}-${d[1].padStart(2, 0)}` : '' };
+}
+
+/** Von Fotos abgeschriebene Karten (karten/*.txt): „stand“ = Datum der Karte, „seite“ = Stand der Fotoseite, „# Gruppe“, „Nr|Name|Beschreibung|Preis/Preis“ */
+export function abschrift(text) {
+  const gruppen = [], kopf = {};
+  for (const z of text.split('\n').map(z => z.trim()).filter(Boolean)) {
+    let m;
+    if ((m = z.match(/^(stand|seite) (\d{4}-\d\d-\d\d)$/))) { kopf[m[1]] = m[2]; continue; }
+    if (z.startsWith('# ')) { gruppen.push({ name: z.slice(2), gerichte: [] }); continue; }
+    const [nr, n, b, p] = z.split('|'), q = p?.split('/').map(x => +x.replace(',', '.')); if (!n || !q?.every(x => x > 0)) throw new Error('Zeile nicht lesbar: ' + z);
+    gruppen.at(-1).gerichte.push({ ...(nr ? { nr } : {}), n, p: q, ...(b ? { b } : {}) });
+  }
+  return { gruppen, ...kopf };
+}
+
 /** Vergleicht mit dem letzten Stand: Geänderte Preise merken sich den alten Preis (90 Tage lang sichtbar). */
 export function vergleichen(neu, alt, heute) {
   const schluessel = (g, x) => (g.name + '|' + x.n).toLowerCase(), m = new Map();

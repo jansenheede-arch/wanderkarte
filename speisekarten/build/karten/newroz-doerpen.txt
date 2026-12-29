@@ -1,0 +1,181 @@
+seite 2026-02-26
+# Türkische Gerichte
+1|Dönerburger im Fladenbrot|Fleisch vom Drehspieß, mit gemischtem Salat, Sauce nach Wahl|5,50
+2|Sucukburger im Fladenbrot|türkische Knoblauchwurst, mit gemischtem Salat, Sauce nach Wahl|5,50
+3|Salatburger im Fladenbrot|mit gemischtem Salat, Sauce nach Wahl|4,00
+4|Panburger im Fladenbrot|Weichkäse, mit gemischtem Salat, Sauce nach Wahl|4,50
+4a|Thunfischburger im Fladenbrot|Thunfisch, mit gemischtem Salat, Sauce nach Wahl|5,50
+5|Hähnchen-Döner im Fladenbrot|Hähnchenfleisch, mit gemischtem Salat, Sauce nach Wahl|5,50
+6|Gyros-Pita im Fladenbrot|gegrilltes Schweinefleisch, mit gemischtem Salat, Sauce nach Wahl|5,50
+6a|Sigara Böregi|Teigblätter mit Weichkäse und Petersilie gefüllt, mit Salat und Zaziki|6,50
+# Überbacken
+7|Döner überbacken|Fleisch vom Drehspieß, Sahnesauce, Tomatensauce, mit Käse überbacken, Brot|9,50
+8|Döner überbacken mit Pilzen|Fleisch vom Drehspieß, Pilze, Zwiebeln, Paprika, Tomaten-Sahnesauce|10,00
+9|Döner Sucuk|Gyros, Tomatensauce, Sahnesauce, mit Käse überbacken, Brot|10,00
+10|Gyros überbacken|Schweinefleisch vom Drehspieß, Sahnesauce, Tomatensauce, mit Käse überbacken, Brot|10,00
+11|Hähnchen überbacken|Hähnchenfleisch vom Drehspieß, Sahnesauce, Tomatensauce, mit Käse überbacken, Brot|9,50
+12|Hähnchen überbacken mit Pilzen|Zwiebeln, Paprika, Pilze, Sahnesauce, Tomatensauce, mit Käse überbacken, Brot|10,00
+# Vom Grill
+13|Grillteller|Fleisch vom Drehspieß, türkische Knoblauchwurst, Frikadellen, gemischter Salat, Fladenbrot, Zaziki|10,00
+14|Sucukteller|türkische Knoblauchwurst, Fladenbrot, gemischter Salat, Zaziki|9,50
+15|Tavuk-Sis|Hühnerfleisch-Spieß, Fleisch vom Drehspieß, Zaziki, gemischter Salat und Fladenbrot|10,00
+16|Dönerteller mit Salat|Fleisch vom Drehspieß mit Zaziki, Fladenbrot, gemischtem Salat|9,50
+17|Dönerteller mit Pommes|Fleisch vom Drehspieß mit Zaziki, Fladenbrot, Pommes frites|9,50
+18|Gyros-Teller mit Pommes|mit Zaziki, Pommes frites und Brot|9,50
+19|Gyros-Teller mit Salat|mit Zaziki, gemischtem Salat und Brot|9,50
+20|Hähnchen-Teller mit Pommes|mit Pommes und Zaziki|9,50
+20a|Hähnchen-Teller mit Salat|mit Zaziki, gemischtem Salat und Brot|9,50
+# Yufka
+21|Döner Yufka|Fleisch vom Drehspieß, Zwiebeln, Käse, Tomaten, Champignons|9,00
+22|Sucuk Yufka|Tomaten, Käse, Zwiebeln, türkische Knoblauchwurst, Champignons|9,00
+23|Köfte Yufka|Tomaten, Frikadellen, Käse, Zwiebeln, Champignons|9,00
+24|Salami/Schinken Yufka|Putenschinken, Salami, Tomaten, Käse, Zwiebeln, Champignons|9,00
+25|Thunfisch Yufka|Tomaten, Thunfisch, Käse, Zwiebeln, Champignons|9,00
+26|Hawaii Yufka|Tomaten, Ananas, Käse, Zwiebeln, Champignons|9,00
+27|Hähnchen Yufka|Tomaten, Hähnchen, Käse, Zwiebeln, Champignons|9,00
+# Pizza (klein 24 cm / groß 30 cm)
+41|Pizza Margherita|Tomatensauce, Käse, Oregano|5,00/6,50
+42|Pizza Salami|Tomatensauce, Käse, Salami, Oregano|6,00/8,00
+43|Pizza Prosciutto|Tomatensauce, Käse, Putenschinken, Oregano|6,00/8,00
+44|Pizza Funghi|Tomatensauce, Käse, Pilze, Oregano|5,50/7,50
+45|Pizza Tonno|Tomatensauce, Käse, Thunfisch, Zwiebeln, Oregano|7,00/9,00
+46|Pizza Brokkoli|Tomatensauce, Käse, Brokkoli, Knoblauch, Oregano|5,50/7,50
+47|Pizza Bolognese|Tomatensauce, Käse, Bolognese, Oregano|5,50/7,00
+48|Pizza Hawaii|Tomatensauce, Käse, Putenschinken, Ananas, Oregano|6,50/8,50
+50|Pizza Spinaci|Tomatensauce, Käse, Spinat, Knoblauch, Ei|5,50/7,50
+51|Pizza Mamma Mia|Tomatensauce, Käse, Salami, Pilze, Würstchen, Zwiebeln|7,00/9,00
+52|Pizza Vegetaria|Tomatensauce, Käse, Artischocken, Spargel, Zwiebeln, Oliven, Knoblauch|7,00/9,00
+53|Pizza Gamberetti|Tomatensauce, Meeresfrüchte mit Krebsfleischimitat, Knoblauch|7,00/9,00
+54|Pizza Anton|Tomatensauce, Käse, Salami, Putenschinken, Krabben, Mais, Knoblauch, Mozzarella, Weißkäse|7,50/10,00
+55|Pizza Newroz|Tomatensauce, Käse, Thunfisch, milde Peperoni, Zwiebeln, Tomaten|7,00/9,50
+56|Pizza Schafskäse|Tomatensauce, Käse, Hackfleischsauce, Weißkäse|6,00/7,50
+57|Pizza Italia|Tomatensauce, Käse, Putenschinken, Mozzarella, Ei|7,00/9,00
+58|Pizza Chef|Tomatensauce, Käse, Salami, Putenschinken, Thunfisch, Pilze, Paprika, milde Peperoni, Zwiebeln, Ei|7,50/10,00
+60|Pizza Vegetarisch Spezial|Tomatensauce, Käse, Spargel, Artischocken, Zwiebeln, Mais, Paprika, Brokkoli, Oliven|7,50/10,00
+61|Pizza Orient|Tomatensauce, Käse, Salami, Gyros, Peperoni, Ei, Hackfleischsauce, Weißkäse|7,50/10,00
+93|Pizza Prosciutto Funghi|Tomatensauce, Käse, Putenschinken, Champignons|6,50/8,50
+95|Pizza Salami Funghi|Tomatensauce, Käse, Salami, Champignons|6,50/8,50
+98|Pizza Walter|Tomatensauce, Käse, Thunfisch, Paprika, Ei|7,00/9,50
+99|Pizza Krabben|Tomatensauce, Käse, Krabben|7,00/9,00
+100|Pizza Quattro Stagioni|Tomatensauce, Käse, Champignons, Putenschinken, Salami, Zwiebeln|7,00/9,50
+101|Pizza Vesuvio|Tomatensauce, Käse, Salami, Champignons, Putenschinken, Ei und Peperoni|7,50/10,00
+102|Pizza Mozzarella|Tomatensauce, Käse und Mozzarella|6,00/7,50
+104|Pizza Spaghetti|Tomatensauce, Spaghetti und Käse|6,00/7,50
+105|Pizza Gyros Döner|Tomatensauce, Fleisch vom Drehspieß, Zwiebeln und Käse|7,50/10,00
+106|Pizza Gyros Döner mit Fetakäse|Tomatensauce, Fleisch vom Drehspieß, Fetakäse, Paprika und Käse|7,50/10,00
+108|Pizza Döner|Tomatensauce, Fleisch vom Drehspieß, Käse, Pilze und Zwiebeln|7,50/10,00
+109|Pizza Döner Hawaii|Tomatensauce, Fleisch vom Drehspieß, Putenschinken, Ananas und Käse|7,50/10,00
+110|Pizza Döner & Gyros|Tomatensauce, Fleisch vom Drehspieß und Käse|7,50/10,00
+111|Pizza Döner & Hähnchen|Tomatensauce, Fleisch vom Drehspieß, Hähnchenfleisch und Käse|7,50/10,00
+112|Hähnchenpizza Spezial|Tomatensauce, Hähnchenfleisch, Käse, Brokkoli, Knoblauch|7,50/10,00
+115|Hähnchenpizza Hawaii|Tomatensauce, Hähnchenfleisch, Käse, Ananas und Putenschinken|7,50/10,00
+116|Pizza Gyros Brokkoli|Tomatensauce, Käse, Brokkoli und Knoblauch|7,50/10,00
+120|Pizza Gyros Sucuk Spezial|Tomatensauce, Käse, Gyros, Sucuk und Zwiebeln|7,50/10,00
+123|Pizza Deliziosa|Tomatensauce, Putenschinken, Oregano, Salami und Käse|7,00/9,50
+124|Pizza Rustica|Tomatensauce, Putenschinken, Oregano, Champignons, Paprika und Käse|7,00/9,50
+133|Pizza Diavolo|Tomatensauce, Putenschinken, Oregano, Thunfisch und Käse, scharf|7,00/9,50
+135|Pizza Inferno|Tomatensauce, Oregano, Paprika und Käse, scharf|6,00/7,00
+136|Pizza Montanara|Tomatensauce, Oregano, Zwiebeln, Spinat, Champignons, Knoblauch und Käse|6,50/8,50
+128|Familienpizza Margherita|50 cm, Tomatensauce, Oregano und Käse, jeder weitere Belag 4,00 €|20,00
+126|Pizza-Brötchen|5 Stück, mit Käse|3,50
+|Extra Zutat Gemüse, Käse oder Ei||1,00/1,50
+|Extra Zutat Fleisch, Fisch oder Meeresfrüchte||1,50/2,00
+|Extra Sauce Hollandaise||1,00/1,50
+# Türkische Pizzen (klein 24 cm / groß 30 cm)
+28|Döner Pizza mit Hollandaise|Tomatensauce, Fleisch vom Drehspieß, Hollandaise|7,50/10,00
+29|Döner Pizza mit Zaziki|Tomatensauce, Fleisch vom Drehspieß, Zwiebeln, Zaziki|7,50/10,00
+30|Türkische Pizza (Lahmacun)|Fleisch vom Drehspieß, Rindergehacktes, mit gemischtem Salat, Sauce nach Wahl|6,50
+32|Sucuk Spezial|Tomatensauce, türkische Knoblauchwurst, Weißkäse, Ei|7,50/9,50
+33|Sucuk-Pizza|Tomatensauce, türkische Knoblauchwurst, Weißkäse|7,00/9,00
+63|Pizza Gyros|Tomatensauce, Käse, Gyros, Zaziki, Zwiebeln|7,50/10,00
+64|Pizza Gyros Spezial|Tomatensauce, Käse, Gyros, Pilze, Hackfleischsauce, Zaziki, Krautsalat|7,50/10,00
+67|Hähnchen-Pizza|Tomatensauce, Käse, Zwiebeln, Zaziki|7,50/10,00
+# Calzone
+31|Sucuk Calzone|Tomatensauce, türkische Knoblauchwurst, Weißkäse|9,50
+62|Salami Calzone|Tomatensauce, Salami, Paprika, Putenschinken, Pilze, Ei|9,50
+66|Gyros Calzone|Tomatensauce, Gyros, Zaziki, Krautsalat|9,50
+121|Schinken Calzone|Tomatensauce, Putenschinken, Oregano, Champignons und Käse|9,50
+122|Döner Calzone|Tomatensauce, Fleisch vom Drehspieß, Käse, Zaziki|9,50
+# Pide
+117|Sucuk Pide|türkische Knoblauchwurst, Ei und Käse|8,50
+118|Thunfisch Pide|mit Thunfisch, Ei und Käse|8,50
+119|Hackfleisch Pide|mit Hackfleisch, Ei und Käse|8,50
+# Falafel
+129|Falafel Rolle|auf Wunsch mit Soßen|5,00
+130|Falafel Tasche|auf Wunsch mit Soßen|5,00
+131|Falafel Teller|mit Salat und Zaziki|6,00
+# Baguettes
+140|Käse-Baguette||5,00
+141|Salami-Baguette||6,00
+142|Schinken-Baguette|mit Putenschinken|6,00
+143|Zwiebel-Ei-Baguette||6,00
+144|Weißkäse-Baguette||6,00
+145|Sucuk-Baguette|mit Putenschinken|6,00
+146|Thunfisch-Baguette||6,00
+146a|Döner-Baguette|Fleisch vom Drehspieß|6,00
+146c|Gyros-Baguette||6,00
+146d|Hähnchen-Baguette||6,00
+# Salate (klein / groß)
+147|Türkischer gemischter Salat|Eisbergsalat, Tomaten, Gurken, Zwiebeln, Krautsalat|5,00/6,00
+148|Bauernsalat|gemischter Salat mit Weißkäse, Peperoni, Oliven|6,50/8,50
+149|Kebab-Haus-Salat|gemischter Salat mit roten Bohnen, Paprika, Thunfisch, Ei|6,50/8,50
+150|Newroz-Salat|gemischter Salat mit Peperoni, Weißkäse, Paprika, Ei|6,50/8,50
+151|Thunfisch-Salat|gemischter Salat mit Thunfisch|6,50/8,50
+152|Schafskäse-Salat|gemischter Salat mit Weißkäse|6,50/8,50
+153|Salat „Art des Hauses“|gemischter Salat mit Putenschinken, Ei, Spaghetti, Ananas|6,50/8,50
+154|Salatteller „Frutti di Mare“|gemischter Salat mit Meeresfrüchten mit Krebsfleischimitat|6,50/8,50
+155|Krabben-Salat|gemischter Salat mit Krabben, Käse|6,50/8,50
+156|Kebab-Salat|gemischter Salat mit Fleisch vom Drehspieß|6,50/8,50
+157|Kebab-Hähnchen-Salat|gemischter Salat mit Hähnchenfleisch|6,50/8,50
+158|Kebab-Gyros-Salat|gemischter Salat mit Gyrosfleisch|6,50/8,50
+159|Insalata Capricciosa|gemischter Salat mit Käse, Putenschinken, Thunfisch und Zwiebeln|6,50/8,50
+161|Insalata Contadina|gemischter Salat mit Artischocken, Thunfisch und Oliven|6,50/8,50
+162|Insalata di Claudia|gemischter Salat mit Mais, Käse und Oliven|6,50/8,50
+# Nudeln
+163|Spaghetti Bolognese|mit Hackfleischsauce|7,50
+164|Spaghetti Carbonara|Putenschinken, Ei, Sahnesauce|7,50
+165|Spaghetti alla Napoletana|mit Tomatensauce|7,00
+166|Spaghetti all’Amatriciana|Tomatensauce, Putenschinken und Zwiebeln|7,50
+167|Spaghetti alla marinara|mit Tomatensauce, Meeresfrüchten, Knoblauch|9,00
+168|Spaghetti della strada|mit Putenschinken, Champignons, Sahnesauce und Käse überbacken|8,00
+169|Spaghetti mare e monti|mit Sahnesauce, Brokkoli und Krabben|9,00
+171|Spaghetti Döner|Fleisch vom Drehspieß mit Tomatensauce, Sahnesauce, überbacken|9,00
+171a|Rigatoni alla Döner|Kurznudeln, Zwiebeln, Paprika, Fleisch vom Drehspieß, Tomatensauce, Sahnesauce, mit Käse überbacken|9,00
+171b|Rigatoni alla Gyros|Kurznudeln, Zwiebeln, Paprika, Gyros, Tomatensauce, Sahnesauce, mit Käse überbacken|9,00
+171c|Rigatoni alla Brokkoli|Kurznudeln, Brokkoli, Knoblauch, Tomatensauce, Sahnesauce, mit Käse überbacken|8,00
+171d|Rigatoni alla Casa|Kurznudeln, Champignons, Putenschinken, Sahnesauce|8,00
+172|Tortellini al Panna|Putenschinken, Pilze, Sahnesauce|8,50
+174|Tortellini al Forno|mit Bolognesesauce und Käse überbacken|9,00
+175|Tortellini al Tonno|Thunfisch, mit Käse überbacken|9,00
+176|Pasta Newroz|verschiedene Nudelsorten, mit Käse überbacken|9,00
+177|Tortellini alla Panna|mit Sahnesauce|7,50
+177a|Tortellini alla Döner|Fleisch vom Drehspieß, Tomatensauce, Sahnesauce|9,00
+178|Tortellini alla Bellini|Sahne, Putenschinken, Champignons, mit Käse überbacken|9,00
+179|Tortellini alla panna e prosciutto|mit Sahnesauce, Putenschinken|9,00
+180|Tortellini alla Longobucco|mit Tomatensauce, Sahnesauce, Putenschinken, mit Käse überbacken, scharf|9,00
+181|Tortellini Sucuk|Sucuk mit Sahnesauce überbacken|9,00
+181a|Tagliatelle alla Döner|Bandnudeln, Fleisch vom Drehspieß, Zwiebeln, Paprika, Tomatensauce, Sahnesauce, mit Käse überbacken|9,00
+181b|Tagliatelle alla Gyros|Bandnudeln, Fleisch vom Drehspieß, Zwiebeln, Paprika, Tomatensauce, Sahnesauce, mit Käse überbacken|9,00
+181c|Tagliatelle alla Brokkoli|Bandnudeln, Brokkoli, Knoblauch, Tomatensauce, Sahnesauce, mit Käse überbacken|8,00
+181d|Tagliatelle alla Casa|Bandnudeln, Putenschinken, Champignons, Sahnesauce|8,00
+# Schnitzel (mit Pommes und Salat)
+182|Schnitzel paniert|mit Kräuterbutter|8,50
+183|Schnitzel mit Zigeunersoße||9,00
+184|Schnitzel mit Jägersoße||9,00
+185|Schnitzel mit gerösteten Zwiebeln||9,00
+186|Schnitzel mit Champignons|und Sauce Hollandaise|9,00
+187|Schnitzel mit Ananas und Käse|Putenschinken|9,00
+188|Schnitzel alla Bolognese|Schweineschnitzel, mit Fleischsauce und Käse überbacken|9,00
+# Beilagen
+189|Pommes frites||3,00
+190|Mayonnaise oder Ketchup||1,00
+191|Chickennuggets mit Pommes|5 Stück|5,50
+192|Kroketten|5 Stück|3,50
+193|Currywurst mit Pommes||6,00
+194|Bratwurst mit Pommes||5,50
+195|Döner-Box mit Pommes||6,00
+196|Joghurtsoße||2,50
+196a|Zaziki||2,50
+196b|Scharfe Soße||2,50
+196c|Currysoße||2,50
+196d|Cocktailsoße||2,50

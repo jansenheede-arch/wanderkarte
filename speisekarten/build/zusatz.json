@@ -1,5 +1,5 @@
 {
- "n10745478650": {"web": ""},
+ "n10745478650": {"web": "", "emsland": "grill-und-pfanne-doerpen"},
  "n2904436685": {"web": ""},
  "n2904174162": {"web": ""},
  "n2900517259": {"art": "Imbiss & Burger"},
@@ -20,5 +20,22 @@
  "n9332032541": {"art": "Italienisch & Pizza"},
  "n8219836168": {"art": "Italienisch & Pizza"},
  "n7594761687": {"karte": false},
- "n11717990674": {"karte": false}
+ "n11717990674": {"karte": false},
+ "n514820158": {"name": "Pizzeria Rialto", "str": "Hauptstraße 58", "web": "https://rialtodoerpen.com/speisekarte/"},
+ "n623370254": {"emsland": "grueter-doerpen"},
+ "xistanbul-doerpen": {"web": "", "emsland": "istanbul-grill-doerpen"},
+ "xcitykebap-doerpen": {"web": "", "emsland": "city-kebap-doerpen"},
+ "xdoerpengrill": {"web": "", "emsland": "grill-doerpen-doerpen", "art": "Türkisch & Döner"},
+ "xorchidee-doerpen": {"web": "", "emsland": "orchidee-doerpen"},
+ "xborchers": {"karte": false, "art": "Deutsch & Regional"},
+ "n520350334": {"name": "Eiscafé Venezia"},
+ "xnewroz-doerpen": {"web": "", "emsland": "newroz-doerpen", "art": "Türkisch & Döner"},
+ "neu": [
+  {"id": "xistanbul-doerpen", "lat": 52.96641, "lon": 7.32981, "tags": {"name": "Istanbul Grill", "amenity": "restaurant", "addr:street": "Hauptstraße", "addr:housenumber": "31", "addr:postcode": "26892", "addr:city": "Dörpen", "addr:country": "DE", "phone": "+49 4963 9191622", "cuisine": "kebab", "opening_hours": "Mo-Th 11:30-22:30; Fr-Sa 11:30-23:00; Su 12:00-22:00"}},
+  {"id": "xcitykebap-doerpen", "lat": 52.96689, "lon": 7.334, "tags": {"name": "City Kebap", "amenity": "restaurant", "addr:street": "Hauptstraße", "addr:housenumber": "53", "addr:postcode": "26892", "addr:city": "Dörpen", "addr:country": "DE", "phone": "+49 4963 7814422", "cuisine": "kebab"}},
+  {"id": "xdoerpengrill", "lat": 52.9668, "lon": 7.327, "ungefaehr": true, "tags": {"name": "Dörpen Grill", "amenity": "restaurant", "addr:street": "Hauptstraße", "addr:housenumber": "4a", "addr:postcode": "26892", "addr:city": "Dörpen", "addr:country": "DE", "phone": "+49 4963 9195595", "opening_hours": "Mo-Su 11:30-22:00"}},
+  {"id": "xorchidee-doerpen", "lat": 52.96746, "lon": 7.33646, "tags": {"name": "Asia-Imbiss Orchidee", "amenity": "restaurant", "addr:street": "Hauptstraße", "addr:housenumber": "73", "addr:postcode": "26892", "addr:city": "Dörpen", "addr:country": "DE", "phone": "+49 4963 9161833", "cuisine": "asian", "opening_hours": "Tu-Sa 11:00-15:00,16:00-21:00; Su 11:00-21:00; Mo off"}},
+  {"id": "xborchers", "lat": 52.96286, "lon": 7.34264, "tags": {"name": "Hotel Borchers", "amenity": "restaurant", "addr:street": "Neudörpener Straße", "addr:housenumber": "48-52", "addr:postcode": "26892", "addr:city": "Dörpen", "addr:country": "DE", "phone": "+49 4963 91930", "website": "https://hotelborchers.de/restaurant/"}},
+  {"id": "xnewroz-doerpen", "lat": 52.96632, "lon": 7.33456, "tags": {"name": "Newroz Pizzeria-Bistro", "amenity": "restaurant", "addr:street": "Hauptstraße", "addr:housenumber": "58", "addr:postcode": "26892", "addr:city": "Dörpen", "addr:country": "DE", "phone": "+49 4963 990423", "opening_hours": "Mo-Su 11:30-22:00; We off"}}
+ ]
 }

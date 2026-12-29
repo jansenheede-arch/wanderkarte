@@ -1,0 +1,124 @@
+seite 2026-02-26
+# Menüs (mit Pommes und Getränk 0,33 l)
+|Menü 1|Drehspieß-Tasche|10,50
+|Menü 2|Drehspieß-Dürüm|11,00
+|Menü 3|Drehspieß-Rollo|13,00
+|Menü 4|Türkische Pizza|12,00
+|Menü 5|Hamburger|10,00
+|Menü 6|Pizza 24 cm|12,00
+# Pizza (klein 24 cm / groß 30 cm)
+1|Pizza Margherita|mit Tomatensauce und Käse|7,00/9,00
+1a|Pizza Sucuk|mit Tomatensauce und Käse, Sucuk|8,00/10,00
+2|Pizza Schinken|mit Schinken|8,00/10,00
+3|Pizza Salami|mit Salami|8,00/10,00
+4|Pizza Funghi|mit Champignons|8,00/10,00
+5|Pizza Tonno|mit Thunfisch|8,00/10,00
+6|Pizza Paprika|mit Paprika|8,00/10,00
+7|Pizza Spezial|mit Salami, Schinken, Champignons, Paprika, Peperoni|9,00/11,00
+8|Pizza Tonno Cipolle|mit Thunfisch und Zwiebeln|8,50/10,00
+9|Pizza Hawaii|mit Schinken und Ananas|8,50/10,00
+10|Pizza mit Fleisch vom Drehspieß|mit Fleisch vom Drehspieß|9,00/11,00
+10a|Pizza mit Hähnchenfleisch|mit Hähnchenfleisch vom Drehspieß|9,00/11,00
+11|Pizza Kalb|mit Kalbfleisch, Brokkoli und Sauce Hollandaise|9,50/12,00
+12|Pizza Hähnchen|mit Hähnchenfleisch, Brokkoli und Sauce Hollandaise|9,50/12,00
+13|Pizza Mozzarella|mit Mozzarella und frischen Tomaten|8,50/10,50
+14|Pizza Brokkoli|mit Mais, Brokkoli und Sauce Hollandaise|8,50/10,50
+15|Pizza Vegetaria|mit Peperoni, Zwiebeln, Paprika, Oliven, Champignons und Weißkäse|8,00/10,00
+16|Pizza Salami-Schinken|mit Salami und Schinken|8,00/10,00
+17|Pizza Frutti di Mare|mit Meeresfrüchten und Knoblauch|9,00/11,00
+18|Pizza Rustika|mit Salami, Champignons und Paprika|8,50/10,00
+19|Pizza Spinat|mit Spinat, Weißkäse und Ei|8,50/10,00
+20|Pizza Amerika|mit Salami, Ei, Champignons und Zwiebeln|8,50/10,00
+21|Pizza Romana|mit Salami, Paprika und Peperoni|8,50/10,00
+22|Pizza Milano|mit Schinken, Ananas und Thunfisch|9,00/11,00
+23|Pizza Italia|mit Salami, Schinken, Paprika, Peperoni, Oliven, Fleisch vom Drehspieß|9,00/11,00
+24|Pizza Venezia|mit Schinken und Pilzen|8,50/10,00
+25|Pizza Toskana|mit Schinken, Zwiebeln und Paprika|8,50/10,00
+26|Pizza Parma|mit Paprika, Thunfisch, Zwiebeln und Hähnchenfleisch|9,00/11,00
+27|Pizza Tonno Funghi|mit Thunfisch, Zwiebeln und Champignons|9,00/11,00
+28|Pizza scharf|mit scharfer Sauce, Paprika, Peperoni, Champignons und Zwiebeln|9,00/11,00
+29|Pizza Avanti|mit Salami, Schinken, Thunfisch, Zwiebeln, Fleisch vom Drehspieß, Paprika und frischen Tomaten|9,00/11,00
+30|Pizza Mista|mit Thunfisch, frischen Tomaten und Weißkäse|9,00/11,00
+31|Pizza Roma|mit Schinken, Broccoli und Sauce Hollandaise|8,50/10,00
+32|Pizza Dörpen|mit Fleisch vom Drehspieß, Weißkäse, Thunfisch und Zwiebeln|9,00/12,00
+33|Pizza Tonno Spezial|mit Thunfisch, Schinken und Zwiebeln|9,00/11,00
+34|Familienpizza|50 cm, mit 4 Zutaten nach Wahl|35,00
+# Rollos (mit Käse, Eisbergsalat und Joghurtsoße)
+35|Rollo Fleisch|mit Fleisch vom Drehspieß, Zwiebeln|10,00
+36|Rollo Salami|mit Salami, Tomaten und Zwiebeln|9,00
+37|Rollo Schinken|mit Schinken, Tomaten und Zwiebeln|9,00
+38|Rollo Hawaii|mit Schinken und Ananas|9,00
+39|Rollo Tonno|mit Thunfisch, Zwiebeln und Weißkäse|9,00
+40|Rollo Spezial|mit Salami, Schinken, Peperoni, Zwiebeln, Fleisch vom Drehspieß|11,00
+41|Rollo Vegetaria|mit Tomaten, Peperoni, Paprika, Zwiebeln und Champignons|9,00
+42|Rollo Oriental|mit Hähnchenfleisch, Peperoni, Weißkäse|11,00
+# Baguettes (mit Käse, Eisbergsalat und Joghurtsoße)
+43|Salami-Baguette|mit Tomaten, Gurken, Salami|8,50
+44|Schinken-Baguette|mit Tomaten, Gurken, Schinken|8,50
+45|Hawaii-Baguette|mit Ananas und Schinken|8,50
+46|Thunfisch-Baguette|mit Tomaten, Gurken, Thunfisch|8,50
+47|Mista-Baguette|mit Salami und Schinken|8,50
+48|Fleisch-Baguette|mit Fleisch vom Drehspieß|9,50
+49|Vegetarisches Baguette|mit Tomaten, Gurken, Peperoni, Paprika und Weißkäse|9,50
+50|Spezial-Baguette|mit Salami, Schinken, Thunfisch und Zwiebeln|9,50
+51|Toskana-Baguette|mit Paprika und Thunfisch|8,50
+52|Weißkäse-Baguette|mit Tomaten, Weißkäse, Gurken und Ei|8,50
+# Döner, Fleischtaschen und Teller
+53|Fleisch-Tasche (Döner)|mit Fleisch vom Drehspieß, Salat, Tzatziki|6,50
+54|Hähnchen-Tasche|Fladenbrot mit Hähnchenfleisch, Salat, Tzatziki|6,50
+55|Vegetaria-Tasche|Fladenbrot mit Weißkäse, Salat und Joghurtsoße|6,00
+56|Lahmacun (Türkische Pizza) Vegetaria|mit Salat und Joghurtsoße|7,00
+57|Lahmacun (Türkische Pizza)|Teigrolle mit Fleisch vom Drehspieß, Salat, Tzatziki|9,00
+58|Dürüm|Fladenbrot mit Fleisch vom Drehspieß, Salat, Tzatziki|8,00
+59|Fleisch-Teller|mit Fleisch vom Drehspieß, Salat, Tzatziki, Pommes oder Reis|11,00
+60|Hähnchen-Teller|mit Hähnchenfleisch, Salat, Tzatziki und Pommes oder Reis|11,00
+61|Fleisch-Teller mit Rahmsauce|mit Fleisch vom Drehspieß, Salat, Pommes oder Reis|11,50
+62|Fleisch-Box mit Pommes|mit Fleisch vom Drehspieß, Pommes oder Reis|7,00
+63|Falafeltasche|mit Falafel, Salat, Tzatziki|6,50
+# Überbacken
+71|Fleisch vom Drehspieß überbacken|mit Rahmsauce, mit Käse überbacken, dazu Pommes oder Reis|12,00
+72|Hähnchenfleisch überbacken|mit Rahmsauce, mit Käse überbacken, dazu Pommes oder Reis|12,00
+# Schnitzelgerichte (mit Salat, Pommes oder Reis)
+74|Schnitzel paniert||9,00
+75|Schnitzel Hollandaise||10,00
+76|Jäger-Schnitzel||10,00
+77|Zigeuner-Schnitzel||10,00
+78|Rahm-Schnitzel||10,00
+# Für den kleinen Hunger
+79|Nuggets (6 Stück) mit Pommes||7,50
+80|Nuggets (6 Stück)||6,00
+81|Pommes klein||3,00
+82|Pommes groß||4,00
+# Salate
+85|Thunfischsalat|mit Krautsalat, Tomaten, Gurken, Zwiebeln, Weißkäse, Thunfisch und Essig und Öl|8,50
+86|Gemischter Salat|mit Eisbergsalat, Tomaten, Gurken, Zwiebeln, Mais und Joghurtdressing|8,00
+87|Bauernsalat|mit Eisbergsalat, Tomaten, Gurken, Mais, Zwiebeln, Paprika, Weißkäse, Peperoni, Thunfisch, Joghurtdressing|8,50
+88|Dörpensalat|mit Eisbergsalat, Tomaten, Gurken, Mais, Zwiebeln, Weißkäse, Fleisch vom Drehspieß, Joghurtdressing|10,00
+89|Großer Spezialsalat|mit Eisbergsalat, Tomaten, Gurken, Zwiebeln, Ei, Thunfisch, Salami, Weißkäse, Schinken, Oliven, Peperoni, Mais, Joghurtdressing|11,00
+90|Hawaii-Salat|mit Eisbergsalat, Tomaten, Gurken, Zwiebeln, Ananas, Schinken, Peperoni, Oliven und Joghurtdressing|9,00
+# Pasta
+91|Tortellini Schinken|Tortellini mit Schinken und Sahnesauce|9,00
+92|Rigatoni Tonno|mit Thunfisch in Sahnesauce mit Champignons und Käse überbacken|10,00
+# Vorspeisen und Beilagen
+|Pizzabrot klein||3,00
+|Pizzabrot groß||4,00
+|Portion Tzatziki||2,50
+|Portion Joghurtsoße||2,50
+|Portion Spezial-Sauce||3,00
+|Portion Cocktail-Sauce||2,50
+|Portion Sauce Hollandaise||2,50
+|Portion Fleisch vom Drehspieß klein||6,00
+|Portion Fleisch vom Drehspieß groß||8,00
+|Portion Peperoni||3,00
+|Portion Oliven||3,00
+|Portion Weißkäse||3,00
+|Ketchup, Mayo||0,50
+# Getränke zum Mitnehmen
+|Coca-Cola, light|0,33 l / 0,5 l / 1 l|2,00/3,00/3,50
+|Fanta, Sprite|0,33 l / 0,5 l / 1 l|2,00/3,00/3,50
+|MezzoMix|0,33 l / 0,5 l / 1 l|2,00/3,00/3,50
+|Uludag|0,33 l / 0,5 l / 1 l|2,50/3,00/3,50
+|Ayran|0,33 l|1,50
+|Apfelschorle|0,5 l|3,00
+|Krombacher|0,33 l / 0,5 l|3,00/4,00
+|Wasser|0,33 l|1,50

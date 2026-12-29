@@ -5,7 +5,7 @@ import { chromium } from 'playwright-core';
 import { execFile } from 'node:child_process'; import { promisify } from 'node:util';
 import dns from 'node:dns/promises'; import fs from 'node:fs/promises'; import os from 'node:os'; import path from 'node:path';
 import { holen, aufbereiten, kurz, MITTE, ARTEN } from './orte.mjs';
-import { gerichte, pdfZeilen, kartenLinks, vergleichen, erlaubt, taugt, anzahl, preise, guete, ocrSieben } from './karte.mjs';
+import { gerichte, pdfZeilen, kartenLinks, vergleichen, erlaubt, taugt, emsland, abschrift, anzahl, preise, guete, ocrSieben } from './karte.mjs';
 
 const lauf = promisify(execFile), HEUTE = new Date().toISOString().slice(0, 10), KENNUNG = 'SpeisekartenApp/1.0';
 const TMP = await fs.mkdtemp(path.join(os.tmpdir(), 'karte-')), PARALLEL = 6, FRIST = 170e3, NUR = process.env.NUR && new RegExp(process.env.NUR, 'i');
@@ -16,7 +16,7 @@ let alt = { orte: [] };
 try { const r = process.env.ALTE_DATEN && await fetch(process.env.ALTE_DATEN); alt = r?.ok ? await r.json() : await json('../daten.json'); } catch { console.log('Keine früheren Daten'); }
 const altNach = new Map(alt.orte.map(o => [o.id, o]));
 
-const elemente = await holen(), zusatz = await json('zusatz.json'); // zusatz: Korrekturen je Betrieb (web, art, weg); web "" heißt: Adresse gehört nicht mehr dem Betrieb, karte false: Karte ist nicht verlässlich lesbar
+const elemente = await holen(), zusatz = await json('zusatz.json'); // zusatz: Korrekturen je Betrieb (web, art, weg); web "" heißt: Adresse gehört nicht mehr dem Betrieb, karte false: Karte ist nicht verlässlich lesbar; name, str: berichtigt Name und Straße; emsland: Seite bei speisen.emsland.app, falls der Betrieb selbst keine Karte zeigt; neu: Betriebe, die in OpenStreetMap fehlen
 let orte = elemente ? aufbereiten(elemente, zusatz) : alt.orte.map(({ karte, problem, ...o }) => o);
 if (!orte.length) throw new Error('Keine Betriebe gefunden');
 if (NUR) orte = orte.filter(o => NUR.test(o.name));
@@ -187,6 +187,17 @@ async function suchen(o) {
   return '';
 }
 
+// Ersatz ohne eigene Karte des Betriebs: speisen.emsland.app; stehen dort nur Fotos, gilt deren Abschrift, bis sich die Seite ändert
+async function ersatz(o, seite, v) {
+  const url = 'https://speisen.emsland.app/restaurant/' + seite; if (!await darf(url)) return '';
+  const r = await fetch(url, { headers: { 'User-Agent': ua }, signal: AbortSignal.timeout(30e3) }); if (!r.ok) throw new Error('HTTP ' + r.status + ' ' + url);
+  let k = emsland(await r.text()), foto = false; const web = k.datum;
+  if (anzahl(k.gruppen) < 10) { const t = await fs.readFile(new URL(`karten/${seite}.txt`, import.meta.url), 'utf8').catch(() => ''); if (!t) return ''; const a = abschrift(t); foto = true; k = { gruppen: a.gruppen, datum: a.stand || a.seite }; if (web > a.seite) console.log(`  NEUE FOTOS: ${url} (${web}) – karten/${seite}.txt neu abschreiben`); }
+  vergleichen(k.gruppen, v?.karte?.gruppen, HEUTE);
+  o.karte = { geprueft: HEUTE, quellen: [url], gruppen: k.gruppen, fremd: 'speisen.emsland.app', ...(k.datum ? { datum: k.datum } : {}), ...(foto ? { foto: true } : {}) };
+  delete o.problem; return `${anzahl(k.gruppen)} Gerichte${foto ? ' (Abschrift)' : ''}, Stand ${k.datum}  ${url}`;
+}
+
 const start = Date.now(), warte = [...orte]; let fertig = 0;
 async function arbeiter() {
   for (let o; (o = warte.shift());) {
@@ -209,6 +220,7 @@ async function arbeiter() {
         } else { o.problem = n ? 'unvollstaendig' : r.fehler === 'robots' ? 'gesperrt' : r.fehler ? 'nicht erreichbar' : 'keine Preise'; meldung = '– ' + (r.fehler || o.problem) + ' ' + o.web; }
       }
     } catch (e) { o.problem = 'nicht erreichbar'; meldung = '! ' + e.message.split('\n')[0]; }
+    if (!o.karte && zusatz[o.id]?.emsland) try { meldung = await ersatz(o, zusatz[o.id].emsland, v) || meldung; } catch (e) { meldung += ' ! ' + e.message; }
     // Klappt es diesmal nicht, bleibt die letzte Karte mit ihrem alten Prüfdatum stehen, höchstens 60 Tage
     if (!o.karte && zusatz[o.id]?.karte !== false && v?.karte && tage(v.karte.geprueft, HEUTE) <= 60) o.karte = v.karte;
     delete o.geraten; if (meldung) console.log(`${++fertig} ${o.name} (${o.ort}): ${meldung}`);

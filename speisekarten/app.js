@@ -40,7 +40,7 @@ function uebersicht() {
   if (wahl.art && !jeArt[wahl.art] && !text) wahl.art = '';
   let h = `<div class="wahl" role="group" aria-label="Art der Küche">${knopf('art', '', 'Alle', ` <small>${orte.length}</small>`)}${arten.map(a => knopf('art', a, a, ` <small>${jeArt[a].length}</small>`)).join('')}</div>
     <div class="wahl klein" role="group" aria-label="Filter">${knopf('nur', 'true', 'Mit Speisekarte')}${knopf('nur', 'false', 'Alle Betriebe')}${knopf('land', '', 'Beide Länder')}${knopf('land', 'de', 'Deutschland')}${knopf('land', 'nl', 'Niederlande')}</div>`;
-  if (text.trim()) h += treffer(orte.filter(o => !wahl.art || o.art === wahl.art));
+  if (text.trim()) h += treffer(daten.orte.filter(o => (!wahl.land || (wahl.land === 'nl') === !!o.nl) && (!wahl.art || o.art === wahl.art))); // auch Betriebe ohne Karte, sonst wirken sie wie vergessen
   else {
     const zeigen = wahl.art ? [wahl.art] : arten;
     h += zeigen.map(a => { const l = jeArt[a] || [], kurz = !wahl.art && !offen[a] && l.length > 8 ? l.slice(0, 6) : l;
@@ -50,7 +50,7 @@ function uebersicht() {
 }
 function treffer(orte) {
   const r = Suche.suchen(orte, text), mit = r.filter(x => x.gerichte.length && !(x.betrieb && x.gerichte.length === zahl(x.o))), namen = r.filter(x => x.betrieb), n = mit.reduce((s, x) => s + x.gerichte.length, 0);
-  if (!r.length) return `<p class="leer">Nichts gefunden für „${e(text)}“.${wahl.nur || wahl.art || wahl.land ? ' Vielleicht hilft ein weiterer Filter oben.' : ''}</p>`;
+  if (!r.length) return `<p class="leer">Nichts gefunden für „${e(text)}“.${wahl.art || wahl.land ? ' Vielleicht hilft ein weiterer Filter oben.' : ''}</p>`;
   let h = '';
   if (namen.length) h += `<section><h2>Betriebe <small>${namen.length}</small></h2><div class="betriebe">${namen.slice(0, voll ? 999 : 10).map(x => zeile(x.o)).join('')}</div></section>`;
   if (n) {
@@ -67,7 +67,7 @@ function treffer(orte) {
   return h;
 }
 function betrieb(o) {
-  const k = o.karte, ziel = `https://www.google.com/maps/dir/?api=1&destination=${o.lat},${o.lon}`, web = sicher(o.web), tel = (o.tel || '').split(';')[0].trim();
+  const k = o.karte, ziel = `https://www.google.com/maps/dir/?api=1&destination=${o.ungefaehr ? encodeURIComponent([o.name, o.str, o.plz + ' ' + o.ort].join(', ')) : o.lat + ',' + o.lon}`, web = sicher(o.web), tel = (o.tel || '').split(';')[0].trim();
   let h = `<div class="angaben"><p>${e(o.art)} · ${km(o.km)}</p><p>${e([o.str, [o.plz, o.ort].filter(Boolean).join(' ')].filter(Boolean).join(', '))}</p>${o.zeiten ? `<p>Geöffnet: ${e(zeiten(o.zeiten))}</p>` : ''}</div>
     <div class="tasten"><a href="${ziel}" target="_blank" rel="noopener">${svg('karte')}Route</a>${tel ? `<a href="tel:${e(tel.replace(/[^\d+]/g, ''))}">${svg('tel')}Anrufen</a>` : ''}${web ? `<a href="${web}" target="_blank" rel="noopener">${svg('netz')}Website</a>` : ''}${k ? '' : `<a href="https://www.google.com/search?q=${encodeURIComponent(o.name + ' ' + o.ort + (o.nl ? ' menukaart' : ' Speisekarte'))}" target="_blank" rel="noopener">${svg('lupe')}Karte suchen</a>`}</div>`;
   if (!k) {
@@ -75,9 +75,10 @@ function betrieb(o) {
     return h + `<div class="hinweis"><b>Keine Speisekarte vorhanden</b>${grund} Beim nächsten Durchlauf wird wieder nachgesehen.</div>`;
   }
   const tageAlt = (Date.now() - Date.parse(k.geprueft)) / 864e5, jahre = k.datum ? (Date.now() - Date.parse(k.datum)) / 3.156e10 : 0;
-  h += `<p class="hinweis">Zuletzt geprüft am ${tag(k.geprueft)}. Quelle: ${k.quellen.filter(sicher).slice(0, 4).map((q, i) => `<a href="${sicher(q)}" target="_blank" rel="noopener">${/\.pdf/i.test(q) ? 'PDF' : 'Karte'}${k.quellen.length > 1 ? ' ' + (i + 1) : ''} des Betriebs</a>`).join(', ')}</p>`;
+  h += `<p class="hinweis">Zuletzt geprüft am ${tag(k.geprueft)}. Quelle: ${k.quellen.filter(sicher).slice(0, 4).map((q, i) => `<a href="${sicher(q)}" target="_blank" rel="noopener">${/\.pdf/i.test(q) ? 'PDF' : 'Karte'}${k.quellen.length > 1 ? ' ' + (i + 1) : ''} ${k.fremd ? 'bei ' + e(k.fremd) : 'des Betriebs'}</a>`).join(', ')}${k.fremd && k.datum && jahre <= 1.5 ? `, dort zuletzt geändert am ${tag(k.datum)}` : ''}.${k.fremd ? ' Der Betrieb selbst zeigt keine Karte im Netz.' : ''}</p>`;
   if (tageAlt > 10) h += `<div class="hinweis gelb"><b>Preise seit ${Math.floor(tageAlt)} Tagen nicht bestätigt</b>Die Website war bei den letzten Prüfungen nicht lesbar. Bitte vor dem Besuch nachfragen.</div>`;
-  if (jahre > 1.5) h += `<div class="hinweis gelb"><b>Karte vom ${tag(k.datum)}</b>Der Betrieb hat seitdem keine neuere Datei veröffentlicht. Die Preise vor Ort können höher sein.</div>`;
+  if (jahre > 1.5) h += `<div class="hinweis gelb"><b>Karte vom ${tag(k.datum)}</b>${k.fremd ? 'Eine neuere war nicht zu finden.' : 'Der Betrieb hat seitdem keine neuere Datei veröffentlicht.'} Die Preise vor Ort können höher sein.</div>`;
+  if (k.foto) h += '<div class="hinweis gelb"><b>Von Fotos der Karte abgeschrieben</b>Neue Preise erscheinen hier erst, wenn dort neue Fotos eingestellt werden. Im Zweifel bitte anrufen.</div>';
   if (k.ocr) h += '<div class="hinweis gelb"><b>Von einem Foto abgelesen</b>Diese Karte gibt es nur als Bild. Einzelne Namen oder Preise können falsch erkannt sein.</div>';
   const g = Suche.inKarte(k.gruppen, text), alle = k.gruppen;
   if (!text.trim() && alle.filter(x => x.name).length > 2) h += `<div class="wahl" role="group" aria-label="Zu einem Abschnitt springen">${alle.map((x, i) => x.name ? `<button data-zu="g${i}">${e(x.name)}</button>` : '').join('')}</div>`;

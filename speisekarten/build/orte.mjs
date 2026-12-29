@@ -48,22 +48,23 @@ export const kurz = s => (s || '').toLowerCase().replace(/ß/g, 'ss').normalize(
 
 export function aufbereiten(elemente, zusatz = {}) {
   const orte = [];
-  for (const e of elemente) {
+  // zusatz.neu: Betriebe, die in OpenStreetMap fehlen
+  for (const e of [...elemente, ...(zusatz.neu || []).map(n => ({ type: '', ...n }))]) {
     const t = e.tags || {}, lat = e.lat ?? e.center?.lat, lon = e.lon ?? e.center?.lon;
     if (!t.name || lat == null) continue;                    // Namenlose Einträge lassen sich keiner Karte zuordnen
     if (Object.keys(t).some(k => /^(disused|abandoned|was):amenity/.test(k)) || /tankstelle|rustpunt$/i.test(t.name)) continue;
     const km = abstand(lat, lon);
     if (km > MITTE.km) continue;
-    const id = e.type[0] + e.id, z = zusatz[id] || {};
+    const id = e.type.slice(0, 1) + e.id, z = zusatz[id] || {};
     if (z.weg) continue;
     const tel = t.phone || t['contact:phone'] || '';
     const nl = t['addr:country'] ? t['addr:country'] === 'NL' : /^\+31|^0031/.test(tel) || /^\d{4} ?[A-Z]{2}$/.test(t['addr:postcode'] || '') || /\.nl(\/|$)/.test(t.website || t['contact:website'] || '') || !/\.de(\/|$)|^\+49/.test((t.website || t['contact:website'] || '') + ' ' + tel) && !/^\+49|^0049/.test(tel) && lon < grenze(lat);
     let web = z.web ?? (t['website:menu'] || t['menu:url'] || t.website || t['contact:website'] || '');
     if (web && !/^https?:/i.test(web)) web = 'https://' + web;
     orte.push({
-      id, name: t.name.replace(/\s+/g, ' ').trim(), art: z.art || art({ ...t, nl }), km: Math.round(km * 10) / 10, lat: +lat.toFixed(5), lon: +lon.toFixed(5), nl,
-      ort: t['addr:city'] || t['addr:village'] || '', str: [t['addr:street'], t['addr:housenumber']].filter(Boolean).join(' '), plz: t['addr:postcode'] || '',
-      tel, zeiten: t.opening_hours || '', web,
+      id, name: (z.name || t.name).replace(/\s+/g, ' ').trim(), art: z.art || art({ ...t, nl }), km: Math.round(km * 10) / 10, lat: +lat.toFixed(5), lon: +lon.toFixed(5), nl,
+      ort: t['addr:city'] || t['addr:village'] || '', str: z.str || [t['addr:street'], t['addr:housenumber']].filter(Boolean).join(' '), plz: t['addr:postcode'] || '',
+      tel, zeiten: t.opening_hours || '', web, ...(e.ungefaehr ? { ungefaehr: true } : {}),
     });
   }
   orte.sort((a, b) => a.km - b.km);

@@ -1,0 +1,94 @@
+seite 2026-02-26
+# Vorspeisen
+1|Peking-Suppe|sauer, scharf|2,50
+2|Wan-Tan-Suppe||2,50
+3|Hühnersuppe|Glasnudeln und Champignons|3,00
+4|Tom Ka Gai|mit Hühnerfleisch, Kokosmilch (scharf)|3,00
+5|Tom Yum Suppe|mit Garnelen, Kokosmilch (scharf)|3,50
+6|Mini-Frühlingsrolle (7 Stück)||2,50
+7|Frühlingsrolle (2 Stück)||3,00
+8|Wan Tan gebacken (6 Stück)||2,50
+9|Krupuk|Krabbenchips|2,00
+# Beilagen
+|Extra Soße||2,00
+|Extra Thai- und Erdnusssoße||2,50
+# Reis- und Nudelgerichte
+11|Gebratener Eierreis mit Gemüse||5,50
+12|Gebratener Eierreis mit Fleisch|mit Gemüse, Fleisch nach Wahl|6,50
+13|Gebratene Eiernudeln mit Gemüse||5,00
+14|Gebratene Eiernudeln mit Hühnerfleisch|und Gemüse|6,00
+15|Gebratene Eiernudeln mit Schweinefleisch|und Gemüse|6,50
+16|Nasi-Goreng oder Bami-Goreng|gebratener Reis oder Nudeln mit Gemüse, 3 Sorten Fleisch und Curry, leicht scharf|7,50
+17a|Knusprige Hühnerbrust auf gebratenen Nudeln||7,50
+17b|Knusprige Hühnerbrust auf gebratenem Reis||7,80
+18|Knusprige Ente|auf gebratenen Nudeln oder gebratenem Reis|8,20
+19|Gebratene Eiernudeln mit Garnelen|und Gemüse|8,00
+20|Gebratener Eierreis mit Garnelen|und Gemüse|8,50
+# Schweinefleisch (mit gekochtem Reis)
+21|Schweinefleisch Chop Suey||7,50
+22|Schweinefleisch mit chinesischen Pilzen|und Bambussprossen|7,50
+23|Schweinefleisch mit Gemüse und Currysauce|leicht scharf|7,50
+24|Schweine-Kung-Bo|mit Gemüse und Cashewnüssen (Knoblauch, scharf)|7,50
+25|Schweinefleisch mit Zitronengras|und frischem Gemüse nach vietnamesischer Art, scharf|7,50
+26|Schweinefleisch mit Erdnusssoße oder süßsaurer Sauce||7,50
+# Rindfleisch (mit gekochtem Reis)
+31|Rindfleisch Gong-Po|mit Gemüse und Knoblauch, leicht scharf|8,50
+32|Rindfleisch mit Paprika und Morcheln|scharf|8,50
+33|Rindfleisch mit frischem Gemüse||8,50
+# Hühnerfleisch (mit gekochtem Reis)
+40|Hühnerfleisch mit Erdnusssoße oder süßsaurer Sauce||7,50
+41|Hühnerfleisch Chop Suey||7,50
+42|Hühnerfleisch mit chinesischen Pilzen|und Bambussprossen|7,50
+43|Hühnerfleisch mit Gemüse und Currysauce|leicht scharf|7,50
+44|Knusprige Hühnerbrust mit Gemüse|verschiedenes Gemüse|8,00
+45|Knusprige Hühnerbrust mit Paprika und Morcheln|leicht scharf|8,00
+46|Knusprige Hühnerbrust auf Currysauce|und Gemüse, leicht scharf|8,00
+47|Knusprige Hühnerbrust mit süßsaurer Sauce oder Erdnusssoße||8,00
+48|Hühnerfleisch mit Zitronengras|und frischem Gemüse nach vietnamesischer Art, scharf|7,50
+49|Knusprige Hühnerbrust mit Schweine- und Rindfleisch|und Gemüse (Knoblauch, scharf)|10,00
+# Großgarnelen (mit gekochtem Reis)
+51|Riesengarnelen Chop Suey||8,50
+52|Riesengarnelen mit chinesischen Pilzen|und Bambussprossen|8,50
+53|Riesengarnelen mit frischem Gemüse|Knoblauch, scharf|8,50
+# Ente (mit gekochtem Reis)
+61|Knusprige Ente Chop Suey||9,00
+62|Knusprige Ente mit chinesischen Pilzen|und Bambussprossen oder mit Knoblauch, scharf|9,00
+63|Knusprige Ente mit Gemüse und Currysauce|leicht scharf|9,50
+64|Knusprige Ente mit süßsaurer Sauce||9,00
+65|Knusprige Ente mit 3 Sorten Fleisch|Gemüse (Knoblauch, scharf)|11,00
+66|Knusprige Ente mit Erdnusssoße|und Gemüse|9,50
+67|Knusprige Ente mit Paprika|Morcheln und Bambussprossen, scharf|9,00
+68|Knusprige Ente mit Pipau-Sauce|und Gemüse|9,50
+# Vegetarisch (mit gekochtem Reis)
+71|Verschiedenes Gemüse gebraten||6,00
+72|Verschiedenes Gemüse mit Glasnudeln|gebraten|6,00
+73|Tofu Chop Suey||7,00
+74|Tofu mit frischem Gemüse|in Thai-Currysauce oder Erdnusssoße|7,00
+75|Frisches Gemüse|in Thai-Currysauce oder Erdnusssoße|6,50
+76|Tofu mit Gemüse und Currysauce|leicht scharf|7,00
+# Thailändische Spezialitäten (mit gekochtem Reis)
+81|Knusprige Hühnerbrust in Thai-Curry|mit Gemüse und Kokosmilch|8,50
+82|Hühnerfleisch in Thai-Curry|mit Gemüse und Kokosmilch|8,00
+83|Hühnerfleisch mit Pipau-Sauce|und frischem Gemüse|8,00
+84|Hühnerfleisch mit Kokosmilch und Erdnusssoße|und frischem Gemüse|8,50
+85|Knusprige Ente mit Kokosmilch und Erdnusssoße|und frischem Gemüse|9,50
+86|Knusprige Ente in Thai-Curry|mit Gemüse und Kokosmilch|9,50
+87|Schweinefleisch in Thai-Curry|mit Gemüse und Kokosmilch|8,00
+88|Rindfleisch mit Kokosmilch oder Pipau-Sauce|und frischem Gemüse|8,50
+89|Garnelen mit Kokosmilch und Pipau-Sauce|und frischem Gemüse|9,00
+90|Garnelen mit frischem Gemüse|Kokosmilch oder Thai-Currysauce oder Erdnusssoße|9,00
+# Pommesgerichte (mit Ketchup oder Mayonnaise)
+91|Pommes||3,00
+92|Gebackene Hühnerbrust mit Pommes||5,00
+93|Gebackene Ente mit Pommes||7,50
+# Udon-Nudeln (gebraten mit frischem Gemüse)
+101|Udon-Nudeln mit Hühnerfleisch||7,50
+102|Udon-Nudeln mit Rindfleisch||8,00
+103|Udon-Nudeln mit Ente||9,00
+104|Udon-Nudeln mit Garnelen||8,50
+# Reisbandnudeln (gebraten mit frischem Gemüse)
+110|Reisbandnudeln mit Tofu|Kokosmilch und Zitronengras (Thai-Currysoße)|7,50
+111|Reisbandnudeln mit Hühnerfleisch und Erdnusssoße|oder Kokosmilch und rotem Thai-Curry|7,50
+112|Reisbandnudeln mit Rindfleisch|Zwiebeln und Sojasoße|8,00
+113|Reisbandnudeln mit Garnelen|Kokosmilch und rotes Thai-Curry|9,00
+114|Reisbandnudeln mit Hühnerfleisch|Gemüse und Sojasoße|7,50
