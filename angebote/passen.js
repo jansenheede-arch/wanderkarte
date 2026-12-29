@@ -6,6 +6,7 @@
   // Sagt nur, was es ist; der Markenname daneben genügt
   const ART = new Set(worte('bier pils pilsener pilsner schokolade nuss nougat creme aufstrich brotaufstrich kaffee getränk limonade cola wasser mineralwasser saft wurst käse butter joghurt chips eis waschmittel spülmittel windeln katzenfutter hundefutter zahnpasta shampoo toilettenpapier'));
   const FUELL = new Set(worte('ein eine einen der die das und oder mit von für im in am pack packung packungen flasche flaschen dose dosen glas gläser tüte stück beutel becher marke'));
+  const ALLGEMEIN = new Set(worte('versch verschiedene sorten safte fruchtsaft fruchtsafte nektar tafel tafelschokolade pizza premium original einweg mehrweg pet g kg l ml'));
   // Getränkesorten; ein Angebot kann mehrere haben („Whisky, Rum, Gin …“). Geprüft wird der Name ohne Umlaute.
   const SORTEN = [
     ['Bier', /\bbier(?!schinken|wurst|baum|farbe)|bier(e|en)?\b|pils|radler|weizenbier|\bbecks|krombacher|veltins|\bjever|warsteiner|bitburger|heineken|grolsch|amstel|hertog jan|jupiler|bavaria|dommelsch|desperados|\bcorona\b|oettinger|erdinger|franziskaner|monchshof|\bfaxe|flensburger|holsten|\bastra\b|\bpaulaner/],
@@ -64,6 +65,9 @@
   function passt(liebling, a) {
     const { pack, muss } = lesen(liebling); if (!muss.length) return false;
     const n = worte(a.n), alle = worte([a.n, a.b].join(' '));
+    // „Hohes C, versch. Sorten“ gilt auch für „Hohes C Milder Multi“, solange im Namen keine andere Sorte steht
+    const m = /versch\S*\s+(sorten|säfte|geschmack)|div\S*\s+sorten|\bsorten\b/i.test(`${a.n} ${a.b || ''}`) && w.Vorschlag?.marke(muss.join(' '));
+    if (m && m.sorte.length && m.marke.every(x => genau(x, n)) && n.every(x => m.marke.includes(x) || m.sorte.includes(x) || ART.has(x) || FUELL.has(x) || ALLGEMEIN.has(x)) && (!pack || getraenk(a).pack === pack)) return true;
     return muss.every(x => imNamen(x, n) || genau(x, alle) || alsSorte(x, a)) && muss.some(x => imNamen(x, n) || alsSorte(x, a)) && (!pack || getraenk(a).pack === pack);
   }
   /** Freie Suche: jedes Wort muss vorkommen, auch in Kette und Warengruppe. */

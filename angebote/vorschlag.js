@@ -21,9 +21,16 @@
     return s.length >= 3 && s.length <= 34 && s.split(' ').length <= 4 ? s : '';
   }
   const PACK = [['Kiste', /^(k|ki|kis|kist|kiste|kasten)$/, [...BIER, ...SOFT], ['Bier', 'Cola', 'Wasser', "Beck's", 'Krombacher', 'Veltins', 'Coca-Cola']], ['6er-Träger', /^(6|6er|sechser|sixpack)$/, [...BIER, ...SOFT], ['Bier', 'Cola', 'Wasser', "Beck's"]], ['Große Flasche', /^(gro|gros|gross|grosse|grosser)$/, [...SCHNAPS, ...SOFT], ['Whisky', 'Rum', 'Cola', "Jack Daniel's", 'Jim Beam', 'Jägermeister']]];
-  const ALLE = [...new Set([...REST, ...BIER, ...SOFT, ...SCHNAPS])];
+  const MARKEN = w.Sorten || [], SORTIERT = [...REST, ...BIER, ...SOFT, ...SCHNAPS, ...MARKEN.map(x => x[0]).filter(x => x !== 'Kinder'), ...MARKEN.flatMap(([m, l]) => l.map(s => `${m} ${s}`))], doppelt = new Set();
+  const ALLE = SORTIERT.filter(x => { const k = w.Passen.flach(x); return !doppelt.has(k) && doppelt.add(k); });
+  /** Zerlegt „Hohes C Milder Multi“ in Marke [hohes, c] und Sorte [milder, multi]; ohne bekannte Marke null */
+  function marke(eingabe) {
+    const ws = w.Passen.worte(eingabe); let best = null;
+    for (const [m] of MARKEN) { const k = form(m).ws; if (k.every((y, i) => ws[i] === y) && (!best || k.length > best.length)) best = k; }
+    return best && { marke: best, sorte: ws.slice(best.length) };
+  }
   let namenZu = null, namen = [];
-  /** Bis zu acht Vorschläge; Wortanfang des Namens zuerst, dann spätere Wörter. */
+  /** Bis zu zehn Vorschläge; Wortanfang des Namens zuerst, dann spätere Wörter. */
   function finde(eingabe, angebote = [], schon = []) {
     const { worte, flach } = w.Passen, ws = worte(eingabe); if (!ws.length) return [];
     if (namenZu !== angebote) { const da = new Set(ALLE.map(x => form(x).eng)); namen = []; for (const a of angebote) { const k = kurzname(a.n), f = k && form(k).eng; if (f && !da.has(f)) { da.add(f); namen.push(k); } } namenZu = angebote; }
@@ -36,8 +43,8 @@
       const marken = suche(ALLE, ws), kisten = marken.filter(x => BIER.includes(x) || SOFT.includes(x)).slice(0, 2).map(x => 'Kiste ' + x), viel = suche(namen, ws);
       aus = p ? [...aus.slice(0, 5), ...marken, ...viel] : [...marken.slice(0, 5), ...kisten, ...viel, ...marken.slice(5)];
     }
-    const weg = new Set([...schon.map(flach), flach(eingabe).trim()]);
-    return aus.filter(x => !weg.has(flach(x)) && weg.add(flach(x))).slice(0, 8);
+    const weg = new Set([...schon.map(flach)]);
+    return aus.filter(x => !weg.has(flach(x)) && weg.add(flach(x))).slice(0, 10);
   }
-  w.Vorschlag = { finde, kurzname };
+  w.Vorschlag = { finde, kurzname, marke };
 })(typeof window === 'undefined' ? globalThis : window);

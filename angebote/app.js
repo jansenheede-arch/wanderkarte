@@ -67,7 +67,12 @@ function zeichnen() {
 const nurListe = () => { const l = [...document.querySelectorAll('#filter .wahl')].map(x => x.scrollLeft); $('#filter').innerHTML = filter(); const z = [...document.querySelectorAll('#filter .wahl')]; z.forEach((x, i) => { const w = l.length === z.length ? l[i] : x.getAttribute('aria-label') === 'Getränke schnell finden' ? l[0] : 0, b = x.querySelector('[aria-pressed=true]'); x.scrollLeft = w || 0; if (b && (b.offsetLeft < x.scrollLeft || b.offsetLeft + b.offsetWidth > x.scrollLeft + x.clientWidth)) x.scrollLeft = b.offsetLeft - 60; }); $('#liste').innerHTML = liste(); };
 addEventListener('hashchange', () => { meldung = ''; zeichnen(); scrollTo(0, 0); });
 let warte;
-const vorschlaege = s => { const g = gueltig(); return Vorschlag.finde(s, daten.angebote, lieblinge).map(x => { const n = g.filter(a => Passen.passt(x, a)).length; return `<li><button type="button" data-vor="${e(x)}">${e(x)}${n ? ` <small>${n}-mal im Angebot</small>` : ''}</button></li>`; }).join(''); };
+const vorschlaege = s => {
+  const g = gueltig(), l = Vorschlag.finde(s, daten.angebote, lieblinge), eigen = s.replace(/\s+/g, ' ').trim(), zahl = x => { const n = g.filter(a => Passen.passt(x, a)).length; return n ? ` <small>${n}-mal im Angebot</small>` : ''; };
+  // Auch Unbekanntes lässt sich merken
+  const frei = eigen.length > 2 && l.length < 3 && ![...l, ...lieblinge].some(x => Passen.flach(x) === Passen.flach(eigen)) && Passen.lesen(eigen).muss.length;
+  return l.map(x => `<li><button type="button" data-vor="${e(x)}">${e(x)}${zahl(x)}</button></li>`).join('') + (frei ? `<li><button type="button" data-vor="${e(eigen)}">„${e(eigen)}“ so merken${zahl(eigen)}</button></li>` : '');
+};
 function merken(roh) {
   const w = roh.replace(/\s+/g, ' ').trim();
   if (!Passen.lesen(w).muss.length) meldung = w ? 'Bitte auch die Marke oder den Artikel nennen, zum Beispiel „Kiste Becks“.' : 'Bitte eine Marke oder einen Artikel eintragen.';

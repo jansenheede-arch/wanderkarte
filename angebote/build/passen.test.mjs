@@ -19,11 +19,18 @@ test('Getränke: Sorte und Größe', () => {
   for (const n of ['Eberswalder Bierschinken', 'Pökelbraten vom Schwein, saftig', 'Berliner mit Eierlikör', 'Ital. Rucolasalat', 'SANSIBAR Rotweingläser', 'Weizenmischbrot']) ist(n, '', '', '');
   ja('Kiste Bier', 'Bitburger', 'je Ka. 20 x 0,5-l-Fl.'); ja('große Flasche Whisky', 'JIM BEAM Bourbon', 'Je 1,5 l'); nein('große Flasche Whisky', "Jack Daniel's Whiskey", '0,7 l'); ja('6er Träger Cola', 'Pepsi', '6 x 1,5 l'); nein('Kiste Cola', 'Coca-Cola', '2-L-Flasche');
 });
-await import('../vorschlag.js');
+await import('../sorten.js'); await import('../vorschlag.js');
 test('Vorschläge beim Eintippen', () => {
   const { finde, kurzname } = globalThis.Vorschlag, a = [{ n: 'Jever Fun Alkoholfrei (Mehrweg)' }, { n: 'Speisezeit Party-Suppe' }, { n: 'Nutri-Grain Riegel' }];
   assert.equal(finde('nut', a)[0], 'Nutella'); assert.ok(finde('nut', a).includes('Nutri-Grain Riegel')); assert.equal(finde('bec')[0], "Beck's"); assert.ok(finde('beck').includes("Kiste Beck's"));
   assert.equal(finde('Kiste be')[0], "Kiste Beck's"); assert.equal(finde('ki')[0], 'Kiste Bier'); assert.equal(finde('große flasche jim')[0], 'Große Flasche Jim Beam'); assert.equal(finde('6er träger co')[0], '6er-Träger Corona'); assert.equal(finde('mull')[0], 'Müller Milchreis');
   assert.ok(!finde('nut', a, ['nutella']).includes('Nutella')); assert.deepEqual(finde(''), []); assert.deepEqual(finde('xyzq', a), []); assert.ok(finde('party', a).includes('Speisezeit Party-Suppe'));
   assert.equal(kurzname('3er-Pack BURG SCHÖNECK Sekt, halbtrocken'), 'BURG SCHÖNECK Sekt'); assert.equal(kurzname('Bombay Sapphire London Dry Gin oder'), '');
+});
+test('Sorten bekannter Marken', () => {
+  const { finde } = globalThis.Vorschlag, { passt } = globalThis.Passen;
+  for (const x of ['hohes c mil', 'milder multi', 'Hohes C milder Multi']) assert.ok(finde(x).includes('Hohes C Milder Multi'), x);
+  assert.equal(finde('hohes c')[0], 'Hohes C'); const l = 'Hohes C Milder Multi';
+  assert.ok(passt(l, { n: 'Hohes C Milder Multi-Vitamin', b: '1 l' })); assert.ok(passt(l, { n: 'HOHES C Saft', b: 'Versch. Sorten. Je 1 l' }));
+  assert.ok(!passt(l, { n: 'HOHES C Vitamin Shots', b: 'Versch. Sorten. Je 0,33 l' })); assert.ok(!passt(l, { n: 'Hohes C Leichte Orange', b: '6 x 1 l' })); assert.ok(!passt('Milka Oreo', { n: 'Milka Tender', b: 'versch. Sorten' }));
 });
