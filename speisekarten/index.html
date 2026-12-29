@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Futtern wie bei Muttern</title>
+<meta name="description" content="Speisekarten mit Preisen der Restaurants im Umkreis von 25 km um Neuheede, zweimal wöchentlich geprüft.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#b3142c">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Futtern wie bei Muttern">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="kopf">
+  <button id="zurueck" aria-label="Zurück zur Übersicht" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div><h1 id="titel">Futtern wie bei Muttern</h1><p id="stand" role="status">Lädt …</p></div>
+</header>
+<div id="suchzeile">
+  <label class="nur-vorlesen" for="suche" id="sucheName">Restaurant oder Gericht suchen</label>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg>
+  <input id="suche" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+</div>
+<main id="inhalt" tabindex="-1"></main>
+<footer><a href="impressum.html#impressum">Impressum</a><a href="impressum.html#datenschutz">Datenschutz</a><a href="impressum.html#quellen">Quellen</a></footer>
+<script src="suche.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

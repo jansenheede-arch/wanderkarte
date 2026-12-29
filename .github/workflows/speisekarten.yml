@@ -21,7 +21,7 @@ jobs:
       - run: npm test
       - run: sudo apt-get update -q && sudo apt-get install -yq poppler-utils tesseract-ocr tesseract-ocr-deu tesseract-ocr-nld
       - run: node sammeln.mjs
-        env: { ALTE_DATEN: 'https://raw.githubusercontent.com/${{ github.repository }}/speisekarten-daten/daten.json' }
+        env: { ALTE_DATEN: 'https://raw.githubusercontent.com/${{ github.repository }}/speisekarten-daten/daten.json', PROBE: "${{ github.ref != 'refs/heads/main' && '1' || '' }}" }
       - uses: actions/upload-artifact@v4
         with: { name: speisekarten, path: speisekarten/build/aus, retention-days: 7 }
   ablegen:

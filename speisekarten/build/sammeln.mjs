@@ -21,9 +21,10 @@ let orte = elemente ? aufbereiten(elemente, await json('zusatz.json')) : alt.ort
 if (!orte.length) throw new Error('Keine Betriebe gefunden');
 if (NUR) orte = orte.filter(o => NUR.test(o.name));
 
-const browser = await chromium.launch({ channel: process.env.CHROME ? undefined : 'chrome', executablePath: process.env.CHROME, args: ['--no-sandbox'] });
+const browser = await chromium.launch({ channel: process.env.CHROME ? undefined : 'chrome', executablePath: process.env.CHROME, args: ['--no-sandbox', '--disable-features=HttpsFirstBalancedModeAutoEnable,HttpsFirstModeV2,HttpsUpgrades'] });
 const ua = (await (await browser.newPage()).evaluate(() => navigator.userAgent)).replace('Headless', '') + ' ' + KENNUNG;
 
+const PROBE = !!process.env.PROBE, roh = []; // Probelauf: Rohtexte zum Nachbessern der Auswertung mitschreiben
 const robots = new Map();
 async function darf(url) {
   const u = new URL(url);
@@ -84,6 +85,7 @@ async function pdf(url) {
     for (const s of (await fs.readdir(TMP)).filter(x => x.startsWith(path.basename(p))).sort()) text += await ocr(path.join(TMP, s)) + '\f';
   }
   // Einmal in Spalten getrennt, einmal in Lesereihenfolge: es zählt, was mehr Gerichte ergibt
+  if (PROBE) roh.push({ url, text });
   let g = gerichte(pdfZeilen(text));
   if (!perBild) { const g2 = gerichte((await lauf('pdftotext', ['-l', '40', f, '-'], { maxBuffer: 2e7 })).stdout.split('\n').map(t => ({ t }))); if (anzahl(g2) > anzahl(g) * 1.4) g = g2; }
   return { g, datum, ocr: perBild };
@@ -115,6 +117,7 @@ async function lesen(o, startUrl, frist) {
           const haupt = rahmen === seite.mainFrame(); if (!haupt && /google|facebook|youtube|cookie|consent|recaptcha/.test(rahmen.url())) continue;
           const d = await rahmen.evaluate(auslesen).catch(() => null); if (!d) continue;
           const g = gerichte(d.zeilen);
+          if (PROBE) roh.push({ url: z.url, o: o.id, w: z.w, ...(preise(d.zeilen.map(x => x.t).join(' \n ')).p.length > 2 ? { zeilen: d.zeilen } : { l: d.links.map(l => l.href + ' ' + l.t.slice(0, 30)).slice(0, 60), b: d.bilder.map(b => b.url).slice(0, 12), n: d.zeilen.length }) });
           if (taugt(g)) funde.push({ url: z.url, w: z.w, g });
           const tief = z.w === 99 ? 0 : 1;
           for (const l of kartenLinks(d.links, rahmen.url().startsWith('http') ? rahmen.url() : z.url)) if (!besucht.has(norm(l.url)) && !fremd.test(new URL(l.url).pathname) && (l.w >= 6 || !tief) && !(tief > 1)) liste.push(l);
@@ -126,7 +129,7 @@ async function lesen(o, startUrl, frist) {
     // Gibt es keine lesbare Karte, werden fotografierte Karten per Texterkennung gelesen
     if (!funde.length) for (const [url] of [...bilder].sort((a, b) => b[1] - a[1]).slice(0, 6)) {
       if (Date.now() > frist || !await darf(url)) continue;
-      try { const { f } = await laden(url); const g = gerichte(pdfZeilen(await ocr(f))); if (taugt(g)) funde.push({ url, w: 1, g, ocr: true }); } catch {}
+      try { const { f } = await laden(url); const t = await ocr(f); if (PROBE) roh.push({ url, text: t, bild: 1 }); const g = gerichte(pdfZeilen(t)); if (taugt(g)) funde.push({ url, w: 1, g, ocr: true }); } catch {}
     }
   } finally { await ctx.close(); }
   return { funde, fehler: geladen ? '' : gesperrt ? 'robots' : fehler || 'leer' };
@@ -206,3 +209,7 @@ const altMit = alt.orte.filter(o => o.karte).length;
 if (!NUR && frisch < altMit * .5) throw new Error(`Nur ${frisch} von ${altMit} Karten gelesen – Daten bleiben unverändert`);
 await fs.mkdir(new URL('aus/', import.meta.url), { recursive: true });
 await fs.writeFile(new URL('aus/daten.json', import.meta.url), JSON.stringify({ stand: new Date().toISOString(), mitte: MITTE, arten: ARTEN, orte }));
+if (PROBE) {
+  const { brotliCompressSync } = await import('node:zlib');
+  for (const [n, d] of [['DATEN', { orte }], ['ROH', roh]]) { const b = brotliCompressSync(JSON.stringify(d)).toString('base64'); console.log(`${n} ${b.length}`); for (let i = 0; i < b.length; i += 8000) console.log(`${n}: ${b.slice(i, i + 8000)}`); }
+}

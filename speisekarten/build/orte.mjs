@@ -67,10 +67,11 @@ export function aufbereiten(elemente, zusatz = {}) {
     });
   }
   orte.sort((a, b) => a.km - b.km);
+  const seite = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
   // Gleicher Name in 300 m Umkreis ist derselbe Betrieb; die ausführlichere Angabe gewinnt.
   const aus = [];
   for (const o of orte) {
-    const d = aus.find(p => kurz(p.name) === kurz(o.name) && Math.hypot((p.lat - o.lat) * 111, (p.lon - o.lon) * 67) < .3);
+    const d = aus.find(p => { const m = Math.hypot((p.lat - o.lat) * 111, (p.lon - o.lon) * 67); return kurz(p.name) === kurz(o.name) && m < .3 || o.web && seite(p.web) === seite(o.web) && m < .12; });
     if (!d) { aus.push(o); continue; }
     for (const k of ['ort', 'str', 'plz', 'tel', 'zeiten', 'web']) d[k] ||= o[k];
   }
