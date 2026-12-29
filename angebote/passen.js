@@ -7,7 +7,7 @@
   const ART = new Set(worte('bier pils pilsener pilsner schokolade nuss nougat creme aufstrich brotaufstrich kaffee getränk limonade cola wasser mineralwasser saft wurst käse butter joghurt chips eis waschmittel spülmittel windeln katzenfutter hundefutter zahnpasta shampoo toilettenpapier'));
   const FUELL = new Set(worte('ein eine einen der die das und oder mit von für im in am pack packung packungen flasche flaschen dose dosen glas gläser tüte stück beutel becher marke'));
   // „20 x 0,5 l“, „24 × 0,33“, „Kasten“, „Kiste“, „krat“
-  const istKiste = t => /\b(kasten|kiste|krat|kist)\b|\b(?:[6-9]|1\d|2\d|30)\s*(?:x|×|\*|flaschen)\s*(?:à|a)?\s*\d*[.,]?\d+\s*-?\s*(?:l\b|liter|cl|ml)/i.test(t || '') || /kasten\b/i.test(t || '');
+  const istKiste = t => /\b(kasten|kiste|krat|kist)\b|\b(?:1\d|2\d|30)\s*(?:x|×|\*|flaschen)\s*(?:à|a)?\s*\d*[.,]?\d+\s*-?\s*(?:l\b|liter|cl|ml)/i.test(t || '') || /kasten\b/i.test(t || '');
   function fastGleich(a, b) {
     // Ein Tippfehler: ein Zeichen anders, zu viel, zu wenig oder zwei vertauscht
     if (a === b) return true; if (Math.abs(a.length - b.length) > 1 || a.length < 5 || a[0] !== b[0]) return false;

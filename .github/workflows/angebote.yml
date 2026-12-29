@@ -13,4 +13,5 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm ci --ignore-scripts
+      - run: sudo apt-get update -q && sudo apt-get install -yq poppler-utils
       - run: node erkunden.mjs
