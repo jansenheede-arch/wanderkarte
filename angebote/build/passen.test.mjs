@@ -8,3 +8,13 @@ test('Lieblingsmarken', () => {
   nein('', 'nutella'); nein('Kiste', 'Becks Kasten'); nein('Milka', 'Milch 3,5 %'); nein('Milka', 'Milkana Schmelzkäse'); nein('Milka', 'Milky Caramel'); nein('Butter', 'Power Buster'); nein('Milka', 'Choceur Milk-Friends'); nein('Butter', 'NICO Feuerwerk', 'mit Butterfly-Effekt'); ja('Butter', 'Deutsche Markenbutter');
 });
 test('Suche', () => { assert.ok(sucht('kaffee lidl', { n: 'Kaffee Crema' }, 'Lidl')); assert.ok(!sucht('kaffee aldi', { n: 'Kaffee Crema' }, 'Lidl')); });
+test('Getränke: Sorte und Größe', () => {
+  const ist = (n, b, sorten, pack) => { const r = globalThis.Passen.getraenk({ n, b }); assert.deepEqual([r.sorten.join('+'), r.pack], [sorten, pack], n + ' | ' + b); };
+  ist("Beck's Pils", 'je Ka. 20 x 0,5-l-Fl.', 'Bier', 'kiste'); ist('Coca-Cola Zero (Mehrweg)', '12 x 1 l', 'Cola', 'kiste'); ist('Hertog Jan pilsener*', 'krat van 24 flesjes à 30 cl', 'Bier', 'kiste');
+  ist('Coca-Cola/Fanta', 'Je 18x 0,33 l zzgl. 4.50 Pfand', 'Cola+Limo', 'palette'); ist('PAULANER Spezi', 'Je 12x 0,33 l zzgl. 3.00 Pfand', 'Cola', 'palette'); ist('Heineken', 'Tray met 24 blikken à 33cl', 'Bier', 'palette');
+  ist('Heineken Premium pilsener 6-pack', '6x330 ml', 'Bier', 'traeger'); ist('Coca-Cola', '6 x 1,5 L', 'Cola', 'traeger'); ist('Coca-Cola, Sprite of Fanta', '2 flessen à 1 liter', 'Cola+Limo', '');
+  ist('JIM BEAM Kentucky Straight Bourbon Whiskey', '40 % vol Je 1,5 l', 'Whisky', 'gross'); ist('Famous Grouse Whisky', 'Alle flessen à 700 ml -1 liter', 'Whisky', 'gross'); ist("Jack Daniel's Whiskey", 'je 0,7-l-Fl.', 'Whisky', '');
+  ist('SMIRNOFF Vodka No. 21', '37,5 % vol Je 0,7 l', 'Wodka', ''); ist('Jim Beam Bourbon Whiskey & Cola', '0,33-L-Dose, 10 % Vol.', 'Fertig gemischt', ''); ist('Krombacher Frische-Fass', '5-L-Fass', 'Bier', 'fass');
+  for (const n of ['Eberswalder Bierschinken', 'Pökelbraten vom Schwein, saftig', 'Berliner mit Eierlikör', 'Ital. Rucolasalat', 'SANSIBAR Rotweingläser', 'Weizenmischbrot']) ist(n, '', '', '');
+  ja('Kiste Bier', 'Bitburger', 'je Ka. 20 x 0,5-l-Fl.'); ja('große Flasche Whisky', 'JIM BEAM Bourbon', 'Je 1,5 l'); nein('große Flasche Whisky', "Jack Daniel's Whiskey", '0,7 l'); ja('6er Träger Cola', 'Pepsi', '6 x 1,5 l'); nein('Kiste Cola', 'Coca-Cola', '2-L-Flasche');
+});

@@ -67,3 +67,4 @@ p.klein{color:var(--leise);font-size:.93rem;margin:.3rem 0 0}
 .markt li span{white-space:nowrap;color:var(--leise)}
 footer{display:flex;gap:1.2rem;padding:1rem var(--rand) 1.500rem;border-top:1px solid var(--linie);font-size:.9rem}
 footer a{color:var(--leise);padding:.6rem 0}
+.reihe{margin:.9rem 0 0;color:var(--leise);font-size:.95rem}

@@ -9,7 +9,7 @@ const sicher = u => /^https:\/\//i.test(u || '') ? e(u) : '';
 const heute = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
 const tag = (d, lang) => new Date(d.slice(0, 10) + 'T12:00').toLocaleDateString('de-DE', lang ? { day: 'numeric', month: 'long' } : { weekday: 'short', day: 'numeric', month: 'numeric' });
 const lies = (k, x) => { try { return JSON.parse(localStorage[k]) ?? x; } catch { return x; } }, schreib = (k, w) => { try { localStorage[k] = JSON.stringify(w); return true; } catch { return false; } };
-let lieblinge = lies('angebote-lieblinge', []), wahl = { kette: '', gruppe: '', folge: 'nah', ...lies('angebote-wahl', {}) }, daten = null, text = '', anzahl = 60, meldung = '';
+let lieblinge = lies('angebote-lieblinge', []), wahl = { kette: '', gruppe: '', sorte: '', pack: '', folge: 'nah', ...lies('angebote-wahl', {}) }, daten = null, text = '', anzahl = 60, meldung = '';
 if (!Array.isArray(lieblinge)) lieblinge = [];
 
 const kette = k => daten.ketten[k] || { name: k };
@@ -22,6 +22,9 @@ const karte = a => { const m = naechster(a.k), u = sicher(a.url || kette(a.k).pr
 const rabatt = a => a.alt && a.p ? 1 - a.p / a.alt : 0;
 const ordne = l => l.sort((a, b) => wahl.folge === 'preis' ? (a.p || 1e6) - (b.p || 1e6) : wahl.folge === 'rabatt' ? rabatt(b) - rabatt(a) : naechster(a.k).km - naechster(b.k).km);
 const treffer = l => gueltig().filter(a => Passen.passt(l, a)).sort((a, b) => (a.von > heute()) - (b.von > heute()) || (a.p || 1e6) - (b.p || 1e6));
+const PACK = { kiste: 'Kiste', traeger: '6er-Träger', palette: 'Dosen & Paletten', gross: 'Große Flasche', fass: 'Fass' };
+const SCHNELL = [['Kiste Bier', 'Bier', 'kiste'], ['Kiste Cola', 'Cola', 'kiste'], ['Kiste Wasser', 'Wasser', 'kiste'], ['6er-Träger', '', 'traeger'], ['Dosen & Paletten', '', 'palette'], ['Große Flasche Whisky', 'Whisky', 'gross'], ['Große Flasche Cola', 'Cola', 'gross'], ['Bierfass', 'Bier', 'fass']];
+const trinkt = (a, sorte, pack) => { const x = Passen.getraenk(a); return x.sorten.length > 0 && (!sorte || sorte === '*' || x.sorten.includes(sorte)) && (!pack || x.pack === pack); };
 const knopf = (n, w, t, z = '') => `<button data-${n}="${e(w)}" aria-pressed="${wahl[n] === w}">${e(t)}${z}</button>`;
 
 function hinweis() {
@@ -31,21 +34,25 @@ function hinweis() {
   return `<section class="melder" role="status"><h2>${da.length === 1 ? `${e(da[0].l)} ist im Angebot` : `${da.length} deiner Lieblingsmarken sind im Angebot`}</h2>${da.map(x => `${da.length > 1 ? `<h3 class="marke">${e(x.l)}</h3>` : ''}${x.t.slice(0, 3).map(karte).join('')}${x.t.length > 3 ? `<a class="mehr" href="#lieblinge">${x.t.length - 3} weitere</a>` : ''}`).join('')}</section>`;
 }
 function liste() {
-  const alle = gueltig().filter(a => !text.trim() || Passen.sucht(text, a, kette(a.k).name)), l = ordne(alle.filter(a => (!wahl.kette || a.k === wahl.kette) && (!wahl.gruppe || a.g === wahl.gruppe)));
+  const alle = gueltig().filter(a => !text.trim() || Passen.sucht(text, a, kette(a.k).name)), l = ordne(alle.filter(a => (!wahl.kette || a.k === wahl.kette) && (!wahl.gruppe || a.g === wahl.gruppe) && (!(wahl.sorte || wahl.pack) || trinkt(a, wahl.sorte, wahl.pack))));
   if (!l.length) return `<p class="nichts">${daten.angebote.length ? `Kein Angebot gefunden${text ? ` für „${e(text)}“` : ''}.` : 'Es sind noch keine Angebote geladen. Die Prospekte findest du unter „Märkte“.'}</p>`;
   return `<p class="zahl">${l.length} ${l.length === 1 ? 'Angebot' : 'Angebote'}</p>${l.slice(0, anzahl).map(karte).join('')}${l.length > anzahl ? '<button class="mehr" data-mehr="1">Mehr anzeigen</button>' : ''}`;
 }
 function filter() {
   const g = gueltig(), n = k => g.filter(a => a.k === k).length, ketten = Object.keys(daten.ketten).filter(k => naechster(k) && n(k)).sort((a, b) => naechster(a).km - naechster(b).km), gruppen = [...new Set(g.map(a => a.g).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'de'));
   if (wahl.kette && !ketten.includes(wahl.kette)) wahl.kette = ''; if (wahl.gruppe && !gruppen.includes(wahl.gruppe)) wahl.gruppe = '';
-  return `<div class="wahl" role="group" aria-label="Markt">${knopf('kette', '', 'Alle Märkte')}${ketten.map(k => knopf('kette', k, kette(k).name, ` <small>${n(k)}</small>`)).join('')}</div>
-    ${gruppen.length > 1 ? `<div class="wahl" role="group" aria-label="Warengruppe">${knopf('gruppe', '', 'Alles')}${gruppen.map(x => knopf('gruppe', x, x)).join('')}</div>` : ''}
+  const hier = g.filter(a => (!wahl.kette || a.k === wahl.kette) && trinkt(a)), zahl = (s, p) => hier.filter(a => trinkt(a, s, p)).length, klein = z => ` <small>${z}</small>`;
+  const an = wahl.sorte || wahl.pack, offen = an || /Getr|Bier/.test(wahl.gruppe), sorten = Passen.SORTEN.filter(s => s === wahl.sorte || zahl(s, wahl.pack)), packs = Object.keys(PACK).filter(p => p === wahl.pack || zahl(wahl.sorte, p));
+  return `<p class="reihe">Getränke schnell finden</p><div class="wahl" role="group" aria-label="Getränke schnell finden">${SCHNELL.map(([t, s, p], i) => `<button data-schnell="${i}" aria-pressed="${wahl.sorte === s && wahl.pack === p}">${t}${klein(zahl(s, p))}</button>`).join('')}</div>
+    ${offen ? `<div class="wahl" role="group" aria-label="Getränk">${an ? '<button data-leer="1">Filter löschen</button>' : ''}<button data-sorte="*" aria-pressed="${!!an && (!wahl.sorte || wahl.sorte === '*')}">Alle Getränke</button>${sorten.map(s => knopf('sorte', s, s, klein(zahl(s, wahl.pack)))).join('')}</div><div class="wahl" role="group" aria-label="Größe">${knopf('pack', '', 'Jede Größe')}${packs.map(p => knopf('pack', p, PACK[p], klein(zahl(wahl.sorte, p)))).join('')}</div>` : ''}
+    <div class="wahl" role="group" aria-label="Markt">${knopf('kette', '', 'Alle Märkte')}${ketten.map(k => knopf('kette', k, kette(k).name, ` <small>${n(k)}</small>`)).join('')}</div>
+    ${gruppen.length > 1 && !an ? `<div class="wahl" role="group" aria-label="Warengruppe">${knopf('gruppe', '', 'Alles')}${gruppen.map(x => knopf('gruppe', x, x)).join('')}</div>` : ''}
     <div class="wahl klein" role="group" aria-label="Reihenfolge">${knopf('folge', 'nah', 'Nächster Markt')}${knopf('folge', 'preis', 'Günstigste')}${knopf('folge', 'rabatt', 'Größter Rabatt')}</div>`;
 }
 const SEITEN = {
   angebote: () => `${hinweis()}<section><h2>Alle Angebote</h2><label class="nur-vorlesen" for="suche">Angebote durchsuchen</label><input id="suche" type="search" placeholder="Produkt oder Marke suchen" value="${e(text)}" autocomplete="off" autocapitalize="off" enterkeyhint="search"><div id="filter">${filter()}</div><div id="liste">${liste()}</div></section>`,
   lieblinge: () => `<section><h2>Lieblingsmarken</h2><form id="neu"><label for="marke">Marke oder Artikel</label><div><input id="marke" maxlength="60" placeholder="z. B. Kiste Becks" autocomplete="off" enterkeyhint="done"><button class="taste">Merken</button></div><p id="fehler" role="alert">${e(meldung)}</p></form>
-    <p class="klein">Mit „Kiste“ oder „Kasten“ davor zählen nur ganze Kästen. Die Liste bleibt auf diesem Gerät.</p></section>${lieblinge.map((l, i) => { const t = treffer(l); return `<section class="liebling"><h2>${e(l)} <button data-weg="${i}" aria-label="${e(l)} entfernen">Entfernen</button></h2>${t.length ? t.map(karte).join('') : '<p class="nichts">Zurzeit nicht im Angebot.</p>'}</section>`; }).join('')}`,
+    <p class="klein">Es geht auch genauer: „Kiste Bier“, „6er Träger Cola“, „große Flasche Whisky“. Die Liste bleibt auf diesem Gerät.</p></section>${lieblinge.map((l, i) => { const t = treffer(l); return `<section class="liebling"><h2>${e(l)} <button data-weg="${i}" aria-label="${e(l)} entfernen">Entfernen</button></h2>${t.length ? t.map(karte).join('') : '<p class="nichts">Zurzeit nicht im Angebot.</p>'}</section>`; }).join('')}`,
   maerkte: () => { const ketten = Object.keys(daten.ketten).filter(naechster).sort((a, b) => naechster(a).km - naechster(b).km);
     return `<section><h2>Märkte und Prospekte</h2>${ketten.map(k => { const c = kette(k), m = daten.maerkte.filter(x => x.kette === k), n = gueltig().filter(a => a.k === k).length, u = sicher(c.prospekt);
       return `<article class="markt"><h3>${e(c.name)}</h3><p>${n ? `${n} ${n === 1 ? 'Angebot' : 'Angebote'}, geprüft am ${tag(c.geprueft, 1)}${c.shop ? '. Preise aus dem Onlineshop, im Markt können sie abweichen' : ''}` : c.liest ? 'Angebote ließen sich zuletzt nicht lesen' : 'Lässt sich nicht automatisch lesen, deshalb hier nur der Link'}</p>${u ? `<a class="taste" href="${u}" target="_blank" rel="noopener">Zu den Angeboten</a>` : ''}
@@ -72,7 +79,9 @@ inhalt.onsubmit = ev => {
 inhalt.onclick = ev => {
   const b = ev.target.closest('button'); if (!b) return; const d = b.dataset;
   if (d.weg) { lieblinge.splice(+d.weg, 1); schreib('angebote-lieblinge', lieblinge); return zeichnen(); }
-  if (d.mehr) anzahl += 100; else { const n = ['kette', 'gruppe', 'folge'].find(x => x in d); if (!n) return; wahl[n] = d[n]; anzahl = 60; schreib('angebote-wahl', wahl); }
+  if (d.leer) { wahl.sorte = wahl.pack = ''; anzahl = 60; schreib('angebote-wahl', wahl); }
+  else if (d.schnell) { const [, s, p] = SCHNELL[d.schnell], an = wahl.sorte === s && wahl.pack === p; Object.assign(wahl, { sorte: an ? '' : s, pack: an ? '' : p, gruppe: '' }); anzahl = 60; schreib('angebote-wahl', wahl); }
+  else if (d.mehr) anzahl += 100; else { const n = ['kette', 'gruppe', 'sorte', 'pack', 'folge'].find(x => x in d); if (!n) return; wahl[n] = d[n]; if (n === 'gruppe') wahl.sorte = wahl.pack = ''; else if (n === 'sorte' || n === 'pack') wahl.gruppe = wahl.sorte || wahl.pack ? '' : wahl.gruppe; anzahl = 60; schreib('angebote-wahl', wahl); }
   nurListe();
 };
 const hole = u => fetch(u).then(r => r.ok ? r.json() : null).then(d => Array.isArray(d?.maerkte) && Array.isArray(d.angebote) ? d : null).catch(() => null);
