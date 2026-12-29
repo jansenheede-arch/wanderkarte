@@ -4,7 +4,7 @@ const ZAHL = String.raw`\d{1,3}[.,]\d{2}(?!\d|[.,]\d|\s*(?:%|uhr|uur|u\b|km|kg|m
 const WAEHR = String.raw`(?:€|euro?\b)`;
 const PREIS = new RegExp(String.raw`${WAEHR}\s*(\d{1,3}(?:[.,]\d{1,2})?)(?:,?\s?[-–]+)?(?![\d.,]*\d)|(?<![\d.,:/])(\d{1,3}(?:[.,]\d{1,2})?)(?:,?[-–]+)?\s*${WAEHR}|(?<![\d.,:/+])(${ZAHL})|(?<![\d.,:/])(\d{1,3}),[-–]+`, 'gi');
 export const NICHT = /zimmer|geschlossen|gesloten|geöffnet|geopend|reservier|reserver|bezorg|verloopt|preisvergleich|booking\.com|expedia|social deal|teilnehmer|deelnemer|räumlichkeit|aufpreis|meerprijs|aufschlag|toeslag|alle preise|alle prijzen|anmeldung|aanmeld|(?:bruiloft|hochzeit)s?(?:paket|arrang)|urlaub\b|vakantie|wochen?tag|^(?:[\W\d]*)(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag|januar|februar|feiertag)|übernacht|overnacht|\bnacht\b|kamer\b|gutschein|cadeau|warenkorb|winkelw|liefer(kosten|geb|zeit)|bezorgkosten|mindest(bestell)?|minim(um|ale)|bestellwert|versand|gesamt|zwischensumme|totaal|subtota|\bmiete|verhuur|\bhuur|stellplatz|camping|fahrrad|parken|kurtaxe|endreinigung|haustier|gratis ab|gratis vanaf|öffnungszeit|openingstijd|telefon|steuernummer|copyright|©|stundenlohn|stunde\b|\bper uur|tickets?\b|eintritt|entree\b|spenden|iban/i;
-const FUELL = /^(ab|vanaf|v\.?a\.?|je|à|nur|preis|prijs|euro?|eur|€|portion|stück|p\.?\s?p\.?|pers\.?|personen|p\. ?p\.?|pro pers\.?|pro person|per persoon|klein|groß|gross|groot|normal|inkl\.?|\W*)$/i;
+const FUELL = /^(ab|vanaf|voor|für|v\.?a\.?|je|à|nur|preis|prijs|euro?|eur|€|portion|stück|p\.?\s?p\.?|pers\.?|personen|p\. ?p\.?|pro pers\.?|pro person|per persoon|klein|groß|gross|groot|normal|inkl\.?|\W*)$/i;
 const GRUPPE = /^(vorspeisen?|voorgerecht|hauptgericht|hoofdgerecht|nachspeise|nachtisch|dessert|nagerecht|suppen?|soepen?|salate?\b|salades?\b|pizza|pizzen|pasta|nudel|schnitzel|fisch|vis\b|visgerecht|fleisch|vlees|steaks?|burger|hamburger|döner|dürüm|grill|gyros|vegetari|vegan|vegetarisch|kinder|getränke|drank|alkoholfreie|heiße getränke|warme dranken|wein|wijn|bier|snacks?\b|beilagen|bijgerecht|saucen|soßen|sauzen|frühstück|ontbijt|lunch|brunch|mittag|kuchen|gebak|eis|ijs|aufl[aä]uf|überbacken|tapas|pannenkoek|pfannkuchen|flammkuchen|menüs?\b|menu|baguette|broodje|belegte|tellergerichte|spezialit|specialiteit|sushi|maki|nigiri|reis|rijst|bami|nasi|mihoen|ente|huhn|hähnchen|kip|rind|schwein|lamm|extras|klassiker|saison|empfehlung|borrel|friet|pommes|patat)/i;
 
 // Bedienelemente und Hinweise der Bestellseiten, die kein Teil der Karte sind
@@ -24,6 +24,10 @@ export function preise(zeile) {
   const q = p.length > 1 && p.some(x => x > 1) ? p.filter((x, i) => !MENGE.has(x) && (i === 0 || x !== p[i - 1])) : p;
   return { p: q.length ? q : p.slice(0, 1), rest: q.length ? rest : zeile };
 }
+
+// Glatte Beträge ab 75 sind fast immer Gerichtnummern oder verlorene Kommas; ein Bruchteil des ersten Preises ist ein Aufpreis
+const GROSS = /pers|platte|schotel|schaal|menu|menü|gang|buffet|büffet|salad|salat|box|\d\s*(?:st|cl|l\b)|fl\.|fles|flasche|champag/i;
+export const sieben = (p, text) => { const q = p.filter(x => !(x >= 75 && x % 1 === 0) || GROSS.test(text)); return q.filter((x, i) => !i || q[0] >= 20 || x >= q[0] / 3); };
 
 export function putzen(s) {
   return s.replace(/\u0001/g, ' ').replace(/[.…_·]{3,}/g, ' ').replace(/[\u200b-\u200f\ufeff\u00ad]/g, '')
@@ -48,7 +52,8 @@ export function gerichte(zeilen) {
   const lege = (n, b, p) => {
     let [nr, name] = nummer(putzen(n)); name = putzen(name); b = putzen(b || '');
     if (name.length > 90) { const m = name.match(/^(.{4,70}?)(?:\s[-–]\s|,\s|:\s|\s(?=mit |met ))(.*)$/); if (m) { name = m[1]; b = (m[2] + ' ' + b).trim(); } }
-    if (!echt(name) || name.length > 110 || NICHT.test(name) || FUELL.test(name) || MUELL.test(name) || !p.length) return false;
+    if (!echt(name) || name.length > 110 || NICHT.test(name) || FUELL.test(name) || MUELL.test(name)) return false;
+    p = sieben(p, name + ' ' + b); if (!p.length) return false;
     if (!akt) gruppe('');
     akt.gerichte.push(letztes = { n: name, p: p.slice(0, 5), ...(b && echt(b) ? { b: b.slice(0, 300) } : {}), ...(nr ? { nr } : {}) });
     return true;

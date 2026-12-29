@@ -16,7 +16,7 @@ let alt = { orte: [] };
 try { const r = process.env.ALTE_DATEN && await fetch(process.env.ALTE_DATEN); alt = r?.ok ? await r.json() : await json('../daten.json'); } catch { console.log('Keine früheren Daten'); }
 const altNach = new Map(alt.orte.map(o => [o.id, o]));
 
-const elemente = await holen(), zusatz = await json('zusatz.json'); // zusatz: Korrekturen je Betrieb (web, art, weg); web "" heißt: Adresse gehört nicht mehr dem Betrieb
+const elemente = await holen(), zusatz = await json('zusatz.json'); // zusatz: Korrekturen je Betrieb (web, art, weg); web "" heißt: Adresse gehört nicht mehr dem Betrieb, karte false: Karte ist nicht verlässlich lesbar
 let orte = elemente ? aufbereiten(elemente, zusatz) : alt.orte.map(({ karte, problem, ...o }) => o);
 if (!orte.length) throw new Error('Keine Betriebe gefunden');
 if (NUR) orte = orte.filter(o => NUR.test(o.name));
@@ -193,8 +193,9 @@ async function arbeiter() {
     const v = altNach.get(o.id); let meldung = '';
     try {
       if (!o.web && v?.webGefunden) { o.web = v.web; o.webGefunden = true; }
-      if (!o.web && !zusatz[o.id] && (!v || !v.gesucht || tage(v.gesucht, HEUTE) >= 28)) { o.web = await suchen(o); if (o.web) o.webGefunden = true; else o.gesucht = HEUTE; } else if (!o.web) o.gesucht = v.gesucht;
-      if (o.web && !/facebook\.com|instagram\.com|mcdonalds|dominos\.|subway\./.test(o.web)) {
+      if (!o.web && zusatz[o.id]?.web !== '' && (!v || !v.gesucht || tage(v.gesucht, HEUTE) >= 28)) { o.web = await suchen(o); if (o.web) o.webGefunden = true; else o.gesucht = HEUTE; } else if (!o.web && v?.gesucht) o.gesucht = v.gesucht;
+      if (o.web && zusatz[o.id]?.karte === false) { o.problem = 'keine Preise'; meldung = '– nicht verlässlich lesbar ' + o.web; }
+      else if (o.web && !/facebook\.com|instagram\.com|mcdonalds|dominos\.|subway\./.test(o.web)) {
         let r = await lesen(o, o.web, Date.now() + FRIST);
         if (!r.funde.length && !r.fehler && new URL(o.web).pathname.length > 1 && !/\.pdf/i.test(o.web)) r = await lesen(o, new URL('/', o.web).href, Date.now() + FRIST);
         else if (r.fehler && !/robots|uebernommen/.test(r.fehler)) { const u = new URL(o.web); if (u.pathname.length > 1) r = await lesen(o, u.origin + '/', Date.now() + FRIST); else if (u.protocol === 'http:') { u.protocol = 'https:'; r = await lesen(o, u.href, Date.now() + FRIST); } }
@@ -209,7 +210,7 @@ async function arbeiter() {
       }
     } catch (e) { o.problem = 'nicht erreichbar'; meldung = '! ' + e.message.split('\n')[0]; }
     // Klappt es diesmal nicht, bleibt die letzte Karte mit ihrem alten Prüfdatum stehen, höchstens 60 Tage
-    if (!o.karte && v?.karte && tage(v.karte.geprueft, HEUTE) <= 60) o.karte = v.karte;
+    if (!o.karte && zusatz[o.id]?.karte !== false && v?.karte && tage(v.karte.geprueft, HEUTE) <= 60) o.karte = v.karte;
     delete o.geraten; if (meldung) console.log(`${++fertig} ${o.name} (${o.ort}): ${meldung}`);
   }
 }

@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { preise, gerichte, pdfZeilen, kartenLinks, vergleichen, erlaubt, taugt, putzen } from './karte.mjs';
+import { preise, gerichte, pdfZeilen, kartenLinks, vergleichen, erlaubt, taugt, putzen, sieben } from './karte.mjs';
 import { art, aufbereiten } from './orte.mjs';
 const z = (...t) => t.map(t => typeof t === 'string' ? { t } : t);
 const flach = g => g.flatMap(x => x.gerichte.map(y => [x.name, y.n, y.p.join('/')]));
@@ -60,3 +60,12 @@ test('Uhrzeiten, Daten, Pfand und Füllmengen', () => {
   assert.deepEqual(flach(g).map(x => x.slice(1)), [['Tomatensoep', '7.5'], ['Uiensoep', '7.5'], ['Apfelsaft', '2.9/4.9'], ['Pizza Napoli', '15']]);
 });
 test('Oberbegriff ist kein Gericht', () => assert.deepEqual(flach(gerichte(z('Voorgerechten', 'Broodplank', '€ 7,95'))), [['Voorgerechten', 'Broodplank', '7.95']]));
+
+test('Gerichtnummern und Aufpreise sind keine Preise', () => {
+  assert.deepEqual(sieben([192], 'Indische rijsttafel'), []);
+  assert.deepEqual(sieben([180, 6], 'Aardappelkoekjes'), [6]);
+  assert.deepEqual(sieben([125], 'Champagner 0,75 l'), [125]);
+  assert.deepEqual(sieben([13.5, 1.8], 'Pizza Veggi'), [13.5]);
+  assert.deepEqual(sieben([8.5, 10.5], 'Pizza'), [8.5, 10.5]);
+  assert.deepEqual(sieben([24, 2.8], 'Riesling'), [24, 2.8]);
+});
