@@ -18,7 +18,7 @@
       const kopf = flach([o.name, o.ort, o.art].join(' ')), betrieb = passt(kopf, ws), gerichte = [];
       // Wörter dürfen sich auf Betrieb und Gericht verteilen: „schnitzel papenburg“
       const rest = ws.filter(alle => !alle.some(x => drin(kopf, x)));
-      for (const g of o.karte?.gruppen || []) for (const x of g.gerichte) { const t = flach([x.n, x.b, g.name].join(' ')); if (rest.length ? passt(t, rest) : passt(t, ws)) gerichte.push({ x, g }); }
+      for (const g of o.karte?.gruppen || []) for (const x of g.gerichte) { const t = flach([x.n, x.b, g.name].join(' ')); if (rest.length ? passt(t, rest) : passt(t, ws)) gerichte.push({ x, g, name: passt(flach(x.n), rest.length ? rest : ws) }); }
       if (betrieb || gerichte.length) aus.push({ o, betrieb, gerichte });
     }
     return aus;

@@ -56,7 +56,7 @@ function treffer(orte) {
   if (n) {
     h += `<section><h2>Gerichte <small>${n} in ${mit.length} ${mit.length === 1 ? 'Karte' : 'Karten'}</small></h2><div class="wahl klein" role="group" aria-label="Reihenfolge">${knopf('folge', 'nah', 'Nächste zuerst')}${knopf('folge', 'preis', 'Günstigste zuerst')}</div>`;
     if (wahl.folge === 'preis') {
-      const l = mit.flatMap(x => x.gerichte.map(g => ({ ...g, o: x.o }))).sort((a, b) => a.x.p[0] - b.x.p[0] || a.o.km - b.o.km);
+      const l = mit.flatMap(x => x.gerichte.map(g => ({ ...g, o: x.o }))).sort((a, b) => b.name - a.name || a.x.p[0] - b.x.p[0] || a.o.km - b.o.km);
       h += l.slice(0, voll ? 2000 : 60).map(g => gericht({ ...g.x, nr: '', b: `${g.o.name}, ${g.o.ort} · ${km(g.o.km)}${g.x.b ? ' · ' + g.x.b : ''}` }, g.o)).join('') + '</section>';
       if (l.length > 60 && !voll) h += '<button class="mehr" data-voll="1">Alle Treffer anzeigen</button>';
     } else {
