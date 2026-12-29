@@ -46,6 +46,16 @@ Das Wichtigste der letzten 24 Stunden aus Emsland, Deutschland, Russland, Indien
 
 `.github/workflows/nachrichten.yml` sammelt stündlich (`nachrichten/build/sammeln.mjs`), übersetzt Englisch, Russisch, Hindi, Koreanisch und Chinesisch mit Opus-MT ins Deutsche und legt das Ergebnis verschlüsselt im Zweig `nachrichten-daten` ab. Das Passwort (mindestens 12 Zeichen) steht nur im Actions-Secret `NACHRICHTEN_PASSWORT`; ohne das Secret wird nichts abgelegt. Das läuft erst, wenn die Datei auf `main` liegt. Quellen ändern: `nachrichten/build/quellen.mjs`. Alle 59 Tage nimmt `.github/workflows/nachrichten-quelle.yml` die nächste funktionierende Quelle aus der Warteliste in `nachrichten/build/zusatz.json` auf und speichert das in `main`; Warteliste dort verlängern oder umsortieren. Nach Änderungen an der App `V` in `nachrichten/sw.js` erhöhen.
 
+## Futtern wie bei Muttern – Speisekarten der Umgebung
+
+Eigenständige Web-App im Ordner `speisekarten/`: https://jansenheede-arch.github.io/wanderkarte/speisekarten/
+
+Speisekarten mit Preisen im Umkreis von 25 km um Neuheede, gegliedert nach Art der Küche. Suche über alle Betriebe (Gericht, Restaurant oder Ort, Deutsch findet auch Niederländisch; `speisekarten/suche.js`) und in jeder einzelnen Karte.
+
+`.github/workflows/speisekarten.yml` prüft montags und donnerstags alle Karten (`speisekarten/build/sammeln.mjs`): Betriebe aus OpenStreetMap, Gerichte und Preise von der Website des Betriebs (Seiten, PDF und per Texterkennung auch Bilder, robots.txt wird beachtet). Fehlt die Website in OpenStreetMap, werden naheliegende Domains probiert. Das Ergebnis liegt im Zweig `speisekarten-daten`; geänderte Preise zeigt die App 90 Tage lang mit dem alten Preis. Lässt sich eine Karte nicht lesen, bleibt der letzte Stand mit seinem Prüfdatum höchstens 60 Tage stehen. Das läuft erst, wenn die Datei auf `main` liegt.
+
+Betrieb berichtigen, umsortieren oder ausblenden: `speisekarten/build/zusatz.json` (Kennung aus der Adresszeile der App, z. B. `"n123": {"web": "https://…", "art": "Fisch", "weg": true}`). `speisekarten/daten.json` ist nur der mitgelieferte Anfangsstand. Prüfen mit `npm test` in `speisekarten/build`. Nach Änderungen an der App `V` in `speisekarten/sw.js` erhöhen.
+
 Daten Paddsööker: © OpenStreetMap-Mitwirkende, waymarkedtrails.org, BRouter, FOSSGIS-OSRM, Nominatim, Wikipedia.
 
 [Impressum, Datenschutz, Quellen & Lizenzen](https://jansenheede-arch.github.io/wanderkarte/impressum.html)
