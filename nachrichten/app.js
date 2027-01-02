@@ -87,22 +87,25 @@ function oeffneWetter() {
 // ---------- KI-Vergleich ----------
 const KW = { j: ['Ja', '<circle cx="12" cy="12" r="9"/><path d="m8 12.5 3 3 5.5-6.5"/>'], t: ['Teilweise', '<circle cx="12" cy="12" r="9"/><path class="halb" d="M12 3a9 9 0 0 0 0 18z"/>'], n: ['Nein', '<path d="M7 12h10"/>'], o: ['Nicht belegt', '<path d="M9 9.5a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1.2-1.5 2.4M12 17.8v.1"/>'] };
 const kw = w => [w].flat(), kzeichen = w => `<svg class="kz ${kw(w)[0]}" viewBox="0 0 24 24" role="img" aria-label="${KW[kw(w)[0]][0]}">${KW[kw(w)[0]][1]}</svg>`;
+// Note von 1 bis 10; ohne Punkte bleibt das Zeichen für „Nein“ oder „Nicht belegt“
+const knote = w => { const [, , p, ca] = kw(w); return p ? `<span class="kn ${p > 7 ? 'gut' : p > 4 ? 'mittel' : 'schwach'}${ca ? ' ca' : ''}" role="img" aria-label="${ca ? 'etwa ' : ''}${p} von 10">${p}</span>` : kzeichen(w); };
 const datum = t => new Date(t).toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
 const kiNews = p => { const re = new RegExp(`(?<![\\p{L}])(?:${p.such})`, 'u'); return daten.artikel.filter(a => frisch(a) && a.k && !a.doppelt && re.test(`${a.t} ${a.x} ${a.ot || ''}`)); };
 function werKannWas() {
   const alt = Date.now() - Date.parse(KI_STAND) > 60 * TAG;
   const neu = KI_PROGRAMME.flatMap(p => (daten.modelle?.[p.id] || []).slice(0, 2).map(m => ({ ...m, p }))).sort((a, b) => b.z - a.z).slice(0, 8);
-  return `<p class="info">Tippe auf ein Programm für Einzelheiten. Stand der Tabelle: ${datum(KI_STAND)}${alt ? '. Sie kann inzwischen veraltet sein.' : ''}</p>
+  return `<p class="info">Noten von 1 bis 10, 10 ist das Beste. Tippe auf ein Programm für Einzelheiten. Stand der Tabelle: ${datum(KI_STAND)}${alt ? '. Sie kann inzwischen veraltet sein.' : ''}</p>
     <div class="ktab" tabindex="0" role="region" aria-label="Vergleich der KI-Programme"><table><thead><tr><th scope="col">Programm</th>${KI_FAEHIG.map(f => `<th scope="col"><abbr title="${f[1]}">${f[2]}</abbr></th>`).join('')}</tr></thead>
-    <tbody>${KI_PROGRAMME.map(p => `<tr><th scope="row"><button data-ki="${p.id}">${p.name}</button></th>${KI_FAEHIG.map(f => `<td>${kzeichen(p.k[f[0]])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
-    <p class="kleg">${['j', 't', 'n', 'o'].map(w => `<span>${kzeichen(w)} ${KW[w][0]}</span>`).join('')}</p>
+    <tbody>${KI_PROGRAMME.map(p => `<tr><th scope="row"><button data-ki="${p.id}">${p.name}</button></th>${KI_FAEHIG.map(f => `<td>${knote(p.k[f[0]])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    <p class="kleg"><span><span class="kn gut">8</span> bis 10 gut</span><span><span class="kn mittel">5</span> bis 7 mittel</span><span><span class="kn schwach">1</span> bis 4 schwach</span><span><span class="kn mittel ca">6</span> gestrichelt: geschätzt</span>${['n', 'o'].map(w => `<span>${kzeichen(w)} ${w === 'n' ? 'Kann es nicht' : KW[w][0]}</span>`).join('')}</p>
+    <p class="info">Die Noten fassen öffentliche Ranglisten und Tests zusammen und sind keine amtlichen Messwerte. Gestrichelte Noten sind geschätzt, weil ein direkter Vergleichstest fehlt.</p>
     ${neu.length ? `<section><h2>Neueste Modelle</h2><div class="liste">${neu.map(m => `<button class="m" data-ki="${m.p.id}"><h3>${esc(m.n)}</h3><span class="info"><b>${m.p.name}</b> · ${datum(m.z)}${Date.now() - m.z < 14 * TAG ? ' · neu' : ''}</span></button>`).join('')}</div></section>` : ''}
     <p class="info">Zusammengestellt mit Claude, das selbst in der Liste steht. Prüfe Wichtiges beim Anbieter.</p>`;
 }
 function oeffneKi(p) {
   const m = daten.modelle?.[p.id] || [], n = kiNews(p).slice(0, 6);
   lesen.innerHTML = `<button class="zu" data-zu aria-label="Schließen">${I.zu}</button><span class="info">${p.firma}</span><h2 id="lesenT">${p.name}</h2><p>${p.gratis}.${p.zusatz ? ' ' + p.zusatz : ''}</p>
-    <ul class="wliste">${KI_FAEHIG.map(f => `<li>${kzeichen(p.k[f[0]])}<span><b>${f[1]}</b>${kw(p.k[f[0]])[1] ? `<span class="info">${kw(p.k[f[0]])[1]}</span>` : ''}</span><span class="wr">${KW[kw(p.k[f[0]])[0]][0]}</span></li>`).join('')}</ul>
+    <ul class="wliste">${KI_FAEHIG.map(f => `<li>${knote(p.k[f[0]])}<span><b>${f[1]}</b>${kw(p.k[f[0]])[1] ? `<span class="info">${kw(p.k[f[0]])[1]}</span>` : ''}</span><span class="wr">${kw(p.k[f[0]])[2] ? `${kw(p.k[f[0]])[3] ? 'ca. ' : ''}${kw(p.k[f[0]])[2]} von 10` : KW[kw(p.k[f[0]])[0]][0]}</span></li>`).join('')}</ul>
     ${m.length ? `<h3>Neueste Modelle</h3><ul class="wliste kmod">${m.map(x => `<li><b>${esc(x.n)}</b><span class="info">${datum(x.z)}</span></li>`).join('')}</ul>` : ''}
     <h3>Meldungen der letzten 24 Stunden</h3>${n.length ? n.map(a => meldung(a)).join('') : '<p class="info">Gerade keine.</p>'}
     <div class="tasten"><a class="taste" target="_blank" rel="noopener" href="${p.url}">Beim Anbieter nachsehen</a></div>`;

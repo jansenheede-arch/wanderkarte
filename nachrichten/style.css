@@ -145,7 +145,12 @@ footer a{padding:.5rem 0}
 .ktab tbody button{min-height:3rem;font-weight:650;color:var(--link);white-space:nowrap;padding-right:.4rem}
 .kz{vertical-align:middle;stroke-width:2}
 .kz.j{stroke:#17794a}.kz.t{stroke:#a86a00}.kz.t .halb{fill:#a86a00;stroke:none}.kz.n,.kz.o{stroke:var(--leise)}
+.kn{display:inline-grid;place-items:center;box-sizing:border-box;min-width:1.9rem;height:1.9rem;border-radius:.4rem;border:1.5px solid transparent;font-weight:700;font-variant-numeric:tabular-nums;vertical-align:middle}
+.kn.gut{background:#d3eddf;color:#0d5533}.kn.mittel{background:#fbe7bd;color:#6b4300}.kn.schwach{background:#f8d9d4;color:#8a2415}
+.kn.ca{border:1.5px dashed currentColor}
+.kleg .kn{min-width:1.5rem;height:1.5rem;font-size:.8rem}
 .kleg{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font-size:.85rem;color:var(--leise)}
 .kleg .kz{width:1.2rem;height:1.2rem}
 .kmod li{grid-template-columns:1fr auto}
 @media(prefers-color-scheme:dark){.kz.j{stroke:#5fd39a}.kz.t{stroke:#f0b84a}.kz.t .halb{fill:#f0b84a}}
+@media(prefers-color-scheme:dark){.kn.gut{background:#14452f;color:#a5ecc8}.kn.mittel{background:#4b3508;color:#ffd98c}.kn.schwach{background:#55211a;color:#ffc0b5}}

@@ -10,6 +10,6 @@ test('Neueste Modelle je Anbieter, ohne Varianten und fremde Modelle', () => {
   assert.deepEqual(neueste({}, 1), {});
 });
 test('Vergleich ist vollständig und nach dem Alphabet', () => {
-  for (const p of P) { assert.deepEqual(Object.keys(p.k), F.map(f => f[0]), p.name); for (const w of Object.values(p.k)) assert.match([w].flat()[0], /^[jtno]$/); new RegExp(p.such); }
+  for (const p of P) { assert.deepEqual(Object.keys(p.k), F.map(f => f[0]), p.name); for (const w of Object.values(p.k)) { const [wert, , punkte] = [w].flat(); assert.match(wert, /^[jtno]$/); if (/[jt]/.test(wert)) assert.ok(Number.isInteger(punkte) && punkte >= 1 && punkte <= 10, p.name); else assert.equal(punkte, undefined, p.name); } new RegExp(p.such); }
   assert.deepEqual(P.map(p => p.name), P.map(p => p.name).sort((a, b) => a.localeCompare(b, 'de')));
 });
